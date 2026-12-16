@@ -1,0 +1,23 @@
+# Use after obtaining a certificate covering the three apex domains.
+server {
+    listen 80;
+    server_name kalinin.ai egorkalinin.com kalininegor.com;
+    location ^~ /.well-known/acme-challenge/ { root /var/www/kalinin.ai; }
+    location / { return 301 https://kalinin.ai$request_uri; }
+}
+server {
+    listen 443 ssl;
+    server_name egorkalinin.com kalininegor.com;
+    ssl_certificate /etc/letsencrypt/live/kalinin.ai/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/kalinin.ai/privkey.pem;
+    return 301 https://kalinin.ai$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name kalinin.ai;
+    ssl_certificate /etc/letsencrypt/live/kalinin.ai/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/kalinin.ai/privkey.pem;
+    root /var/www/kalinin.ai;
+    index index.html;
+    location / { try_files $uri $uri/ =404; }
+}
