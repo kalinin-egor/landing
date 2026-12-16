@@ -47,15 +47,13 @@ export function journey(ru) {
       text: t(
         'When your phone is down to its last few percent, the last thing you want to do is download an app. At Beri Zaryad! I led the effort to let people rent a power bank without installing one. I worked on both the backend and the interface for our web apps and chatbots, so people could start a rental right inside a messenger.',
         'Когда на телефоне осталось два процента заряда, меньше всего хочется скачивать приложение. В «Бери заряд!» я руководил направлением аренды пауэрбанков без установки приложения. Мы сделали так, чтобы взять пауэрбанк можно было прямо в мессенджере. Я отвечал за разработку веб-приложений и чат-ботов и сам писал код для интерфейса и серверной части.'
-      )
-    },
-    {
-      id: 'personiqo', date: 'CTO', title: 'Personiqo',
-      note: t('Technical direction of a new startup', 'Техническое руководство стартапом'),
-      text: t(
-        'I worked with the former CTO of Beri Zaryad! to build Personiqo. This time I was the CTO, responsible for the technical direction of the startup as a whole.',
-        'Вместе с бывшим техническим директором «Бери заряд!» мы строили стартап Personiqo. Здесь я занял позицию CTO и отвечал за техническое развитие всего продукта.'
-      )
+      ),
+      image: {
+        src: '/beri-zaryad-egor-kalinin-kirill-kulakov.webp', width: 1080, height: 1920,
+        alt: t('Egor Kalinin and Kirill Kulakov next to a life-size cutout of Kirill', 'Егор Калинин и Кирилл Кулаков рядом с картонной фигурой Кирилла в полный рост'),
+        caption: t('Egor Kalinin with Kirill Kulakov, founder of Beri Zaryad!', 'Егор Калинин с Кириллом Кулаковым, основателем «Бери заряд!»'),
+        event: t('Telegram story', 'История в Telegram'), date: '2024-03-21'
+      }
     },
     {
       id: 'generext', date: '2024', title: 'Generext',
@@ -83,6 +81,20 @@ export function journey(ru) {
         'После запуска бота хотелось понять, какими функциями люди пользуются чаще всего. В Generext я разработал Statgram, библиотеку на Python для сбора событий в Telegram-ботах и мини-приложениях. 28 января я выпустил первую версию на PyPI, чтобы другие разработчики могли подключить её к своим проектам.'
       ),
       link: [t('The first Statgram release', 'Первый релиз Statgram'), 'https://pypi.org/project/statgram/0.1.0/']
+    },
+    {
+      id: 'personiqo', date: t('Jul 2025', 'Июл 2025'), title: 'Personiqo',
+      note: t('CTO · Investor research for startups', 'CTO · Поиск инвесторов для стартапов'),
+      text: t(
+        'A list of venture funds only gets you so far. You still have to go through each fund’s website to figure out which partner invests in your field and who to contact. I built Personiqo to simplify that search for founders. I was the CTO and worked alongside Kostya Shatokha, the former CTO of Beri Zaryad!',
+        'Когда ищешь инвестиции, мало собрать список венчурных фондов. Приходится заходить на сайт каждого фонда и разбираться, кто из партнёров инвестирует в твою отрасль и кому написать. Мы с Костей Шатохой, бывшим CTO «Бери заряд!», создали Personiqo, чтобы упростить этот поиск. Я был техническим директором и руководил разработкой.'
+      ),
+      image: {
+        src: '/personiqo-egor-kalinin-kostya-shatokha.webp', width: 1080, height: 1920,
+        alt: t('Egor Kalinin with Kostya Shatokha from the Personiqo team', 'Егор Калинин с Костей Шатохой из команды Personiqo'),
+        caption: t('Egor Kalinin and Kostya Shatokha', 'Егор Калинин и Костя Шатоха'),
+        event: t('Personiqo announcement', 'Анонс Personiqo'), date: '2025-07-01'
+      }
     },
     {
       id: 'stormy', date: '2025', title: 'Stormy',

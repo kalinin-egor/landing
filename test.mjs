@@ -25,6 +25,16 @@ for(const [lang,p] of [['en','/'],['ru','/ru/']]){
   assert.ok(!graph[0].hasPart.some(item=>item.url===feature.url));
   const milestones = Array.from(page.matchAll(/<details id="([^"]+)"/g), m=>m[1]);
   assert.ok(milestones.includes('berizaryad') && milestones.includes('personiqo'));
+  assert.ok(milestones.indexOf('personiqo')>milestones.indexOf('statgram'));
+  for (const [id,who,date] of [['berizaryad','kirill-kulakov','2024-03-21'],['personiqo','kostya-shatokha','2025-07-01']]) {
+    const chapter=page.split('<details id="'+id+'"')[1].split('</details>')[0];
+    const image=graph[0].hasPart.find(item=>item['@type']==='ImageObject' && item.contentUrl.endsWith(who+'.webp'));
+    assert.ok(image && image.caption && chapter.includes(image.caption));
+    assert.ok(chapter.includes('src="'+new URL(image.contentUrl).pathname+'"'));
+    assert.ok(chapter.includes(who+'-sm.webp') && chapter.includes('datetime="'+date+'"'));
+    assert.equal(sitemap.split('<image:loc>'+image.contentUrl+'</image:loc>').length-1,2);
+  }
+  assert.ok(!sitemap.includes('-sm.webp'));
   assert.equal(milestones.length,new Set(milestones).size);
   assert.ok(page.includes('01 / '+milestones.length));
   assert.ok(!page.toLowerCase().includes('linkedin.com'));

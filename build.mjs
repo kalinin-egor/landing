@@ -7,6 +7,7 @@ const origin = 'https://kalinin.ai';
 const paths = {en: '/', ru: '/ru/', 'x-default': '/'};
 const links = Object.entries(paths);
 const photo = origin+'/egor-kalinin.jpg';
+const journeyPhotos = roadmap => roadmap.flatMap(({image})=>image ? [image] : []);
 rmSync('dist', {recursive:true, force:true});
 mkdirSync('dist/ru', {recursive:true});
 cpSync('public','dist',{recursive:true});
@@ -34,11 +35,22 @@ function render(lang) {
     {'@type':'Organization','@id':origin+'/#gpuniq',name:'GPUniq',url:company,founder:{'@id':origin+'/#egor'},sameAs:['https://github.com/GPUniq','https://pypi.org/project/GPUniq/','https://wellfound.com/company/gpuniq']},
     {'@type':'ImageObject','@id':origin+'/#portrait',contentUrl:photo,caption:alt,width:460,height:460}
    ]};
+ for (const {src,width,height,caption} of journeyPhotos(roadmap)) {
+   schema['@graph'][0].hasPart.push({'@type':'ImageObject',contentUrl:origin+src,width,height,caption,about:{'@id':origin+'/#egor'}});
+ }
  const label=(index,text)=>`<div class="label"><span>0${index}</span>${text}</div>`;
- const trail = roadmap.map(({id,date,title,note,text,link},i)=>`<details id="${id}"${i===0?' open':''}>
-<summary><span class="year">${date}</span><span class="milestone">${title}<span>${note}</span></span><i aria-hidden="true"></i></summary>
-<div class="more"><p>${text}</p>${link?`<a class="inline" href="${link[1]}">${link[0]}${arrow}</a>`:''}</div></details>`).join('\n');
- const featureDate = new Date(feature.date+'T12:00Z').toLocaleDateString(ru?'ru-RU':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+ const longDate = date => new Date(date+'T12:00Z').toLocaleDateString(ru?'ru-RU':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+ const thumb = ({src})=>`<img class="chapter-thumb" src="${src.replace('.webp','-sm.webp')}" alt="" loading="lazy" width="192" height="342">`;
+ const figure = ({src,width,height,alt,caption,event,date})=>`<figure class="chapter-photo">
+<a href="${src}" aria-label="${t('View full photo','Открыть фото целиком')} — ${caption}">
+<img src="${src}" alt="${alt}" loading="lazy" decoding="async" width="${width}" height="${height}">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M10 16v-6h6m4 0h6v6m0 4v6h-6m-4 0h-6v-6" stroke="currentColor" stroke-width="1.6"/></svg></a>
+<figcaption>${caption}<span>${event} · <time datetime="${date}">${longDate(date)}</time></span></figcaption>
+</figure>`;
+ const trail = roadmap.map(({id,date,title,note,text,link,image},i)=>`<details id="${id}"${i===0?' open':''}>
+<summary><span class="year">${date}</span><span class="milestone">${image?thumb(image):''}${title}<span>${note}</span></span><i aria-hidden="true"></i></summary>
+<div class="more"><p>${text}</p>${link?`<a class="inline" href="${link[1]}">${link[0]}${arrow}</a>`:''}${image?figure(image):''}</div></details>`).join('\n');
+ const featureDate = longDate(feature.date);
  const spotlight = `<a href="${feature.href}" class="spotlight" id="interview">
  <div class="masthead" aria-hidden="true"><span>Forbes</span><b>Young</b></div>
  <div><small>${feature.publisher} <span>/</span> <time datetime="${feature.date}">${featureDate}</time></small>
@@ -113,14 +125,19 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 <div class="actions"><a class="pill light" href="${social.Telegram}">Telegram ${arrow}</a><a class="inline" href="${call}">${t('Book a call','Назначить встречу')} ${arrow}</a></div>
 <nav aria-label="${t('Public profiles','Профили')}">${profiles}</nav></div></div>
 <div class="bottom"><span>© ${name} 2026</span><a href="#top">${t('Back to top','Наверх')} ${arrow}</a></div></div></footer>
+<dialog class="viewer" aria-label="${t('Full photo','Фотография целиком')}">
+<button type="button" aria-label="${t('Close photo','Закрыть фотографию')}" autofocus><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="m4 4 14 14M18 4 4 18" stroke="currentColor" stroke-width="1.7"/></svg></button>
+</dialog>
 </body></html>`;
 }
 for (const lang of ['en','ru']) writeFileSync('dist'+paths[lang]+'index.html',render(lang));
 const altXML=alternates.replaceAll('<link','<xhtml:link').replaceAll('>','/>');
+const imageXML=[photo,...journeyPhotos(content(false).roadmap).map(image=>origin+image.src)]
+  .map(url=>`<image:image><image:loc>${url}</image:loc></image:image>`).join('\n');
 writeFileSync('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${['/','/ru/'].map(p=>`<url><loc>${origin+p}</loc>
 ${altXML}
-<image:image><image:loc>${photo}</image:loc></image:image></url>`).join('\n')}
+${imageXML}</url>`).join('\n')}
 </urlset>`);
 writeFileSync('dist/404.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 — Egor Kalinin</title><link rel="stylesheet" href="${css}"></head><body><main class="wrap error"><h1>404<span class="period"></span></h1><p>Page not found / Страница не найдена</p><a class="pill" href="/">Egor Kalinin ${arrow}</a> <a class="pill" href="/ru/" lang="ru">Егор Калинин ${arrow}</a></main></body></html>`);

@@ -215,6 +215,23 @@ footer nav .arrow{width:14px;color:#ababaa}
 .steps summary i{margin-top:4px}
 .steps .more{padding-right:2%}
 .more .inline{line-height:1.35}
+.chapter-thumb{float:right;margin:0 12px 0 16px;width:76px;height:56px;border-radius:3px;object-fit:cover}
+details[open] .chapter-thumb{display:none}
+#berizaryad{--focus:10%}
+#personiqo{--focus:23%}
+.chapter-thumb,.chapter-photo img{object-position:50% var(--focus,center)}
+.chapter-photo{margin-top:22px;max-width:clamp(544px,43.2vw,640px)}
+.chapter-photo a{display:block;position:relative;cursor:zoom-in;overflow:hidden;border-radius:4px;background:#e6e5dd;margin:0}
+.chapter-photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .5s}
+.chapter-photo svg{position:absolute;right:12px;bottom:12px;background:#121210bd;color:white;border-radius:50%}
+.chapter-photo figcaption{font-size:14px;line-height:1.45;margin-top:11px;font-weight:510;text-wrap:pretty}
+.chapter-photo figcaption span{display:block;color:var(--muted);margin-top:3px;font-size:13px;font-weight:420}
+@media(hover:hover){.chapter-photo a:hover img{transform:scale(1.025)}}
+html:has(.viewer[open]){overflow:hidden}
+.viewer{border:0;padding:0;background:transparent;color:#fff;max-width:100%;max-height:100%;cursor:zoom-out}
+.viewer::backdrop{background:#0a0a09ed}
+.viewer button{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px;border-radius:50%;background:#161615cd;display:grid;place-items:center}
+.viewer img{width:auto;max-height:96vh;max-height:96dvh;max-width:100vw;border-radius:3px}
 details:target .milestone{color:#a53311}
 details:target .milestone>span{color:var(--muted)}
 .spotlight{display:grid;grid-template-columns:30% 1fr;gap:clamp(24px,3vw,44px);align-items:center;border-top:1px solid var(--rule);padding-block:34px}
@@ -235,6 +252,10 @@ details:target .milestone>span{color:var(--muted)}
   .reading{margin-top:8px}.journey .steps{margin-top:9px}
   .milestone>span{font-size:14px;margin-top:4px}
   .steps .more{padding-right:0}
+  .chapter-thumb{width:58px;height:54px;margin:3px 4px 0 10px}
+  .chapter-photo{margin-top:16px;max-width:none}
+  .chapter-photo img{aspect-ratio:5/4}
+  .chapter-photo svg{right:9px;bottom:9px}
   .steps summary{grid-template-columns:1fr 24px;row-gap:6px}
   .steps summary .year{grid-column:1;padding:0;font-size:12px}
   .steps summary i{grid-row:1/3;grid-column:2;align-self:center}

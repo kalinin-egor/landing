@@ -14,6 +14,8 @@ python3 -m http.server 8111 --bind 127.0.0.1 --directory dist
 
 Edit text, projects and links in `content.mjs`, career milestones and the interview link in `journey.mjs`, SVG graphics in `art.mjs`, styles and behavior in `public/`, and metadata and templates in `build.mjs`. The build creates both languages, the sitemap, and versioned CSS and JS. No dependency installation is needed. The Inter font license is at `public/fonts/OFL.txt`. The portrait and video thumbnails are from Egor’s GitHub and YouTube profiles.
 
+Egor provided the Beri Zaryad! and Personiqo photos. Journey entries with an `image` use the full vertical WebP for the open chapter and photo viewer, plus a matching `-sm.webp` preview for the collapsed row. Captions date the posts, not employment periods. Only full images appear in structured data and the sitemap.
+
 ## Publishing
 
 Push to main or manually run the Deploy kalinin.ai workflow on main. The job builds the static site, checks both language versions and sends a compressed archive with a pinned host key. Keep the three deploy secrets in GitHub Actions. The server accepts only a restricted upload command. It validates the archive, switches the live directory atomically and keeps five releases.

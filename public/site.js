@@ -51,6 +51,23 @@ function trackReading() {
 }
 window.addEventListener('scroll',trackReading,{passive:true});
 window.addEventListener('resize',trackReading);
+// With no dialog support the photo links still open the original frame.
+const viewer = document.querySelector('.viewer');
+if (viewer?.showModal) {
+  const photo = new Image();
+  viewer.append(photo);
+  for (const link of document.querySelectorAll('.chapter-photo a')) {
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      photo.src = link.href;
+      photo.alt = link.querySelector('img').alt;
+      viewer.showModal();
+    });
+  }
+  viewer.addEventListener('click', () => viewer.close());
+}
 const menu = document.querySelector('.mobile');
 const nav = document.querySelector('#nav');
 function closeMenu() {
