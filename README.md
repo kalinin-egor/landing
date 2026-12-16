@@ -12,7 +12,7 @@ node test.mjs
 python3 -m http.server 8111 --bind 127.0.0.1 --directory dist
 ```
 
-Edit text, projects and links in `content.mjs`, SVG graphics in `art.mjs`, styles and behavior in `public/`, and metadata and templates in `build.mjs`. The build creates both languages, the sitemap, and versioned CSS and JS. No dependency installation is needed. The Inter font license is at `public/fonts/OFL.txt`. The portrait and video thumbnails are from Egor’s GitHub and YouTube profiles.
+Edit text, projects and links in `content.mjs`, career milestones and the interview link in `journey.mjs`, SVG graphics in `art.mjs`, styles and behavior in `public/`, and metadata and templates in `build.mjs`. The build creates both languages, the sitemap, and versioned CSS and JS. No dependency installation is needed. The Inter font license is at `public/fonts/OFL.txt`. The portrait and video thumbnails are from Egor’s GitHub and YouTube profiles.
 
 ## Publishing
 

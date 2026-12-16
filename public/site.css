@@ -199,3 +199,51 @@ footer nav .arrow{width:14px;color:#ababaa}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* Career timeline */
+.journey-aside{position:sticky;top:48px}
+.journey .steps{margin-top:14px}
+.reading{height:44px;margin-top:17px}
+.read-all{font-weight:530;font-size:15px;min-height:44px;align-items:center;gap:10px;padding:4px 0}
+.read-all:not([hidden]){display:inline-flex}
+.read-all::after{content:'';width:7px;height:7px;margin-bottom:4px;transform:rotate(45deg);border:solid #b33410;border-width:0 1.5px 1.5px 0}
+.read-all[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:-4px}
+.milestone{padding-right:10px}
+.milestone>span{display:block;font-size:clamp(14px,1.07vw,16px);font-weight:435;line-height:1.4;color:var(--muted);letter-spacing:-.018em;margin-top:6px}
+.steps summary{align-items:start}
+.steps summary .year{padding-top:.48em}
+.steps summary i{margin-top:4px}
+.steps .more{padding-right:2%}
+.more .inline{line-height:1.35}
+details:target .milestone{color:#a53311}
+details:target .milestone>span{color:var(--muted)}
+.spotlight{display:grid;grid-template-columns:30% 1fr;gap:clamp(24px,3vw,44px);align-items:center;border-top:1px solid var(--rule);padding-block:34px}
+.spotlight h3{font-size:clamp(23px,2.12vw,32px);text-wrap:pretty}
+.spotlight p{color:var(--muted);font-size:clamp(16px,1.15vw,18px);font-weight:420;margin:14px 0 18px;max-width:34em}
+.spotlight .inline{font-size:15px}
+.masthead{background:#172729;color:#f8f7ee;position:relative;border-radius:3px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;aspect-ratio:1 / 1.12;container-type:inline-size}
+.masthead span{font:700 30cqw/.91 Georgia,'Times New Roman',serif;letter-spacing:-.075em;margin-left:-.04em}
+.masthead b{color:#ff7750;font-size:15cqw;letter-spacing:-.065em;line-height:.97;transform:translateX(24%) rotate(-7deg);font-weight:600}
+@media(hover:hover){.read-all:hover,.spotlight:hover .inline{color:#b33512}}
+@media(max-width:1050px){
+ .spotlight{grid-template-columns:28% 1fr}
+ .steps summary .year{padding-top:.36em}
+ .steps summary i{margin-top:1px}
+}
+@media(max-width:720px){
+  .journey-aside{position:static}
+  .reading{margin-top:8px}.journey .steps{margin-top:9px}
+  .milestone>span{font-size:14px;margin-top:4px}
+  .steps .more{padding-right:0}
+  .steps summary{grid-template-columns:1fr 24px;row-gap:6px}
+  .steps summary .year{grid-column:1;padding:0;font-size:12px}
+  .steps summary i{grid-row:1/3;grid-column:2;align-self:center}
+  .steps summary .milestone{grid-column:1;grid-row:2;font-size:23px}
+  .spotlight{grid-template-columns:minmax(0,1fr);padding:22px 0 26px;gap:19px}
+  .masthead{aspect-ratio:2.6}
+  .masthead span{font-size:16cqw}
+  .masthead b{font-size:8cqw}
+  .spotlight h3{font-size:24px}
+  .spotlight small{font-size:12px}
+  .media h2{max-width:12em}
+}

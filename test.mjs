@@ -17,6 +17,18 @@ for(const [lang,p] of [['en','/'],['ru','/ru/']]){
   for(const type of ['ProfilePage','Person','Organization','ImageObject']) assert.ok(graph.some(x=>x['@type']===type));
   assert.equal(graph[0].mainEntity['@id'],graph[1]['@id']);
   assert.equal(graph[0].url,url);
+  const feature = graph[1].subjectOf;
+  assert.equal(feature.url, 'https://www.instagram.com/p/DDSHSjsCTXe/');
+  assert.equal(feature.publisher.name,'Forbes Young');
+  assert.equal(feature.datePublished,'2024-12-07');
+  assert.equal(page.split('href="'+feature.url+'"').length-1,2);
+  assert.ok(!graph[0].hasPart.some(item=>item.url===feature.url));
+  const milestones = Array.from(page.matchAll(/<details id="([^"]+)"/g), m=>m[1]);
+  assert.ok(milestones.includes('berizaryad') && milestones.includes('personiqo'));
+  assert.equal(milestones.length,new Set(milestones).size);
+  assert.ok(page.includes('01 / '+milestones.length));
+  assert.ok(!page.toLowerCase().includes('linkedin.com'));
+  assert.ok(page.includes(lang==='ru'?'аренды пауэрбанков без установки приложения':'rent a power bank without installing one'));
   for(const [,path] of page.matchAll(/(?:src|href)="(\/[^"]+)"/g)) assert.ok(existsSync('dist'+path),path);
   for(const [,id] of page.matchAll(/href="#([^"]+)"/g)) assert.ok(page.includes('id="'+id+'"'),id);
   assert.ok(existsSync('dist/og-'+lang+'.jpg'));

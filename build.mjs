@@ -22,7 +22,7 @@ const profiles = Object.entries(social).map(([name,url])=>`<a href="${url}">${na
 const buttons = Object.entries(icons).map(([name,icon])=>`<a href="${social[name]}" aria-label="${name}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icon}</svg></a>`).join('');
 function render(lang) {
  const ru=lang==='ru', t=(en,r)=>ru?r:en, url=origin+paths[lang];
- const {name,role,intro,description,about,story,roadmap,projects,media}=content(ru);
+ const {name,role,intro,description,about,story,roadmap,projects,media,feature}=content(ru);
  const title=name+' — '+role;
  const alt = name+t(', founder and CEO of GPUniq',', основатель и CEO GPUniq');
  const pageTitle=t('About','Обо мне'), journey=t('Journey','Мой путь'), press=t('Media','Медиа'), contact=t('Contact','Связаться'), work=t('Projects','Проекты');
@@ -30,12 +30,19 @@ function render(lang) {
  const schema = {
    '@context':'https://schema.org','@graph':[
     {'@type':'ProfilePage','@id':url+'#profile',url,name:title,description,inLanguage:lang,mainEntity:{'@id':origin+'/#egor'},primaryImageOfPage:{'@id':origin+'/#portrait'},hasPart:media.map(([,name,url,datePublished,id])=>({'@type':'CreativeWork',name,url,datePublished,author:{'@id':origin+'/#egor'},...(id?{thumbnailUrl:origin+'/'+id+'.jpg'}:{})}))},
-    {'@type':'Person','@id':origin+'/#egor',name,alternateName:[t('Егор Калинин','Egor Kalinin'),'Yegor Kalinin','Калинин Егор'],givenName:t('Egor','Егор'),familyName:t('Kalinin','Калинин'),url:origin+'/',image:photo,description:about+' '+story,jobTitle:t('Founder and CEO','Основатель и генеральный директор'),worksFor:{'@id':origin+'/#gpuniq'},knowsAbout:['Cloud computing','GPU infrastructure','Artificial intelligence','Software engineering'],sameAs:Object.values(social),mainEntityOfPage:{'@id':url+'#profile'}},
+    {'@type':'Person','@id':origin+'/#egor',name,alternateName:[t('Егор Калинин','Egor Kalinin'),'Yegor Kalinin','Калинин Егор'],givenName:t('Egor','Егор'),familyName:t('Kalinin','Калинин'),url:origin+'/',image:photo,description:about+' '+story,jobTitle:t('Founder and CEO','Основатель и генеральный директор'),worksFor:{'@id':origin+'/#gpuniq'},knowsAbout:['Cloud computing','GPU infrastructure','Artificial intelligence','Software engineering'],sameAs:Object.values(social),subjectOf:{'@type':'Article',headline:feature.title,url:feature.href,datePublished:feature.date,inLanguage:feature.language,publisher:{'@type':'Organization',name:feature.publisher},about:{'@id':origin+'/#egor'}},mainEntityOfPage:{'@id':url+'#profile'}},
     {'@type':'Organization','@id':origin+'/#gpuniq',name:'GPUniq',url:company,founder:{'@id':origin+'/#egor'},sameAs:['https://github.com/GPUniq','https://pypi.org/project/GPUniq/','https://wellfound.com/company/gpuniq']},
     {'@type':'ImageObject','@id':origin+'/#portrait',contentUrl:photo,caption:alt,width:460,height:460}
    ]};
  const label=(index,text)=>`<div class="label"><span>0${index}</span>${text}</div>`;
- const trail = roadmap.map(([year,what,info,link,href],i)=>`<details name="journey"${i===3?' open':''}><summary><span class="year">${year}</span><span>${what}</span><i aria-hidden="true"></i></summary><div class="more"><p>${info}</p>${href?`<a class="inline" href="${href}">${link}${arrow}</a>`:''}</div></details>`).join('\n');
+ const trail = roadmap.map(({id,date,title,note,text,link},i)=>`<details id="${id}"${i===0?' open':''}>
+<summary><span class="year">${date}</span><span class="milestone">${title}<span>${note}</span></span><i aria-hidden="true"></i></summary>
+<div class="more"><p>${text}</p>${link?`<a class="inline" href="${link[1]}">${link[0]}${arrow}</a>`:''}</div></details>`).join('\n');
+ const featureDate = new Date(feature.date+'T12:00Z').toLocaleDateString(ru?'ru-RU':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+ const spotlight = `<a href="${feature.href}" class="spotlight" id="interview">
+ <div class="masthead" aria-hidden="true"><span>Forbes</span><b>Young</b></div>
+ <div><small>${feature.publisher} <span>/</span> <time datetime="${feature.date}">${featureDate}</time></small>
+ <h3>${feature.title}</h3><p>${feature.summary}</p><span class="inline">${t('Read on Instagram (RU)','Читать в Instagram')} ${arrow}</span></div></a>`;
  const cards=projects.map(([project,info,href])=>`<a class="project" href="${href}"><h3>${project}</h3><span>${info}</span>${arrow}</a>`).join('\n');
  const journal=media.map(([publisher,subject,href,date,id,length])=>`<a class="entry" href="${href}">${id?`<figure><img src="/${id}.jpg" alt="" width="320" height="180" loading="lazy"><span>${length}</span></figure>`:'<div class="vc" aria-hidden="true">vc<span>.ru</span></div>'}
  <div><small>${publisher} <span> / </span> <time datetime="${date}">${new Date(date+'T12:00Z').toLocaleDateString(ru?'ru-RU':'en-GB',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</time></small><h3>${subject}</h3></div>${arrow}</a>`).join('\n');
@@ -92,10 +99,13 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 </section>
 <section class="split about reveal" id="about">${label(1,pageTitle)}
 <div><h2>${about}</h2><p>${story}</p></div></section>
-<section id="journey" class="split journey reveal"><div>${label(2,journey)}${machine()}</div>
-<div><h2>${t('From code to cloud','От кода к облаку')}</h2><div class="steps">${trail}</div></div></section>
+<section id="journey" class="split journey reveal" aria-labelledby="journey-title">
+<div><div class="journey-aside">${label(2,journey)}${machine(roadmap.length)}</div></div>
+<div><h2 id="journey-title">${t('From bots to GPUniq','От ботов до GPUniq')}</h2>
+<div class="reading"><button hidden class="read-all" type="button" data-expand="${t('Read the full story','Читать целиком')}" data-collapse="${t('Collapse all','Свернуть всё')}" aria-controls="chapters" aria-expanded="false">${t('Read the full story','Читать целиком')}</button></div>
+<div class="steps" id="chapters">${trail}</div></div></section>
 <section class="split projects reveal" id="projects">${label(3,work)}<div><h2 class="sr">${svgTitle}</h2>${cards}</div></section>
-<section class="split media reveal" id="media">${label(4,press)}<div><h2>${t('Writing & video','Статьи и видео')}</h2>${journal}
+<section class="split media reveal" id="media">${label(4,press)}<div><h2>${t('Press, writing & video','Интервью, статьи и видео')}</h2>${spotlight}${journal}
 <a class="press" href="https://itsnew.ru/services/gpuniq.html"><span>ITSNEW</span>${t('GPUniq platform overview','Обзор платформы GPUniq')} ${arrow}</a></div></section>
 </main>
 <footer id="contact"><div class="wrap">

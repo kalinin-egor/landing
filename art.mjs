@@ -14,7 +14,7 @@ export const orbit = `<svg viewBox="0 0 310 198" class="orbit" aria-hidden="true
   </g></svg>`;
 
 // A layered isometric drawing. Each milestone moves the active plane.
-export function machine() {
+export function machine(count) {
   const pcb = Array.from({length:5}, (_,i) => {
     const traces = Array.from({length:12},(__,j) => `<path d="M${61+j*9} ${165-j*4.5} l68 34 31 -15.5 40 20"/>`).join('');
     return `<g class="layer l${i}" transform="translate(0 ${100-i*36})">
@@ -26,5 +26,5 @@ export function machine() {
        <path d="m115 157 65 32.5 65-32.5-65-32.5z"/>
        <path fill="currentColor" d="m136 157 44 22 44-22-44-22z"/></g></g>`;
   }).join('');
-  return `<figure class="machine" data-step="3" aria-hidden="true"><svg viewBox="0 0 360 334" fill="none" stroke-linejoin="round"><path stroke="#999" stroke-dasharray="3 4" d="M18 97v195M342 97v195M180 10v310"/>${pcb}</svg><output>04 / 05</output></figure>`;
+  return `<figure class="machine" data-step="0" aria-hidden="true"><svg viewBox="0 0 360 334" fill="none" stroke-linejoin="round"><path stroke="#999" stroke-dasharray="3 4" d="M18 97v195M342 97v195M180 10v310"/>${pcb}</svg><output>01 / ${String(count).padStart(2,'0')}</output></figure>`;
 }
