@@ -27,10 +27,10 @@ for ru in [False,True]:
 <body><header><a class="brand" href="#top">ek<span>.</span></a><nav><a href="#roadmap">{t('Roadmap','Планы')}</a><a href="#contact">{t('Contact','Связь')}</a><a class="lang" href="{t('/ru/','/')}" hreflang="{t('ru','en')}">{t('RU','EN')}</a></nav></header>
 <main id="top"><section class="hero"><div><small><i></i>{t('Founder & engineer','Основатель и инженер')}</small>
 <h1>{name.replace(' ','<br>')}<span>.</span></h1><p>{bio}</p>
-<div class="actions"><a class="cta" href="https://gpuniq.com/">GPUniq <b>↗</b></a><a href="{links[0]}">GitHub ↗</a></div></div>
+<div class="actions"><a class="cta" href="https://gpuniq.com/">GPUniq <b><em aria-hidden="true"></em></b></a><a href="{links[0]}">GitHub <em aria-hidden="true"></em></a></div></div>
 <figure><img src="/egor.jpg" alt="{name}" width="460" height="460" fetchpriority="high"><div class="star" aria-hidden="true"></div></figure></section>
 <section class="road" id="roadmap"><div><small><i></i>GPUniq</small><h2>{t('Roadmap','Планы')}</h2></div><div>{rows}</div></section>
-<section class="watch"><small>{t('Video journal','Видеодневник')}</small><a href="https://www.youtube.com/watch?v=yPlG6jLfzfc">{t('A day building GPUniq','День из жизни основателя GPUniq')} <b>↗</b></a></section>
-<footer id="contact"><h2>{t('Get in touch','Напиши мне')}<span>.</span></h2><nav><a href="{links[2]}">Telegram ↗</a><a href="{links[0]}">GitHub ↗</a><a href="{links[1]}">vc.ru ↗</a></nav></footer></main></body></html>'''
+<section class="watch"><small>{t('Video journal','Видеодневник')}</small><a href="https://www.youtube.com/watch?v=yPlG6jLfzfc">{t('A day building GPUniq','День из жизни основателя GPUniq')} <b><em aria-hidden="true"></em></b></a></section>
+<footer id="contact"><h2>{t('Get in touch','Напиши мне')}<span>.</span></h2><nav><a href="{links[2]}">Telegram <em aria-hidden="true"></em></a><a href="{links[0]}">GitHub <em aria-hidden="true"></em></a><a href="{links[1]}">vc.ru <em aria-hidden="true"></em></a></nav></footer></main></body></html>'''
  Path('dist'+t('','/ru')+'/index.html').write_text(html)
 Path('dist/sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+''.join(f'<url><loc>{base}{p}</loc><xhtml:link rel="alternate" hreflang="en" href="{base}/"/><xhtml:link rel="alternate" hreflang="ru" href="{base}/ru/"/></url>' for p in ['/','/ru/'])+'</urlset>')
