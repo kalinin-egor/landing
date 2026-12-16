@@ -1,0 +1,54 @@
+name: Deploy kalinin.ai
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kalinin-ai-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'kalinin-egor/landing' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Build static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          node build.mjs
+          node test.mjs
+          for page in index.html ru/index.html robots.txt sitemap.xml; do
+            test -s "dist/$page"
+          done
+          tar --format=ustar -C dist -czf "$RUNNER_TEMP/site.tar.gz" .
+
+      - name: Publish with restricted SSH key
+        shell: bash
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          dir="$(mktemp -d "$RUNNER_TEMP/kalinin.XXXXXXXX")"
+          trap 'rm -rf -- "$dir"' EXIT
+          printf '%s\n' "${DEPLOY_KNOWN_HOSTS:?}" > "$dir/known_hosts"
+          printf '%s\n' "${DEPLOY_SSH_KEY:?}" > "$dir/key"
+          unset DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS
+          ssh -T -F /dev/null -i "$dir/key" -o BatchMode=yes \
+            -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o "UserKnownHostsFile=$dir/known_hosts" -o GlobalKnownHostsFile=/dev/null \
+            -o UpdateHostKeys=no -o ConnectTimeout=15 -o ServerAliveInterval=20 \
+            "kalinin-deploy@${DEPLOY_HOST:?}" deploy < "$RUNNER_TEMP/site.tar.gz"

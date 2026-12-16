@@ -1,0 +1,7 @@
+[Unit]
+Description=Renew kalinin.ai certificates
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/certbot renew --cert-name kalinin.ai --config-dir /etc/letsencrypt-kalinin --work-dir /var/lib/letsencrypt-kalinin --logs-dir /var/log/letsencrypt-kalinin --no-directory-hooks --quiet --deploy-hook "/usr/sbin/nginx -t && /usr/bin/systemctl reload nginx"

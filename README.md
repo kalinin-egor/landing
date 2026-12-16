@@ -1,15 +1,21 @@
 # Egor Kalinin · kalinin.ai
 
-Run python3 build.py to generate English and Russian pages. CSS and images live in dist.
-Preview with python3 -m http.server 8111 --directory dist.
+Bilingual static site for [Egor Kalinin](https://kalinin.ai/), founder and CEO of GPUniq. The [Russian edition](https://kalinin.ai/ru/) shares the same profile and verified social links.
 
-## Deployment
-Only deploy to the selected secondary VPS after confirming its role and reviewing existing virtual hosts.
-Publish the contents of dist/ under /var/www/kalinin.ai. Keep any existing verification files.
-Add only the port 80 block from nginx.conf.example first. Check nginx -t before graceful reload.
-Obtain a certificate with certbot certonly --webroot -w /var/www/kalinin.ai -d kalinin.ai -d egorkalinin.com -d kalininegor.com
-Check the actual certificate paths, then enable both TLS blocks and retest before reload.
-Check / and /ru/ on all three domains. Secondary names must redirect once to the HTTPS canonical preserving paths and queries.
-For www, first confirm DNS and add names to the certificate and redirect blocks.
-Verify https://kalinin.ai/ using the account-specific files from Google Search Console and Yandex Webmaster.
-Submit https://kalinin.ai/sitemap.xml to both after confirming HTTP 200.
+## Local development
+
+Run these commands from the repository root with Node.js 20+ and Python 3.
+
+```sh
+node build.mjs
+node test.mjs
+python3 -m http.server 8111 --bind 127.0.0.1 --directory dist
+```
+
+Edit text, projects and links in `content.mjs`, SVG graphics in `art.mjs`, styles and behavior in `public/`, and metadata and templates in `build.mjs`. The build creates both languages, the sitemap, and versioned CSS and JS. No dependency installation is needed. The Inter font license is at `public/fonts/OFL.txt`. The portrait and video thumbnails are from Egor’s GitHub and YouTube profiles.
+
+## Publishing
+
+Push to main or manually run the Deploy kalinin.ai workflow on main. The job builds the static site, checks both language versions and sends a compressed archive with a pinned host key. Keep the three deploy secrets in GitHub Actions. The server accepts only a restricted upload command. It validates the archive, switches the live directory atomically and keeps five releases.
+
+The Nginx configuration and the certificate renewal timer in `ops/` are managed separately from the publishing job. Update the installed receiver manually when changing `ops/receive.py`. Preserve the site verification file and meta tag on future releases. The two alternate domains share the canonical host's certificate and redirect to the same path and query string.

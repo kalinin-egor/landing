@@ -1,0 +1,116 @@
+import { cpSync, mkdirSync, rmSync, writeFileSync, readFileSync, renameSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { content, company, call, social } from './content.mjs';
+import { arrow, brand, icons, orbit, machine } from './art.mjs';
+
+const origin = 'https://kalinin.ai';
+const paths = {en: '/', ru: '/ru/', 'x-default': '/'};
+const links = Object.entries(paths);
+const photo = origin+'/egor-kalinin.jpg';
+rmSync('dist', {recursive:true, force:true});
+mkdirSync('dist/ru', {recursive:true});
+cpSync('public','dist',{recursive:true});
+function asset(name) {
+  const hash = createHash('sha256').update(readFileSync('dist/'+name)).digest('hex').slice(0,10);
+  const target = name.replace('site.', 'site-'+hash+'.');
+  renameSync('dist/'+name, 'dist/'+target);
+  return '/'+target;
+}
+const css=asset('site.css'), js=asset('site.js');
+const alternates = links.map(([lang,p]) => `<link rel="alternate" hreflang="${lang}" href="${origin+p}">`).join('\n');
+const profiles = Object.entries(social).map(([name,url])=>`<a href="${url}">${name}${arrow}</a>`).join('');
+const buttons = Object.entries(icons).map(([name,icon])=>`<a href="${social[name]}" aria-label="${name}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icon}</svg></a>`).join('');
+function render(lang) {
+ const ru=lang==='ru', t=(en,r)=>ru?r:en, url=origin+paths[lang];
+ const {name,role,intro,description,about,story,roadmap,projects,media}=content(ru);
+ const title=name+' — '+role;
+ const alt = name+t(', founder and CEO of GPUniq',', основатель и CEO GPUniq');
+ const pageTitle=t('About','Обо мне'), journey=t('Journey','Мой путь'), press=t('Media','Медиа'), contact=t('Contact','Связаться'), work=t('Projects','Проекты');
+ const svgTitle=t('My work','Мои проекты');
+ const schema = {
+   '@context':'https://schema.org','@graph':[
+    {'@type':'ProfilePage','@id':url+'#profile',url,name:title,description,inLanguage:lang,mainEntity:{'@id':origin+'/#egor'},primaryImageOfPage:{'@id':origin+'/#portrait'},hasPart:media.map(([,name,url,datePublished,id])=>({'@type':'CreativeWork',name,url,datePublished,author:{'@id':origin+'/#egor'},...(id?{thumbnailUrl:origin+'/'+id+'.jpg'}:{})}))},
+    {'@type':'Person','@id':origin+'/#egor',name,alternateName:[t('Егор Калинин','Egor Kalinin'),'Yegor Kalinin','Калинин Егор'],givenName:t('Egor','Егор'),familyName:t('Kalinin','Калинин'),url:origin+'/',image:photo,description:about+' '+story,jobTitle:t('Founder and CEO','Основатель и генеральный директор'),worksFor:{'@id':origin+'/#gpuniq'},knowsAbout:['Cloud computing','GPU infrastructure','Artificial intelligence','Software engineering'],sameAs:Object.values(social),mainEntityOfPage:{'@id':url+'#profile'}},
+    {'@type':'Organization','@id':origin+'/#gpuniq',name:'GPUniq',url:company,founder:{'@id':origin+'/#egor'},sameAs:['https://github.com/GPUniq','https://pypi.org/project/GPUniq/','https://wellfound.com/company/gpuniq']},
+    {'@type':'ImageObject','@id':origin+'/#portrait',contentUrl:photo,caption:alt,width:460,height:460}
+   ]};
+ const label=(index,text)=>`<div class="label"><span>0${index}</span>${text}</div>`;
+ const trail = roadmap.map(([year,what,info,link,href],i)=>`<details name="journey"${i===3?' open':''}><summary><span class="year">${year}</span><span>${what}</span><i aria-hidden="true"></i></summary><div class="more"><p>${info}</p>${href?`<a class="inline" href="${href}">${link}${arrow}</a>`:''}</div></details>`).join('\n');
+ const cards=projects.map(([project,info,href])=>`<a class="project" href="${href}"><h3>${project}</h3><span>${info}</span>${arrow}</a>`).join('\n');
+ const journal=media.map(([publisher,subject,href,date,id,length])=>`<a class="entry" href="${href}">${id?`<figure><img src="/${id}.jpg" alt="" width="320" height="180" loading="lazy"><span>${length}</span></figure>`:'<div class="vc" aria-hidden="true">vc<span>.ru</span></div>'}
+ <div><small>${publisher} <span> / </span> <time datetime="${date}">${new Date(date+'T12:00Z').toLocaleDateString(ru?'ru-RU':'en-GB',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</time></small><h3>${subject}</h3></div>${arrow}</a>`).join('\n');
+ return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<meta name="author" content="${name}">
+<meta name="yandex-verification" content="b6d1316e106eb8a2">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="${url}">
+${alternates}
+<meta property="og:type" content="profile">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${url}">
+<meta property="og:locale" content="${t('en_US','ru_RU')}">
+<meta property="og:locale:alternate" content="${t('ru_RU','en_US')}">
+<meta property="og:site_name" content="${name}">
+<meta property="og:image" content="${origin}/og-${lang}.jpg">
+<meta property="og:image:alt" content="${alt}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@kalinin_ceo">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="${origin}/og-${lang}.jpg">
+<meta name="twitter:image:alt" content="${alt}">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>':''}
+<link rel="stylesheet" href="${css}">
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
+<script defer src="${js}"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">${t('Skip to content','К содержанию')}</a>
+<header class="wrap"><a class="home" href="#top" aria-label="${name}">${brand}</a>
+<nav id="nav" aria-label="${t('Main','Разделы')}"><a href="#about">${pageTitle}</a><a href="#journey">${journey}</a><a href="#projects">${work}</a><a href="#media">${press}</a></nav>
+<div class="tools"><div class="language"><a lang="en" hreflang="en" href="/" ${ru?'':'aria-current="page"'}>EN</a><span>/</span><a lang="ru" hreflang="ru" href="/ru/" ${ru?'aria-current="page"':''}>RU</a></div>
+<a class="pill" href="#contact">${contact} ${arrow}</a>
+<button class="mobile" type="button" aria-label="${t('Menu','Меню')}" aria-controls="nav" aria-expanded="false"><span></span><span></span></button></div></header>
+<main id="main" class="wrap">
+<section class="hero" aria-labelledby="name">
+<div class="hero-text">
+<p class="role"><span class="spark" aria-hidden="true">${Array.from({length:6},()=>'<i></i>').join('')}</span>${role}</p>
+<h1 id="name">${name.split(' ').join(' <br>')}<span class="period"></span></h1>
+<p class="intro">${intro}</p>
+<div class="actions"><a class="pill primary" href="${company}">${t('Explore GPUniq','Открыть GPUniq')} ${arrow}</a><div class="icons">${buttons}</div></div></div>
+<figure class="portrait"><div><img src="/egor-kalinin.jpg" width="460" height="460" alt="${alt}" fetchpriority="high"></div>${orbit}</figure>
+</section>
+<section class="split about reveal" id="about">${label(1,pageTitle)}
+<div><h2>${about}</h2><p>${story}</p></div></section>
+<section id="journey" class="split journey reveal"><div>${label(2,journey)}${machine()}</div>
+<div><h2>${t('From code to cloud','От кода к облаку')}</h2><div class="steps">${trail}</div></div></section>
+<section class="split projects reveal" id="projects">${label(3,work)}<div><h2 class="sr">${svgTitle}</h2>${cards}</div></section>
+<section class="split media reveal" id="media">${label(4,press)}<div><h2>${t('Writing & video','Статьи и видео')}</h2>${journal}
+<a class="press" href="https://itsnew.ru/services/gpuniq.html"><span>ITSNEW</span>${t('GPUniq platform overview','Обзор платформы GPUniq')} ${arrow}</a></div></section>
+</main>
+<footer id="contact"><div class="wrap">
+<div class="split contact">${label(5,t('Contact','Контакты'))}<div><h2>${t('Let’s talk','На связи')}<span class="period"></span></h2>
+<div class="actions"><a class="pill light" href="${social.Telegram}">Telegram ${arrow}</a><a class="inline" href="${call}">${t('Book a call','Назначить встречу')} ${arrow}</a></div>
+<nav aria-label="${t('Public profiles','Профили')}">${profiles}</nav></div></div>
+<div class="bottom"><span>© ${name} 2026</span><a href="#top">${t('Back to top','Наверх')} ${arrow}</a></div></div></footer>
+</body></html>`;
+}
+for (const lang of ['en','ru']) writeFileSync('dist'+paths[lang]+'index.html',render(lang));
+const altXML=alternates.replaceAll('<link','<xhtml:link').replaceAll('>','/>');
+writeFileSync('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${['/','/ru/'].map(p=>`<url><loc>${origin+p}</loc>
+${altXML}
+<image:image><image:loc>${photo}</image:loc></image:image></url>`).join('\n')}
+</urlset>`);
+writeFileSync('dist/404.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 — Egor Kalinin</title><link rel="stylesheet" href="${css}"></head><body><main class="wrap error"><h1>404<span class="period"></span></h1><p>Page not found / Страница не найдена</p><a class="pill" href="/">Egor Kalinin ${arrow}</a> <a class="pill" href="/ru/" lang="ru">Егор Калинин ${arrow}</a></main></body></html>`);
