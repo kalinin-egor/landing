@@ -3,6 +3,7 @@
   const $=s=>document.querySelector(s);
   const dialog=$('#privacy'),opt=$('#optout'),entry=$('.privacy');
   const ru=document.documentElement.lang==='ru';
+  const overview=document.body.classList.contains('case');
   const forced=navigator.globalPrivacyControl===true || navigator.doNotTrack==='1';
   const key='kalinin-analytics-off';
   const status=$('#privacy small');
@@ -80,7 +81,7 @@
     const bytes=crypto.getRandomValues(new Uint8Array(12));
     const id=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
     view={id,language,device,source:tag('source')||ref(),medium:tag('medium'),
-      campaign:tag('campaign'),depth:0,seconds:0,events:{}};
+      campaign:tag('campaign'),depth:0,seconds:0,events:overview?{'page.gpuniq':1}:{}};
     elapsed=0;
     last=performance.now();
     depth();
@@ -129,7 +130,11 @@
     if(!view|| (e.type==='auxclick' && e.button!==1))return;
     const el=e.target.closest('button,summary,a');
     if(!el || el.closest('#privacy,.privacy'))return;
-    if(el.matches('summary')){
+    if(el.matches('a')&&el.origin===location.origin&&/^\/(?:ru\/)?gpuniq\/$/.test(el.pathname)&&!overview)add('overview');
+    else if(el.matches('.modes button'))add(['use_gpu','use_api','use_tools'][Array.from(el.parentElement.children).indexOf(el)]);
+    else if(el.matches('a[download]'))add('link_file');
+    else if(el.matches('summary')){
+      if(overview)return;
       if(el.parentElement.open)return;
       add('chapter.'+el.parentElement.id);
     }else if(el.matches('.pager button')){
@@ -148,10 +153,11 @@
     else if(el.matches('header .pill'))add('contact');
     else if(el.matches('.about a'))add('chapter.'+el.hash.slice(1));
     else if(el.matches('a')&&el.origin!==location.origin){
-      const dest=goals[el.hostname.replace(/^www\./,'')];
-      if(!dest)return;
+      if(el.matches('.resource'))add('resource');
+      const dest=el.hostname.endsWith('.gpuniq.com')?'gpuniq':goals[el.hostname.replace(/^www\./,'')];
+      if(!dest||dest==='coursera'){if(el.matches('.resource'))send();return;}
       add('out.'+dest);
-      const place=el.closest('.hero')?'hero':el.closest('#contact')?'footer':
+      const place=overview?'case':el.closest('.hero')?'hero':el.closest('#contact')?'footer':
         el.closest('#projects')?'projects':el.closest('#media')?'media':'journey';
       add('at.'+place+'.'+dest);
       if(el.pathname.includes('/p/DDSHSjsCTXe'))add('interview');

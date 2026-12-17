@@ -106,11 +106,11 @@ export function journey(ru) {
       link: [t('Stormy at Y Combinator','Stormy в Y Combinator'), 'https://www.ycombinator.com/companies/stormy']
     },
     {
-      id: 'gpuniq-cloud', date: '2025', title: 'GPUniq Cloud',
+      id: 'gpuniq-cloud', date: t('Jul 2025','Июл 2025'), title: 'GPUniq Cloud',
       note: t('Founder and CEO', 'Основатель и CEO'),
       text: t(
-        'At 19 I started GPUniq. I wanted a developer with a training script to be able to pick a GPU, start a container and run that script without buying a machine. In October I published our first Python package, giving developers a way to work with GPUniq from their own code.',
-        'В 19 лет я основал GPUniq. Мне хотелось, чтобы разработчик мог взять свой скрипт обучения, выбрать видеокарту и запустить контейнер без покупки сервера. В октябре я опубликовал первый пакет GPUniq для Python. Теперь с облаком можно было работать прямо из своего кода.'
+        'I was 19 when we launched GPUniq on July 19, 2025. I wanted a developer with a training script to be able to pick a GPU, start a container and run that script without buying a machine. On October 6 I published our first Python package, giving developers a way to work with GPUniq from their own code.',
+        '19 июля 2025 года мы запустили GPUniq. Мне было 19 лет. Мне хотелось, чтобы разработчик мог взять свой скрипт обучения, выбрать видеокарту и запустить контейнер без покупки сервера. 6 октября я опубликовал первый пакет GPUniq для Python. Теперь с облаком можно было работать прямо из своего кода.'
       ),
       link: [t('GPUniq 0.1.0 on PyPI','GPUniq 0.1.0 на PyPI'), 'https://pypi.org/project/GPUniq/0.1.0/']
     },
@@ -131,7 +131,7 @@ export function journey(ru) {
         'Sometimes a developer just needs a model to generate a few seconds of video. We added an API to GPUniq so teams could send a request directly to a model and try another one through the same integration. I work on how we route those requests and how a developer can trace a failed job.',
         'Иногда разработчику нужно просто сгенерировать несколько секунд видео. Для таких задач мы добавили в GPUniq единый API. Через него можно отправить запрос готовой модели и попробовать другую, сохранив ту же интеграцию. Я работаю над маршрутизацией запросов и тем, чтобы разработчик мог разобраться, почему конкретная задача завершилась с ошибкой.'
       ),
-      link: [t('Explore GPUniq','Перейти на GPUniq'), 'https://gpuniq.com/']
+      link: [t('Product, releases and links','Продукт, релизы и ссылки'), t('/gpuniq/','/ru/gpuniq/')]
     },
     {
       id: 'next', date: t('Next','В планах'),

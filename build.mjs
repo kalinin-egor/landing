@@ -4,6 +4,17 @@ import { content, company, call, social } from './content.mjs';
 import { arrow, brand, icons, machine, coil } from './art.mjs';
 import { completedCourses } from './courses.mjs';
 
+import { productPage, routes, alternates as caseAlternates, linkFile } from './gpuniq.mjs';
+function privacyDialog(lang){
+ const t=(en,r)=>lang==='ru'?r:en;
+ return `<dialog id="privacy" aria-labelledby="privacy-title">
+<h2 id="privacy-title">${t('Site analytics','Аналитика сайта')}</h2>
+<p>${t('I measure page views, traffic sources, campaign tags, screen size category, language, reading time, scroll depth and interactions with links and sections. A random code groups actions within this page load. The analytics database on my server keeps these records for up to 90 days, without IP addresses, tracking cookies or session recordings.','Я считаю просмотры, источники переходов, рекламные метки, тип экрана, язык, время на странице, глубину прокрутки и действия с разделами и ссылками. Случайный код объединяет действия в рамках одной загрузки страницы. Записи хранятся до 90 дней на моём сервере. В базе аналитики нет IP-адресов, отслеживающих cookie и записей экрана.')}</p>
+<p>${t('If you opt out, only that preference is saved in this browser.','Если отключишь аналитику, в этом браузере сохранится только настройка отказа.')}</p>
+<label><input type="checkbox" id="optout">${t('Disable analytics in this browser','Отключить аналитику в этом браузере')}</label>
+<small role="status"></small><button class="pill" type="button">${t('Close','Закрыть')}</button></dialog>`;
+}
+
 const origin = 'https://kalinin.ai';
 const paths = {en: '/', ru: '/ru/', 'x-default': '/'};
 const links = Object.entries(paths);
@@ -19,6 +30,7 @@ function asset(name) {
   return '/'+target;
 }
 const css=asset('site.css'), js=asset('site.js'), scenes=asset('scenes.js'), analytics=asset('insights.js');
+const caseCss=asset('gpuniq.css'), caseJs=asset('gpuniq.js');
 const alternates = links.map(([lang,p]) => `<link rel="alternate" hreflang="${lang}" href="${origin+p}">`).join('\n');
 const profiles = Object.entries(social).map(([name,url])=>`<a href="${url}">${name}${arrow}</a>`).join('');
 const buttons = Object.entries(icons).map(([name,icon])=>`<a href="${social[name]}" aria-label="${name}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icon}</svg></a>`).join('');
@@ -42,7 +54,7 @@ function render(lang) {
    '@context':'https://schema.org','@graph':[
     {'@type':'ProfilePage','@id':url+'#profile',url,name:title,description,inLanguage:lang,mainEntity:{'@id':origin+'/#egor'},primaryImageOfPage:{'@id':origin+'/#portrait'},hasPart:media.map(([,name,url,datePublished,id])=>({'@type':'CreativeWork',name,url,datePublished,author:{'@id':origin+'/#egor'},...(id?{thumbnailUrl:origin+'/'+id+'.jpg'}:{})}))},
     {'@type':'Person','@id':origin+'/#egor',name,alternateName:[t('Егор Калинин','Egor Kalinin'),'Yegor Kalinin','Калинин Егор'],givenName:t('Egor','Егор'),familyName:t('Kalinin','Калинин'),url:origin+'/',image:photo,description:about+' '+story,jobTitle:t('Founder and CEO','Основатель и генеральный директор'),worksFor:{'@id':origin+'/#gpuniq'},knowsAbout:['Cloud computing','GPU infrastructure','Artificial intelligence','Software engineering'],sameAs:Object.values(social),subjectOf:{'@type':'Article',headline:feature.title,url:feature.href,datePublished:feature.date,inLanguage:feature.language,publisher:{'@type':'Organization',name:feature.publisher},about:{'@id':origin+'/#egor'}},mainEntityOfPage:{'@id':url+'#profile'}},
-    {'@type':'Organization','@id':origin+'/#gpuniq',name:'GPUniq',url:company,founder:{'@id':origin+'/#egor'},sameAs:['https://github.com/GPUniq','https://pypi.org/project/GPUniq/','https://wellfound.com/company/gpuniq']},
+    {'@type':'Organization','@id':origin+'/#gpuniq',name:'GPUniq',url:company,mainEntityOfPage:origin+routes[lang],founder:{'@id':origin+'/#egor'},sameAs:['https://github.com/GPUniq','https://pypi.org/project/GPUniq/','https://wellfound.com/company/gpuniq']},
     {'@type':'ImageObject','@id':origin+'/#portrait',contentUrl:photo,caption:alt,width:1320,height:1270}
    ]};
  schema['@graph'][1].hasCredential = courses.map(({name,id,url,lang,partners,date})=>({
@@ -137,7 +149,7 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 <main id="main" class="wrap">
 <section class="hero" aria-labelledby="name">
 <div class="hero-text">
-<p class="role"><span class="spark" aria-hidden="true">${Array.from({length:6},()=>'<i></i>').join('')}</span>${role}</p>
+<p class="role"><span class="spark" aria-hidden="true">${Array.from({length:6},()=>'<i></i>').join('')}</span><a class="case-link" href="${routes[lang]}">${role} ${arrow}</a></p>
 <h1 id="name">${name.split(' ').map((word,i)=>`<span class="name-line"><span>${word}${i?'<span class="period"></span>':''}</span></span>`).join(' ')}</h1>
 <p class="intro">${intro}</p>
 <div class="actions"><a class="pill primary" href="${company}">${t('Explore GPUniq','Открыть GPUniq')} ${arrow}</a><div class="icons">${buttons}</div></div></div>
@@ -162,12 +174,7 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 <div class="actions"><a class="pill light" href="${social.Telegram}">Telegram ${arrow}</a><a class="inline" href="${call}">${t('Book a call','Назначить встречу')} ${arrow}</a></div>
 <nav aria-label="${t('Public profiles','Профили')}">${profiles}</nav></div></div>
 <div class="bottom"><span>© ${name} 2026</span><button class="privacy" hidden type="button" aria-haspopup="dialog">${t('Privacy','Приватность')}</button><a href="#top">${t('Back to top','Наверх')} ${arrow}</a></div></div></footer>
-<dialog id="privacy" aria-labelledby="privacy-title">
-<h2 id="privacy-title">${t('Site analytics','Аналитика сайта')}</h2>
-<p>${t('I measure page views, traffic sources, campaign tags, screen size category, language, reading time, scroll depth and interactions with links and sections. A random code groups actions within this page load. The analytics database on my server keeps these records for up to 90 days, without IP addresses, tracking cookies or session recordings.','Я считаю просмотры, источники переходов, рекламные метки, тип экрана, язык, время на странице, глубину прокрутки и действия с разделами и ссылками. Случайный код объединяет действия в рамках одной загрузки страницы. Записи хранятся до 90 дней на моём сервере. В базе аналитики нет IP-адресов, отслеживающих cookie и записей экрана.')}</p>
-<p>${t('If you opt out, only that preference is saved in this browser.','Если отключишь аналитику, в этом браузере сохранится только настройка отказа.')}</p>
-<label><input type="checkbox" id="optout">${t('Disable analytics in this browser','Отключить аналитику в этом браузере')}</label>
-<small role="status"></small><button class="pill" type="button">${t('Close','Закрыть')}</button></dialog>
+${privacyDialog(lang)}
 <dialog class="viewer" aria-label="${t('Preview','Просмотр')}">
 <button type="button" aria-label="${t('Close','Закрыть')}" autofocus><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="m4 4 14 14M18 4 4 18" stroke="currentColor" stroke-width="1.7"/></svg></button>
 <div class="viewer-frame"></div>
@@ -176,6 +183,13 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 </body></html>`;
 }
 for (const lang of ['en','ru']) writeFileSync('dist'+paths[lang]+'index.html',render(lang));
+for(const lang of ['en','ru']){
+ const dir='dist'+routes[lang];
+ mkdirSync(dir,{recursive:true});
+ writeFileSync(dir+'index.html',productPage(lang,{css,caseCss,caseJs,analytics,privacy:privacyDialog(lang)}));
+}
+writeFileSync('dist/gpuniq/links.txt',linkFile);
+const caseXML=caseAlternates.replaceAll('<link','<xhtml:link').replaceAll('>','/>');
 const altXML=alternates.replaceAll('<link','<xhtml:link').replaceAll('>','/>');
 const imageXML=[photo,...journeyPhotos(content(false).roadmap).map(image=>origin+image.src)]
   .map(url=>`<image:image><image:loc>${url}</image:loc></image:image>`).join('\n');
@@ -184,5 +198,7 @@ writeFileSync('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 ${['/','/ru/'].map(p=>`<url><loc>${origin+p}</loc>
 ${altXML}
 ${imageXML}</url>`).join('\n')}
+${['en','ru'].map(lang=>`<url><loc>${origin+routes[lang]}</loc>
+${caseXML}</url>`).join('\n')}
 </urlset>`);
 writeFileSync('dist/404.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 — Egor Kalinin</title><link rel="stylesheet" href="${css}"></head><body><main class="wrap error"><h1>404<span class="period"></span></h1><p>Page not found / Страница не найдена</p><a class="pill" href="/">Egor Kalinin ${arrow}</a> <a class="pill" href="/ru/" lang="ru">Егор Калинин ${arrow}</a></main></body></html>`);

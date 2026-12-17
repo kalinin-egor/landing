@@ -1,0 +1,598 @@
+[
+ [
+  "news",
+  "Публикации и видео",
+  "Posts and videos",
+  [
+   [
+    "vc.ru",
+    "https://vc.ru/services/2681287-gpuniq-arenda-gpu-uskorenie-proektov",
+    "Мой разбор аренды GPU со скриншотами первых версий",
+    "My walkthrough of GPU rentals, with early screenshots"
+   ],
+   [
+    "YouTube · 05.11.2025",
+    "https://www.youtube.com/watch?v=yPlG6jLfzfc",
+    "Один день из жизни основателя GPUniq",
+    "A day in my life building GPUniq"
+   ],
+   [
+    "YouTube · 23.11.2025",
+    "https://www.youtube.com/watch?v=UI2O59Lk1j8",
+    "Что я делал в стартапе из YC и как строю свой продукт",
+    "My time at a YC startup and building a product of my own"
+   ],
+   [
+    "YouTube · Egor Kalinin",
+    "https://www.youtube.com/channel/UChqN0PCFq5zq1I-CzkVBGhg",
+    "Канал основателя",
+    "My channel"
+   ],
+   [
+    "vc.ru · Egor Kalinin",
+    "https://vc.ru/id5635631",
+    "Авторская колонка",
+    "My posts"
+   ],
+   [
+    "GPUniq Blog",
+    "https://gpuniq.com/blog",
+    "Статьи команды об API, ценах и выборе GPU",
+    "Our articles on APIs, pricing and picking a GPU"
+   ],
+   [
+    "GPUniq Updates",
+    "https://gpuniq.com/updates",
+    "Первые релизы платформы с июля 2025 года",
+    "Platform releases starting in July 2025"
+   ],
+   [
+    "GPUniq Docs",
+    "https://docs.gpuniq.com/changelog",
+    "Журнал изменений API, SDK и CLI",
+    "API, SDK and CLI release notes"
+   ]
+  ]
+ ],
+ [
+  "profiles",
+  "Компания и команда",
+  "Company and team",
+  [
+   [
+    "About GPUniq",
+    "https://gpuniq.com/about",
+    "О платформе и методике сбора данных",
+    "The platform and how we collect price data"
+   ],
+   [
+    "Wellfound",
+    "https://wellfound.com/company/gpuniq",
+    "Профиль GPUniq и основатель",
+    "Company and founder profile"
+   ],
+   [
+    "Wellfound · Funding",
+    "https://wellfound.com/company/gpuniq/funding",
+    "Раунд pre-seed в декабре 2025 года",
+    "The December 2025 pre-seed round"
+   ],
+   [
+    "Wellfound · People",
+    "https://wellfound.com/company/gpuniq/people",
+    "Страница команды",
+    "Team page"
+   ],
+   [
+    "Wellfound · Jobs",
+    "https://wellfound.com/company/gpuniq/jobs",
+    "Раздел вакансий",
+    "Job board"
+   ],
+   [
+    "Astana Hub",
+    "https://astanahub.com/account/v2/company/31150/profile/about/",
+    "Профиль на площадке технопарка",
+    "Company listing on the tech hub platform"
+   ],
+   [
+    "Foundersbase",
+    "https://foundersbase.com/startup/1509",
+    "Карточка с описанием маршрутизации запросов. Название в каталоге написано как GPUinq.com",
+    "Model routing overview. The listing spells the name GPUinq.com"
+   ],
+   [
+    "GetLatka",
+    "https://getlatka.com/companies/gpuniq",
+    "Карточка компании. Данные агрегатора могут меняться",
+    "Company profile. Figures are maintained by the directory"
+   ],
+   [
+    "GetLatka · Egor Kalinin",
+    "https://getlatka.com/people/egor-kalinin",
+    "Профиль основателя и CEO",
+    "Founder and CEO profile"
+   ],
+   [
+    "AdviseIQ",
+    "https://adviseiq.ai/company/gpuniq",
+    "Профиль компании и сведения о финансировании",
+    "Company and funding overview"
+   ],
+   [
+    "HireHi",
+    "https://hirehi.ru/finance/finansovyi-menedzher-ai-produktov-185999",
+    "Вакансия финансового менеджера от 27 октября 2026 года",
+    "Finance manager opening posted October 27, 2026"
+   ]
+  ]
+ ],
+ [
+  "reviews",
+  "Каталоги и сравнения",
+  "Directories and comparisons",
+  [
+   [
+    "AIList.ru",
+    "https://ailist.ru/tools/gpuniq/",
+    "Описание сервиса и сценарии использования",
+    "Service overview and use cases"
+   ],
+   [
+    "DeepMe",
+    "https://deepme.ru/products/gpuniq/",
+    "Обзор аренды GPU и API на русском",
+    "Russian overview of GPU rentals and APIs"
+   ],
+   [
+    "ITSNEW",
+    "https://itsnew.ru/services/gpuniq.html",
+    "Карточка сервиса с описанием способов оплаты",
+    "Service listing with payment options"
+   ],
+   [
+    "Neuro-AI",
+    "https://neuro-ai.ru/products/gpuniq.html",
+    "Российский каталог инструментов ИИ",
+    "Russian AI tools directory"
+   ],
+   [
+    "GPUZone",
+    "https://www.gpuzone.com/providers/gpuniq",
+    "Профиль облачного провайдера",
+    "Cloud provider profile"
+   ],
+   [
+    "Compute Comparison",
+    "https://computecomparison.com/provider/gpuniq",
+    "Характеристики провайдера и сравнение цен",
+    "Provider details and price comparison"
+   ],
+   [
+    "Compute Comparison · GMI Cloud",
+    "https://computecomparison.com/compare-gpu-cloud-providers/gmi-cloud-vs-gpuniq",
+    "Сравнение двух провайдеров",
+    "Side-by-side provider comparison"
+   ],
+   [
+    "Frontier Atlas",
+    "https://www.frontieratlas.tech/hardware/gpu-cloud",
+    "GPUniq в общей таблице поставщиков GPU",
+    "GPUniq in the GPU rental market table"
+   ],
+   [
+    "AlternativeTo",
+    "https://alternativeto.net/software/gpuniq/about/",
+    "Описание и альтернативы",
+    "Product profile and alternatives"
+   ],
+   [
+    "SaaSHub",
+    "https://www.saashub.com/gpuniq",
+    "Профиль сервиса и похожие продукты",
+    "Listing and related services"
+   ],
+   [
+    "SaaSHub · Status",
+    "https://www.saashub.com/gpuniq-status",
+    "Сторонняя страница доступности сервиса",
+    "Third-party availability page"
+   ],
+   [
+    "SourceForge",
+    "https://sourceforge.net/software/product/GPUniq/",
+    "Карточка платформы в каталоге ПО",
+    "Software directory profile"
+   ],
+   [
+    "Slashdot",
+    "https://slashdot.org/software/p/GPUniq/",
+    "Описание продукта и сравнения",
+    "Product overview and comparisons"
+   ],
+   [
+    "Top Business Software",
+    "https://topbusinesssoftware.com/products/GPUniq/reviews/",
+    "Характеристики и раздел отзывов",
+    "Features and review section"
+   ],
+   [
+    "Capterra",
+    "https://www.capterra.com/p/10152565/GPUniq/",
+    "Профиль облачной платформы",
+    "Cloud platform listing"
+   ],
+   [
+    "GetApp",
+    "https://www.getapp.com/all-software/a/gpuniq/",
+    "Карточка продукта и функции",
+    "Product listing and features"
+   ],
+   [
+    "Software Advice",
+    "https://www.softwareadvice.com/product/655474-GPUniq/",
+    "Обзор функций платформы",
+    "Software feature overview"
+   ],
+   [
+    "WebCatalog",
+    "https://webcatalog.io/en/apps/gpuniq",
+    "Сторонняя оболочка для веб-версии",
+    "Third-party desktop wrapper"
+   ]
+  ]
+ ],
+ [
+  "product",
+  "Продукт и инструменты",
+  "Product and tools",
+  [
+   [
+    "GPUniq",
+    "https://gpuniq.com/",
+    "Международная версия сайта",
+    "International homepage"
+   ],
+   [
+    "GPUniq · RU",
+    "https://gpuniq.com/ru",
+    "Русская версия сайта",
+    "Russian homepage"
+   ],
+   [
+    "GPU Marketplace",
+    "https://gpuniq.com/search",
+    "Выбрать сервер по цене, памяти и региону",
+    "Choose a server by price, memory and region"
+   ],
+   [
+    "Dex Cloud",
+    "https://gpuniq.com/dex-cloud",
+    "Подобрать сервер по типу GPU",
+    "Match a server to a GPU type"
+   ],
+   [
+    "GPU Rental",
+    "https://gpuniq.com/gpu-rental",
+    "Как устроена аренда GPU",
+    "How GPU rental works"
+   ],
+   [
+    "AI API",
+    "https://gpuniq.com/ai-api",
+    "Подключение моделей и пример запроса",
+    "Connecting a model and sending a request"
+   ],
+   [
+    "Models",
+    "https://gpuniq.com/models",
+    "Каталог моделей с ценами",
+    "Model catalog with pricing"
+   ],
+   [
+    "AI Chat",
+    "https://gpuniq.com/chat",
+    "Интерфейс для работы с моделями",
+    "Use models in the browser"
+   ],
+   [
+    "AI Subscriptions",
+    "https://gpuniq.com/ai-subscriptions",
+    "Подписки на ИИ-сервисы с оплатой в рублях",
+    "AI subscriptions with ruble payments"
+   ],
+   [
+    "VRAM Calculator",
+    "https://gpuniq.com/vram-calculator",
+    "Расчёт видеопамяти для выбранной модели",
+    "Estimate memory for a model"
+   ],
+   [
+    "GPU Statistics",
+    "https://gpuniq.com/statistics",
+    "Цены и наличие видеокарт",
+    "GPU pricing and availability"
+   ],
+   [
+    "GPU Cloud Price Index",
+    "https://gpuniq.com/gpu-price-index",
+    "Динамика медианных цен и методика расчёта",
+    "Median price trends and methodology"
+   ],
+   [
+    "GPU Guides",
+    "https://gpuniq.com/gpus",
+    "Выбор GPU под разные задачи",
+    "Choosing hardware by workload"
+   ],
+   [
+    "Integrations",
+    "https://gpuniq.com/integrations",
+    "Подключение Claude Code, Cursor и VS Code",
+    "Connecting Claude Code, Cursor and VS Code"
+   ],
+   [
+    "MCP",
+    "https://gpuniq.com/mcp",
+    "Данные о ценах и наличии GPU для ИИ-агентов",
+    "Price and availability data for AI agents"
+   ],
+   [
+    "Skills",
+    "https://gpuniq.com/skills",
+    "Инструкции для агентов, работающих с кодом",
+    "Guides for coding agents"
+   ],
+   [
+    "CLI",
+    "https://gpuniq.com/cli",
+    "Аренда и управление из терминала",
+    "Rental and management in the terminal"
+   ]
+  ]
+ ],
+ [
+  "dev",
+  "Код и расширения",
+  "Code and extensions",
+  [
+   [
+    "GPUniq Docs",
+    "https://docs.gpuniq.com/",
+    "Документация платформы",
+    "Platform documentation"
+   ],
+   [
+    "Quickstart",
+    "https://docs.gpuniq.com/quickstart",
+    "Первый запуск GPU",
+    "Launch your first GPU instance"
+   ],
+   [
+    "GPUniq SDK",
+    "https://docs.gpuniq.com/sdk",
+    "Руководство по библиотеке для Python",
+    "Python library guide"
+   ],
+   [
+    "GitHub · GPUniq",
+    "https://github.com/GPUniq",
+    "Публичные репозитории команды",
+    "Our public repositories"
+   ],
+   [
+    "GitHub · Python SDK",
+    "https://github.com/GPUniq/GPUniq",
+    "Исходный код SDK и примеры использования",
+    "SDK source code and examples"
+   ],
+   [
+    "GitHub · Agent",
+    "https://github.com/GPUniq/agent",
+    "Агент подключения серверов к GPUniq",
+    "Agent for connecting servers to GPUniq"
+   ],
+   [
+    "GitHub · IDE extension",
+    "https://github.com/GPUniq/IDE-extension",
+    "Код расширения для VS Code и Cursor",
+    "Source for the VS Code and Cursor extension"
+   ],
+   [
+    "Visual Studio Marketplace",
+    "https://marketplace.visualstudio.com/items?itemName=GPUniq.gpuniq",
+    "Расширение GPUniq для редактора",
+    "GPUniq editor extension"
+   ],
+   [
+    "Open VSX",
+    "https://open-vsx.org/extension/GPUniq/gpuniq",
+    "Расширение GPUniq в открытом реестре",
+    "Extension in the open registry"
+   ],
+   [
+    "Socket",
+    "https://socket.dev/openvsx/package/gpuniq.gpuniq",
+    "Сведения о пакете из Open VSX",
+    "Open VSX package information"
+   ],
+   [
+    "PyPI · GPUniq",
+    "https://pypi.org/project/GPUniq/",
+    "Python-пакет и история версий",
+    "Python package and version history"
+   ],
+   [
+    "PyPI · 0.1.0",
+    "https://pypi.org/project/GPUniq/0.1.0/",
+    "Первый релиз от 6 октября 2025 года",
+    "First release on October 6, 2025"
+   ],
+   [
+    "piwheels",
+    "https://www.piwheels.org/project/gpuniq/",
+    "Сборки Python-пакета",
+    "Python distribution builds"
+   ],
+   [
+    "Pepy",
+    "https://pepy.tech/projects/gpuniq",
+    "Статистика загрузок пакета",
+    "Package download statistics"
+   ],
+   [
+    "PyPI Stats",
+    "https://pypistats.org/packages/gpuniq",
+    "Загрузки Python-пакета по дням",
+    "Daily downloads from PyPI"
+   ],
+   [
+    "Safety CLI",
+    "https://data.safetycli.com/packages/pypi/gpuniq/changelog",
+    "История версий пакета в каталоге",
+    "Package history in the directory"
+   ]
+  ]
+ ],
+ [
+  "support",
+  "Поддержка и контакты",
+  "Support and contact",
+  [
+   [
+    "GPUniq Status",
+    "https://status.gpuniq.com/",
+    "Состояние сервисов и история инцидентов",
+    "Service status and incident history"
+   ],
+   [
+    "Telegram · @GPUniq_bot",
+    "https://t.me/GPUniq_bot",
+    "Бот поддержки GPUniq",
+    "GPUniq support bot"
+   ],
+   [
+    "Telegram · @gpuniqcom",
+    "https://t.me/gpuniqcom",
+    "Связаться с менеджером",
+    "Talk to the team"
+   ],
+   [
+    "Cal.com",
+    "https://cal.com/kalininegor",
+    "Записаться на демонстрацию со мной",
+    "Book a demo with me"
+   ],
+   [
+    "Telegram · @kalinin_ceo",
+    "https://t.me/kalinin_ceo",
+    "Написать мне напрямую",
+    "Message me directly"
+   ],
+   [
+    "Partners · RU",
+    "https://gpuniq.com/partners/ru",
+    "Партнёрская программа на русском",
+    "Partner program in Russian"
+   ],
+   [
+    "Partners · EN",
+    "https://gpuniq.com/partners/en",
+    "Партнёрская программа на английском",
+    "Partner program in English"
+   ],
+   [
+    "Partners · DE",
+    "https://gpuniq.com/partners/de",
+    "Партнёрская программа на немецком",
+    "Partner program in German"
+   ]
+  ]
+ ],
+ [
+  "bio",
+  "Биография основателя",
+  "Founder background",
+  [
+   [
+    "Forbes Young",
+    "https://www.instagram.com/p/DDSHSjsCTXe/",
+    "Интервью о студии Generext и учёбе до GPUniq",
+    "My interview on Generext and university before GPUniq"
+   ],
+   [
+    "GitHub · kalinin-egor",
+    "https://github.com/kalinin-egor",
+    "Мои открытые проекты",
+    "My open-source projects"
+   ],
+   [
+    "GitHub · Take currency bot",
+    "https://github.com/kalinin-egor/Take_currency_bot",
+    "Один из моих первых ботов",
+    "One of my first bots"
+   ],
+   [
+    "GitHub · Statgram",
+    "https://github.com/generext/statgram",
+    "Моя библиотека для аналитики в Telegram",
+    "My Telegram analytics library"
+   ],
+   [
+    "PyPI · Statgram",
+    "https://pypi.org/project/statgram/0.1.0/",
+    "Первая версия библиотеки",
+    "First library release"
+   ],
+   [
+    "Y Combinator · Stormy",
+    "https://www.ycombinator.com/companies/stormy",
+    "Профиль стартапа и описание исходного продукта",
+    "Startup profile and original launch post"
+   ],
+   [
+    "Wellfound · Kalinin Egor",
+    "https://wellfound.com/u/kalinin-egor",
+    "Моя страница в сети стартапов",
+    "My startup network profile"
+   ],
+   [
+    "Foundersbase · Egor K",
+    "https://foundersbase.com/me/EgorK",
+    "Мой профиль на Foundersbase",
+    "My Foundersbase profile"
+   ]
+  ]
+ ],
+ [
+  "terms",
+  "Документы GPUniq",
+  "GPUniq policies",
+  [
+   [
+    "Terms of use",
+    "https://gpuniq.com/legal/terms-of-use",
+    "Пользовательское соглашение",
+    "Platform terms"
+   ],
+   [
+    "Public offer",
+    "https://gpuniq.com/legal/public-offer",
+    "Публичная оферта",
+    "Public offer agreement"
+   ],
+   [
+    "Privacy policy",
+    "https://gpuniq.com/legal/privacy-policy",
+    "Политика конфиденциальности",
+    "Data handling policy"
+   ],
+   [
+    "Cookies policy",
+    "https://gpuniq.com/legal/cookies-policy",
+    "Политика использования cookie",
+    "Cookie policy"
+   ]
+  ]
+ ]
+]

@@ -14,15 +14,18 @@ from urllib.parse import parse_qs, urlsplit
 DB = os.path.join(os.environ.get('STATE_DIRECTORY', '.'), 'views.sqlite3')
 ZONE = dt.timezone(dt.timedelta(hours=3))
 DIM = ('language', 'device', 'source', 'medium', 'campaign')
+REPORT_DIM = DIM + ('page',)
 CHAPTERS = 'first-code bottec lukky ispmanager berizaryad generext forbes-young statgram personiqo stormy gpuniq-cloud video-journal gpuniq-api next'.split()
 COURSES = '8DVRWJHCFPO9 GGRTJOOWLQYF P69A3BZR73RU N9YMS2ERDVGX 72XEDJR7U9QQ 8NZ9AKN893SC WTZHBYJR3UCY'.split()
 DEST = 'gpuniq telegram meeting github youtube x instagram tiktok vc foundersbase wellfound yc pypi itsnew'.split()
 EVENTS = set('contact language interview sdk statgram video1 video2 expand photo.berizaryad photo.personiqo'.split())
 EVENTS.update('section.'+v for v in 'about journey projects media courses contact'.split())
+EVENTS.update('section.'+v for v in ('product','story','links'))
+EVENTS.update(('page.gpuniq','overview','link_file','resource','use_gpu','use_api','use_tools'))
 EVENTS.update('chapter.'+v for v in CHAPTERS)
 EVENTS.update(kind+'.'+v for kind in ('cert','verify') for v in COURSES)
 EVENTS.update('out.'+v for v in DEST)
-EVENTS.update('at.'+p+'.'+v for p in 'hero footer projects media journey'.split() for v in DEST)
+EVENTS.update('at.'+p+'.'+v for p in 'hero footer projects media journey case'.split() for v in DEST)
 FIELDS = set(DIM) | {'id','seconds','depth','events'}
 GOALS = ('out.gpuniq', 'out.telegram', 'out.meeting')
 TAG = re.compile('[a-z][a-z0-9_-]{0,39}')
@@ -82,17 +85,19 @@ def report(db, query, now):
     today=dt.datetime.fromtimestamp(now,ZONE).replace(hour=0,minute=0,second=0,microsecond=0)
     start=int(today.timestamp())-(days-1)*DAY
     step=3600 if days==1 else DAY
-    values = {k:collections.Counter() for k in DIM}
+    values = {k:collections.Counter() for k in REPORT_DIM}
     series = [[0,0] for _ in range(24 if days==1 else days)]
     events, reach, scroll = (collections.Counter() for _ in range(3))
-    breakdown = {k:collections.defaultdict(lambda:[0,0,0,0,0,0]) for k in DIM}
+    breakdown = {k:collections.defaultdict(lambda:[0,0,0,0,0,0]) for k in REPORT_DIM}
     total=seconds=acting=recent=0
     for row in db.execute('SELECT * FROM views WHERE started>=?',(start,)):
-        for k in DIM:
-            values[k][row[k]]+=1
-        if any(query.get(k) and row[k]!=query[k] for k in DIM):
-            continue
         ev=json.loads(row['events'])
+        row=dict(row)
+        row['page']='overview' if ev.pop('page.gpuniq',None) else 'home'
+        for k in REPORT_DIM:
+            values[k][row[k]]+=1
+        if any(query.get(k) and row[k]!=query[k] for k in REPORT_DIM):
+            continue
         events.update(ev)
         reach.update(ev.keys())
         for depth in (25,50,75,90,100):
@@ -107,7 +112,7 @@ def report(db, query, now):
         dot=series[min(len(series)-1,(row['started']-start)//step)]
         dot[0]+=1
         dot[1]+=action
-        for key in DIM:
+        for key in REPORT_DIM:
             bucket=breakdown[key][row[key]]
             for i,n in enumerate((1,action,*goals,row['seconds'])):
                 bucket[i]+=n

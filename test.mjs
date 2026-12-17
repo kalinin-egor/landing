@@ -78,3 +78,40 @@ for(const [lang,p] of [['en','/'],['ru','/ru/']]){
   assert.ok(existsSync('dist/og-'+lang+'.jpg'));
   console.log(lang+' verified');
 }
+
+const indexURLs=read('gpuniq/links.txt').trim().split('\n');
+const curated=JSON.parse(readFileSync('gpuniq-links.json','utf8')).flatMap(g=>g[3].map(row=>row[1]));
+assert.equal(new Set(curated).size,curated.length);
+assert.equal(new Set(indexURLs).size,indexURLs.length);
+assert.ok(indexURLs.length>650);
+assert.equal((sitemap.match(/<url>/g)||[]).length,4);
+for(const link of indexURLs){
+  assert.equal(new URL(link).protocol,'https:');
+  assert.doesNotMatch(link,/linkedin\.com|\/auth\/|t\.me\/gpuniq$/i);
+}
+for(const [lang,home] of [['en','/'],['ru','/ru/']]){
+  const path=home+'gpuniq/',url='https://kalinin.ai'+path;
+  const profile=read(home.slice(1)+'index.html');
+  const page=read(path.slice(1)+'index.html');
+  assert.ok(profile.includes('class="case-link" href="'+path+'"'));
+  assert.ok(profile.includes('class="project" href="'+path+'"'));
+  assert.ok(page.includes('<html lang="'+lang+'">'));
+  assert.ok(page.includes('<link rel="canonical" href="'+url+'">'));
+  assert.ok(sitemap.includes('<loc>'+url+'</loc>'));
+  assert.equal(page.match(/<h1>/g)?.length,1);
+  assert.equal(page.match(/<link rel="alternate" hreflang=/g)?.length,3);
+  const graph=JSON.parse(page.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+  assert.equal(graph[0].url,url);
+  assert.equal(graph[0].mainEntity['@id'],'https://kalinin.ai/#gpuniq');
+  assert.equal(graph[2].founder['@id'],'https://kalinin.ai/#egor');
+  assert.ok(existsSync('dist/gpuniq-'+lang+'.jpg'));
+  for(const item of ['product','story','links','privacy','optout','query'])assert.ok(page.includes('id="'+item+'"'));
+  for(const [,id] of page.matchAll(/href="#([^"]+)"/g))assert.ok(page.includes('id="'+id+'"'),id);
+  for(const [,local] of page.matchAll(/(?:src|href)="(\/[^"]+)"/g))assert.ok(existsSync('dist'+local.split('#')[0]),local);
+  for(const href of curated)assert.ok(page.includes('href="'+href.replaceAll('&','&amp;')+'"'),href);
+  const rows=JSON.parse(page.match(/id="index-data">(.+?)<\/script>/)[1]);
+  assert.deepEqual([...curated,...rows.map(row=>row[1])],indexURLs);
+  assert.ok(page.includes('2025-07-19')&&page.includes('2025-10-06')&&page.includes('2025-12'));
+  assert.doesNotMatch(page,/linkedin\.com|undefined|href="javascript:/i);
+  console.log(lang+' GPUniq verified. '+curated.length+' highlights and '+rows.length+' index entries');
+}

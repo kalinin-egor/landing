@@ -546,3 +546,6 @@ html[data-rest]{scroll-behavior:auto}
 #privacy input{flex:none;accent-color:#aa3114;width:18px;height:18px;margin:0}
 #privacy small:empty{display:none}
 @media(max-width:480px){.bottom{flex-wrap:wrap;gap:0 16px}.privacy{order:3}}
+.case-link{display:inline-flex;align-items:center;gap:.35em}
+.case-link .arrow{width:.88em;height:.88em;color:#bc3917}
+.case-link:hover{color:#ac3413}

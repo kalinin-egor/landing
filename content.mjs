@@ -26,7 +26,7 @@ export function content(ru) {
     roadmap: journey(ru),
     feature: { ...interview, title: t('At 18, balancing university and my own software studio', 'Как в 18 лет я совмещал учёбу и управление студией'), summary: t('I spoke to Forbes Young about learning to code, leading Generext and the week we launched projects for seven clients.', 'В рубрике «Как прошла эта неделя» я рассказал, с чего началось моё увлечение кодом и как в Generext мы запустили проекты для семи клиентов за неделю.') },
     projects: [
-      ['GPUniq',t('Cloud GPUs and a single API for AI models.','Облачные GPU и единый API для моделей ИИ.'),company],
+      ['GPUniq',t('How I built a GPU marketplace and a unified AI API. The story, tools and links.','Как я строю облако GPU и единый API для ИИ. История, инструменты и ссылки.'),t('/gpuniq/','/ru/gpuniq/')],
       ['GPUniq SDK',t('Python tools and a command line interface for GPUniq.','Библиотека для Python и командная строка GPUniq.'),'https://github.com/GPUniq/GPUniq'],
       ['Statgram',t('Analytics for Telegram bots and mini apps.','Аналитика для ботов и мини-приложений Telegram.'),'https://github.com/generext/statgram']
     ],

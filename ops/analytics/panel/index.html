@@ -19,6 +19,7 @@
 <div id="period" role="group" aria-label="Период"><button data-days="1">Сегодня</button><button data-days="7" aria-pressed="true">7 дней</button><button data-days="30">30 дней</button><button data-days="90">90 дней</button></div>
 </div>
 <div class="tools filters">
+<select id="page" aria-label="Страница"><option value="">Все страницы</option><option value="home">Главная</option><option value="overview">Обзор GPUniq</option></select>
 <select id="source" aria-label="Источник"><option value="">Все источники</option></select>
 <select id="medium" aria-label="Канал"><option value="">Все каналы</option></select>
 <select id="campaign" aria-label="Кампания"><option value="">Все кампании</option></select>
@@ -41,7 +42,7 @@
 <section><h2>Целевые переходы</h2><div id="goals"></div>
 <p>Конверсия показывает долю просмотров с переходом на GPUniq, в Telegram или к записи на встречу. Несколько таких переходов в одном просмотре учитываются один раз. Покупки, отправка сообщений и состоявшиеся встречи не отслеживаются.</p></section>
 <section>
-<div class="row"><h2>Аудитория</h2><select id="split" aria-label="Сравнить по"><option value="source">Источники</option><option value="campaign">Кампании</option><option value="medium">Каналы</option><option value="language">Языки</option><option value="device">Экраны</option></select></div>
+<div class="row"><h2>Аудитория</h2><select id="split" aria-label="Сравнить по"><option value="source">Источники</option><option value="campaign">Кампании</option><option value="medium">Каналы</option><option value="language">Языки</option><option value="device">Экраны</option><option value="page">Страницы</option></select></div>
 <div id="table"></div>
 <p id="hint">Прямые переходы также включают визиты из приложений, которые не передают источник. Для точной атрибуции используйте UTM-метки.</p>
 </section>
@@ -54,12 +55,12 @@
 <option value="out.">Внешние ссылки</option><option value="at.">Клики по разделам</option><option value="chapter.">Главы пути</option><option value="cert.">Сертификаты</option><option value="verify.">Проверки Coursera</option><option value="other">Другие действия</option></select></div>
 <div id="events"></div></section>
 <footer><b>kalinin.ai</b><p id="stamp">Обновление каждые 60 секунд</p>
-<p>Время по Москве. Один просмотр — одна загрузка видимой страницы. Обновление и смена языка дают новый просмотр. Время учитывается в видимой вкладке. Это оценка внимания, точное число людей не определяется. Данные собираются с момента подключения, срок хранения — 90 дней.</p></footer>
+<p>Время по Москве. Один просмотр — одна загрузка видимой страницы. Переход на другую страницу, обновление и смена языка дают новый просмотр. Время учитывается в видимой вкладке. Это оценка внимания, точное число людей не определяется. Данные собираются с момента подключения, срок хранения — 90 дней.</p></footer>
 </main>
 <dialog id="builder" aria-labelledby="builder-title">
 <h2 id="builder-title">Ссылка с UTM</h2>
 <p>Дайте каждой площадке свою ссылку. Используйте латинские буквы, цифры, дефис и подчёркивание. Начните с буквы. Не указывайте личные данные.</p>
-<label>Страница<select id="landing"><option value="/ru/">Русский</option><option value="/">English</option></select></label>
+<label>Страница<select id="landing"><option value="/ru/">Русский</option><option value="/">English</option><option value="/ru/gpuniq/">Обзор GPUniq · RU</option><option value="/gpuniq/">GPUniq · EN</option></select></label>
 <label>Источник<input id="us" value="telegram" maxlength="40" required pattern="[a-zA-Z][a-zA-Z0-9_\-]{0,39}"></label>
 <label>Канал<input id="um" value="social" maxlength="40" required pattern="[a-zA-Z][a-zA-Z0-9_\-]{0,39}"></label>
 <label>Кампания<input id="uc" value="profile" maxlength="40" required pattern="[a-zA-Z][a-zA-Z0-9_\-]{0,39}"></label>

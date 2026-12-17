@@ -23,6 +23,15 @@ class TestInsights(unittest.TestCase):
         self.assertEqual(r['breakdown']['source'],{'telegram':[1,1,1,1,1,18]})
         self.assertEqual(r['scroll'],{'25':1,'50':1,'75':1})
 
+    def test_page_filter(self):
+        app.record(self.db,self.page,self.now)
+        app.record(self.db,dict(self.page,id='b'*24,events={'page.gpuniq':1,'section.product':1,'at.case.gpuniq':1}),self.now)
+        self.assertEqual(app.report(self.db,{'page':'home'},self.now)['views'],1)
+        r=app.report(self.db,{'page':'overview'},self.now)
+        self.assertEqual(r['views'],1)
+        self.assertEqual(r['events'],{'section.product':1,'at.case.gpuniq':1})
+        self.assertEqual(app.report(self.db,{},self.now)['views'],2)
+
     def test_schema(self):
         for change in (dict(id='bad'), dict(email='x'),dict(source='https://example.org'),
                        dict(medium='x@x.org'),dict(seconds=True),dict(depth=99),
