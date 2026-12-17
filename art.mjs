@@ -8,23 +8,53 @@ export const icons = {
 
 export const orbit = `<svg viewBox="0 0 310 198" class="orbit" aria-hidden="true" fill="none">
   <g transform="rotate(-29 155 99)">
-  <ellipse cx="155" cy="99" rx="162" ry="48" stroke="currentColor" stroke-width="2.8" pathLength="1"/>
-  <circle cx="23" cy="71" r="9" fill="currentColor"/>
-  <path fill="currentColor" d="M278 105c2 19 5 22 24 24-19 2-22 5-24 24-2-19-5-22-24-24 19-2 22-5 24-24"/>
+  <ellipse class="track" cx="155" cy="99" rx="162" ry="48" stroke="currentColor" stroke-width="2.6" pathLength="1"/>
+  <ellipse class="satellite" cx="155" cy="99" rx="162" ry="48" stroke="currentColor" stroke-width="17" stroke-linecap="round" pathLength="1" stroke-dasharray=".0001 .9999" stroke-dashoffset="-.554"/>
+  <path class="glint" fill="currentColor" d="M278 105c2 19 5 22 24 24-19 2-22 5-24 24-2-19-5-22-24-24 19-2 22-5 24-24"/>
   </g></svg>`;
 
 // A layered isometric drawing. Each milestone moves the active plane.
 export function machine(count) {
   const pcb = Array.from({length:5}, (_,i) => {
     const traces = Array.from({length:12},(__,j) => `<path d="M${61+j*9} ${165-j*4.5} l68 34 31 -15.5 40 20"/>`).join('');
-    return `<g class="layer l${i}" transform="translate(0 ${100-i*36})">
+    return `<g transform="translate(0 ${100-i*36})"><g class="layer l${i}">
        <path d="M18 157 180 238 342 157v7l-162 81-162-81z" fill="#171715" stroke="#171715"/>
        <path class="plane" d="M18 157 180 238 342 157 180 76z" stroke="#191919"/>
        <g stroke="currentColor" fill="none" stroke-width=".8"><path d="M32 157 180 231 328 157 180 83z"/>${traces}
        <path d="M154 104l102 51-22 11 36 18m-95-90 127 63-26 13m-115-70 109 55-19 10 29 15"/>
        <path class="plane" d="m105 157 75 37.5 75-37.5-75-37.5z"/>
        <path d="m115 157 65 32.5 65-32.5-65-32.5z"/>
-       <path fill="currentColor" d="m136 157 44 22 44-22-44-22z"/></g></g>`;
+       <path fill="currentColor" d="m136 157 44 22 44-22-44-22z"/></g>
+       <path class="trace" d="M24 157 180 235 336 157" pathLength="1" stroke="#ffebbf" stroke-width="3" stroke-linecap="round"/>
+       </g></g>`;
   }).join('');
-  return `<figure class="machine" data-step="0" aria-hidden="true"><svg viewBox="0 0 360 334" fill="none" stroke-linejoin="round"><path stroke="#999" stroke-dasharray="3 4" d="M18 97v195M342 97v195M180 10v310"/>${pcb}</svg><output>01 / ${String(count).padStart(2,'0')}</output></figure>`;
+  return `<figure class="machine" data-step="0" aria-hidden="true"><svg viewBox="0 -4 360 356" fill="none" stroke-linejoin="round"><path stroke="#999" stroke-dasharray="3 4" d="M18 97v195M342 97v195M180 10v310"/>${pcb}</svg>
+    <div class="ticks">${'<i></i>'.repeat(count)}</div></figure>`;
+}
+
+// All three project drawings use the same isometric projection as the stack.
+function block(x,y,w,h,accent=false) {
+  return `<g class="part"><g transform="translate(${x} ${y})">
+    <path fill="var(--ink)" d="M-${w} 0v${h}l${w} ${w/2}v-${h}Z"/>
+    <path fill="${accent?'var(--hot)':'var(--paper)'}" d="M${w} 0v${h}l-${w} ${w/2}v-${h}Z"/>
+    <path fill="${accent?'#ff825e':'var(--paper)'}" d="M-${w} 0 0 -${w/2} ${w} 0 0 ${w/2}Z"/></g></g>`;
+}
+const models = {
+  GPUniq: block(36,15,15,16)+block(18,24,15,16)+block(54,24,15,16)+block(36,33,15,16,true),
+  'GPUniq SDK': block(36,39,30,6)+block(36,27,30,6,true)+block(36,15,30,6),
+  Statgram: block(54,11,13,34,true)+block(36,30,13,24)+block(18,49,13,14)
+};
+export function projectArt(name) {
+  return `<svg class="model" aria-hidden="true" viewBox="0 -4 72 76" fill="none" stroke="var(--ink)" stroke-linejoin="round" stroke-width="1.5">${models[name]||''}</svg>`;
+}
+
+// Tilt each section of the ring a little further to give the wire its twist.
+export function coil() {
+  const rings = Array.from({length:42},(_,i)=>{
+    const a=i*2*Math.PI/42;
+    const x=150+84*Math.cos(a), y=150+79*Math.sin(a);
+    const angle=180*a/Math.PI+32*Math.cos(2*a);
+    return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="57" ry="27" transform="rotate(${angle.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+  }).join('');
+  return `<svg class="coil" viewBox="0 0 300 300" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">${rings}</svg>`;
 }

@@ -37,6 +37,23 @@ for(const [lang,p] of [['en','/'],['ru','/ru/']]){
   assert.ok(!sitemap.includes('-sm.webp'));
   assert.equal(milestones.length,new Set(milestones).size);
   assert.ok(page.includes('01 / '+milestones.length));
+  assert.equal(page.match(/class="layer l/g).length,5);
+  assert.equal(page.match(/data-move=/g).length,2);
+  assert.ok(page.includes('id="courses"') && page.includes('href="#courses"'));
+  const courses=graph[1].hasCredential;
+  assert.equal(courses.length,7);
+  assert.equal(new Set(courses.map(c=>c.identifier)).size,courses.length);
+  assert.ok(!page.includes('my-learning'));
+  for(const course of courses){
+    const {identifier:id,url,dateCreated:date}=course;
+    assert.equal(course['@type'],'EducationalOccupationalCredential');
+    assert.match(id,/^[A-Z0-9]{12}$/);
+    assert.equal(url,'https://www.coursera.org/account/accomplishments/verify/'+id);
+    assert.ok(page.includes('href="'+url+'"'));
+    assert.ok(page.includes('href="/courses/'+id+'.webp"'));
+    assert.ok(page.includes('src="/courses/'+id+'-sm.webp"'));
+    assert.ok(page.includes('datetime="'+date+'"'));
+  }
   assert.ok(!page.toLowerCase().includes('linkedin.com'));
   assert.ok(page.includes(lang==='ru'?'аренды пауэрбанков без установки приложения':'rent a power bank without installing one'));
   for(const [,path] of page.matchAll(/(?:src|href)="(\/[^"]+)"/g)) assert.ok(existsSync('dist'+path),path);

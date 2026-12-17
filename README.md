@@ -16,6 +16,10 @@ Edit text, projects and links in `content.mjs`, career milestones and the interv
 
 Egor provided the Beri Zaryad! and Personiqo photos. Journey entries with an `image` use the full vertical WebP for the open chapter and photo viewer, plus a matching `-sm.webp` preview for the collapsed row. Captions date the posts, not employment periods. Only full images appear in structured data and the sitemap.
 
+Course names, public credential IDs, institutions and dates are in `courses.mjs`. The preview and full WebP files in `public/courses` come from Coursera’s public certificate images. A reader can view each image on the site or use the separate verification link. The build includes these credentials in both profile pages. Neither page uses a private dashboard URL.
+
+The motion effects use inline SVG, CSS and the browser's Web Animations API. Use reduced motion to check the static presentation. The chapters, images and course links remain available without JavaScript.
+
 ## Publishing
 
 Push to main or manually run the Deploy kalinin.ai workflow on main. The job builds the static site, checks both language versions and sends a compressed archive with a pinned host key. Keep the three deploy secrets in GitHub Actions. The server accepts only a restricted upload command. It validates the archive, switches the live directory atomically and keeps five releases.
