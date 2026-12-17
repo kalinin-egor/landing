@@ -160,7 +160,7 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 <dialog class="viewer" aria-label="${t('Preview','Просмотр')}">
 <button type="button" aria-label="${t('Close','Закрыть')}" autofocus><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="m4 4 14 14M18 4 4 18" stroke="currentColor" stroke-width="1.7"/></svg></button>
 <div class="viewer-frame"></div>
-<a class="viewer-proof inline" hidden>${verify} ${arrow}</a>
+<a class="viewer-proof inline" href="#courses" hidden>${verify} ${arrow}</a>
 </dialog>
 </body></html>`;
 }

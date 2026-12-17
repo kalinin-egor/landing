@@ -44,6 +44,7 @@ for(const [lang,p] of [['en','/'],['ru','/ru/']]){
   assert.equal(courses.length,7);
   assert.equal(new Set(courses.map(c=>c.identifier)).size,courses.length);
   assert.ok(!page.includes('my-learning'));
+  for(const [tag] of page.matchAll(/<a\s[^>]*>/g)) assert.match(tag,/\shref="[^"]+"/);
   for(const course of courses){
     const {identifier:id,url,dateCreated:date}=course;
     assert.equal(course['@type'],'EducationalOccupationalCredential');
