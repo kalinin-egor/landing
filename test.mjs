@@ -13,6 +13,8 @@ for(const [lang,p] of [['en','/'],['ru','/ru/']]){
   assert.equal(page.match(/<h1 /g)?.length,1);
   assert.equal(page.match(/<link rel="alternate" hreflang=/g)?.length,3);
   assert.ok(page.includes('yandex-verification'));
+  assert.match(page,/<script defer src="\/insights-[a-f0-9]{10}\.js">/);
+  assert.ok(page.includes('id="privacy"') && page.includes('id="optout"'));
   const graph=JSON.parse(page.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
   for(const type of ['ProfilePage','Person','Organization','ImageObject']) assert.ok(graph.some(x=>x['@type']===type));
   assert.equal(graph[0].mainEntity['@id'],graph[1]['@id']);

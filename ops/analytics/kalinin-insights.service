@@ -1,0 +1,28 @@
+[Unit]
+Description=kalinin.ai analytics
+Requires=kalinin-insights.socket
+After=kalinin-insights.socket
+
+[Service]
+ExecStart=/usr/bin/python3 -IB /usr/local/lib/kalinin/analytics/server.py
+User=kalinin-insights
+DynamicUser=yes
+StateDirectory=kalinin-insights
+StateDirectoryMode=0700
+UMask=0077
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+MemoryMax=64M
+CPUQuota=25%
+TasksMax=4
+Restart=on-failure
+RestartSec=5

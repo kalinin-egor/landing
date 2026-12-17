@@ -18,7 +18,7 @@ function asset(name) {
   renameSync('dist/'+name, 'dist/'+target);
   return '/'+target;
 }
-const css=asset('site.css'), js=asset('site.js'), scenes=asset('scenes.js');
+const css=asset('site.css'), js=asset('site.js'), scenes=asset('scenes.js'), analytics=asset('insights.js');
 const alternates = links.map(([lang,p]) => `<link rel="alternate" hreflang="${lang}" href="${origin+p}">`).join('\n');
 const profiles = Object.entries(social).map(([name,url])=>`<a href="${url}">${name}${arrow}</a>`).join('');
 const buttons = Object.entries(icons).map(([name,icon])=>`<a href="${social[name]}" aria-label="${name}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icon}</svg></a>`).join('');
@@ -122,6 +122,7 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
 <script defer src="${js}"></script>
 <script type="module" src="${scenes}"></script>
+<script defer src="${analytics}"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">${t('Skip to content','К содержанию')}</a>
@@ -160,7 +161,13 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 <div class="split contact"><div>${label(6,t('Contact','Контакты'))}${coil()}</div><div><h2>${t('Let’s talk','На связи')}<span class="period"></span></h2>
 <div class="actions"><a class="pill light" href="${social.Telegram}">Telegram ${arrow}</a><a class="inline" href="${call}">${t('Book a call','Назначить встречу')} ${arrow}</a></div>
 <nav aria-label="${t('Public profiles','Профили')}">${profiles}</nav></div></div>
-<div class="bottom"><span>© ${name} 2026</span><a href="#top">${t('Back to top','Наверх')} ${arrow}</a></div></div></footer>
+<div class="bottom"><span>© ${name} 2026</span><button class="privacy" hidden type="button" aria-haspopup="dialog">${t('Privacy','Приватность')}</button><a href="#top">${t('Back to top','Наверх')} ${arrow}</a></div></div></footer>
+<dialog id="privacy" aria-labelledby="privacy-title">
+<h2 id="privacy-title">${t('Site analytics','Аналитика сайта')}</h2>
+<p>${t('I measure page views, traffic sources, campaign tags, screen size category, language, reading time, scroll depth and interactions with links and sections. A random code groups actions within this page load. The analytics database on my server keeps these records for up to 90 days, without IP addresses, tracking cookies or session recordings.','Я считаю просмотры, источники переходов, рекламные метки, тип экрана, язык, время на странице, глубину прокрутки и действия с разделами и ссылками. Случайный код объединяет действия в рамках одной загрузки страницы. Записи хранятся до 90 дней на моём сервере. В базе аналитики нет IP-адресов, отслеживающих cookie и записей экрана.')}</p>
+<p>${t('If you opt out, only that preference is saved in this browser.','Если отключишь аналитику, в этом браузере сохранится только настройка отказа.')}</p>
+<label><input type="checkbox" id="optout">${t('Disable analytics in this browser','Отключить аналитику в этом браузере')}</label>
+<small role="status"></small><button class="pill" type="button">${t('Close','Закрыть')}</button></dialog>
 <dialog class="viewer" aria-label="${t('Preview','Просмотр')}">
 <button type="button" aria-label="${t('Close','Закрыть')}" autofocus><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="m4 4 14 14M18 4 4 18" stroke="currentColor" stroke-width="1.7"/></svg></button>
 <div class="viewer-frame"></div>

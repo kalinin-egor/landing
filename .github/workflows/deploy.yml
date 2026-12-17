@@ -28,6 +28,7 @@ jobs:
           set -euo pipefail
           node build.mjs
           node test.mjs
+          python3 -B ops/analytics/test_server.py
           for page in index.html ru/index.html robots.txt sitemap.xml; do
             test -s "dist/$page"
           done

@@ -1,0 +1,11 @@
+[Unit]
+Description=Local socket for kalinin.ai analytics
+
+[Socket]
+ListenStream=/run/kalinin-insights.sock
+SocketMode=0660
+SocketGroup=www-data
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

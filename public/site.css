@@ -535,3 +535,14 @@ html[data-rest]{scroll-behavior:auto}
   .entry:is(:focus-visible,:hover) figure::before{transform:translate(-50%,-50%) scale(1);opacity:1}
   .entry:is(:focus-visible,:hover) figure::after{opacity:1}
 }
+
+.privacy{padding:12px 0}
+.privacy:hover{color:#ff936d}
+#privacy{background:var(--paper);color:var(--ink);width:min(92vw,520px);border:0;border-radius:8px;padding:clamp(21px,4vw,36px)}
+#privacy::backdrop{background:#151513ba}
+#privacy h2{font-size:31px}
+#privacy p{font-size:16px;margin-top:18px;line-height:1.48}
+#privacy label{display:flex;gap:10px;cursor:pointer;padding:20px 0;align-items:center;font-size:15px}
+#privacy input{flex:none;accent-color:#aa3114;width:18px;height:18px;margin:0}
+#privacy small:empty{display:none}
+@media(max-width:480px){.bottom{flex-wrap:wrap;gap:0 16px}.privacy{order:3}}
