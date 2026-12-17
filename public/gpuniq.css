@@ -192,3 +192,36 @@ html .case .lead h1{font-size:min(10.3vw,145px);letter-spacing:-.087em;line-heig
  .lead .actions .primary{grid-row:1/3}
  .lead .actions .inline{font-size:14px}
 }
+.milestone-link{font-size:14px;color:var(--muted);text-decoration:underline;text-decoration-color:#c1c1ba;text-underline-offset:4px}
+.milestone-link:hover{color:#ac3212}
+.recovery{border:1px solid #d6d6cf;border-radius:16px;padding:clamp(18px,2.2vw,32px);margin:30px 0;background:#f2f2ed;font-variant-numeric:tabular-nums}
+.recovery figcaption{font-size:clamp(19px,1.6vw,24px);font-weight:560;letter-spacing:-.04em}
+.experiment{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,34%);gap:8%;margin:24px 0}
+.experiment label{font-size:15px;display:block}
+#stop-step{float:right;color:#a93212;font-weight:600}
+#failure,#interval{box-sizing:border-box;width:100%;margin:8px 0 0;height:43px;cursor:pointer}
+#interval{font:inherit;background:#fff;border:1px solid #cbcbc3;border-radius:8px;padding:0 10px;color:inherit}
+#failure{accent-color:#cd3e17}
+.runs{--space:65px;margin:30px 0 20px}
+.lane{display:grid;grid-template-columns:var(--space) 1fr;align-items:center;font:13px var(--mono);letter-spacing:0;margin:14px 0}
+.track{background:#dfdfd8;position:relative;height:18px;overflow:hidden;border-radius:4px}
+.track i{position:absolute;inset:0;background:#33332f;transform-origin:left center}
+.track .saved{width:var(--kept)}
+.track .repeat{left:var(--kept);width:calc(var(--stopped) - var(--kept));background:repeating-linear-gradient(120deg,#fe5629 0 4px,#ce3a13 4px 6px)}
+.track .finish{left:var(--stopped)}
+.scale{display:grid;grid-template-columns:1fr 2fr 2fr 2fr 1fr;text-align:center;margin-left:var(--space);color:#595955;font:12px var(--mono)}
+.scale span:first-child{text-align:left}
+.scale span:last-child{text-align:right}
+.readout{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;border-top:1px solid #d1d1ca;padding-top:18px}
+#restart{font-size:17px;letter-spacing:-.025em;font-weight:530;flex:1 1 270px;text-wrap:pretty}
+#replay{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:9px 15px;font-size:14px;background:var(--ink);color:white;border-radius:28px}
+#replay:hover{background:#ac3212}
+.assumption{margin-top:12px;font-size:14px;color:#54544e;line-height:1.48}
+@media(max-width:680px){
+ .experiment{grid-template-columns:1fr;gap:6px;margin-top:18px}
+ #interval{font-size:16px}
+ .runs{--space:48px;margin:22px 0 18px}
+ .lane,.scale{font-size:11px}
+ .track{height:15px}
+ .assumption{font-size:13px}
+}

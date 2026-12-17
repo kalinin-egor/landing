@@ -108,7 +108,7 @@ for(const [lang,home] of [['en','/'],['ru','/ru/']]){
   assert.equal(graph[0].mainEntity['@id'],'https://kalinin.ai/#gpuniq');
   assert.equal(graph[2].founder['@id'],'https://kalinin.ai/#egor');
   assert.ok(existsSync('dist/gpuniq-'+lang+'.jpg'));
-  for(const item of ['product','story','roadmap','plans','road-topic','road-year','road-expand','links','privacy','optout','query'])assert.ok(page.includes('id="'+item+'"'));
+  for(const item of ['product','story','roadmap','plans','road-topic','road-year','road-expand','recovery','failure','interval','replay','restart','links','privacy','optout','query'])assert.ok(page.includes('id="'+item+'"'));
   for(const [,id] of page.matchAll(/href="#([^"]+)"/g))assert.ok(page.includes('id="'+id+'"'),id);
   for(const [,local] of page.matchAll(/(?:src|href)="(\/[^"]+)"/g))assert.ok(existsSync('dist'+local.split('#')[0]),local);
   for(const href of curated)assert.ok(page.includes('href="'+href.replaceAll('&','&amp;')+'"'),href);
@@ -122,6 +122,7 @@ for(const [lang,home] of [['en','/'],['ru','/ru/']]){
   for (const [,date,detail] of releases) {
     assert.equal(new Date(date).toISOString().slice(0,10),date);
     assert.ok(detail.includes('datetime="'+date+'"'));
+    assert.ok(detail.includes('class="milestone-link" href="#release-'+date+'"'));
     assert.match(detail,/<a [^>]*href="https:\/\/[^"]+"/);
   }
   assert.equal(page.split('id="plans"')[1].split('</ol>')[0].match(/<li>/g)?.length,3);

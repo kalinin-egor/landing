@@ -89,6 +89,25 @@ function history(lang,t,home){
  <div class="refs">${source(refByName.get('Forbes Young'),'Forbes Young')}${source(home+'#journey',t('My full journey','Весь мой путь'))}</div>
  </div></section>`;
 }
+function recoveryExample(t){
+ return `<figure class="recovery" id="recovery" aria-labelledby="recovery-caption" hidden>
+ <figcaption id="recovery-caption">${t('Example · 1,000 training steps','Пример · 1 000 шагов обучения')}</figcaption>
+ <div class="experiment">
+ <div><label for="failure">${t('Stop after step','Сбой после шага')} <b id="stop-step">760</b></label>
+ <input id="failure" type="range" min="10" max="990" value="760" step="10"></div>
+ <label for="interval">${t('Save progress','Сохранять прогресс')}
+ <select id="interval">${[50,100,250,500].map(n=>`<option value="${n}" ${n===100?'selected':''}>${t('Every '+n+' steps','Каждые '+n+' шагов')}</option>`).join('')}</select></label>
+ </div>
+ <div class="runs" aria-hidden="true">
+ <div class="lane"><span>GPU 1</span><div class="track"><i class="saved"></i><i class="repeat"></i></div></div>
+ <div class="lane"><span>GPU 2</span><div class="track"><i class="repeat"></i><i class="finish"></i></div></div>
+ <div class="scale"><span>0</span><span>250</span><span>500</span><span>750</span><span>1 000</span></div>
+ </div>
+ <div class="readout"><output for="failure interval" id="restart" aria-live="polite"></output>
+ <button id="replay" type="button"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1 13 7 2 13Z" fill="currentColor"/></svg>${t('Replay','Показать заново')}</button></div>
+ <p class="assumption">${t('Orange marks the steps that run twice. This example assumes instant saves and excludes the wait for a new GPU.','Оранжевым выделены шаги, которые придётся повторить. В этом примере сохранение происходит мгновенно. Время поиска новой GPU не учитываем.')}</p>
+ </figure>`;
+}
 function timeline(lang,t){
  const rows=milestones(t);
  const when=t('All years','Все годы');
@@ -112,12 +131,13 @@ function timeline(lang,t){
  <ol id="road-rows">${rows.map(([date,topic,title,body,...refs],i)=>`<li data-year="${date.slice(0,4)}" data-topic="${topic}">
  <details id="release-${date}" ${i===0||date==='2025-12-02'||i===rows.length-1?'open':''}>
  <summary><time datetime="${date}">${fmt(date,lang)}</time><span>${title}</span><i aria-hidden="true"></i></summary>
- <div class="road-text"><small>${topic}</small><p>${body}</p><div class="refs">${refs.map(pair=>source(...pair)).join('')}</div></div>
+ <div class="road-text"><small>${topic}</small><p>${body}</p><div class="refs">${refs.map(pair=>source(...pair)).join('')}<a class="milestone-link" href="#release-${date}">${t('Link to this entry','Ссылка на этап')}</a></div></div>
  </details></li>`).join('\n')}</ol>
  <p id="no-rows" hidden>${t('No entries match these filters. Choose another year or topic.','Для этой комбинации нет записей. Выбери другой год или направление.')}</p>
  <div id="plans"><p class="next-label">${t('Next · research goal','В планах · инженерная задача')}</p>
  <h3>${t('Resume training on a different GPU','Продолжить обучение на другой GPU')}</h3>
- <p class="sub">${t('I want an interrupted training job to continue from its last saved step. Here’s how I’d test it. There’s no release date yet.','Хочу, чтобы после сбоя обучение продолжалось с последней контрольной точки. Вот как я бы проверял такое восстановление. Дату выпуска пока не назначал.')}</p>
+ <p class="sub">${t('If a GPU goes offline, I want another one to pick up the job from the last checkpoint. The more often you save, the less work you risk losing. This is a goal with no release date yet.','Если машина отключится, я хочу перенести обучение на другую видеокарту и продолжить с последней контрольной точки. Чем чаще сохраняется модель, тем меньше работы можно потерять. Срока выпуска пока нет.')}</p>
+ ${recoveryExample(t)}
  <ol>${path.map(([name,detail])=>`<li><strong>${name}</strong><p>${detail}</p></li>`).join('')}</ol>
  </div></div></section>`;
 }

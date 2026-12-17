@@ -31,10 +31,14 @@
    const current=nav.filter(a=>$(a.hash).getBoundingClientRect().top<=offset).at(-1)?.hash||'';
    const max=document.documentElement.scrollHeight-innerHeight;
    mark.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/(max||1)))+')';
-   if(prev!==current){
-     prev=current;
+   const goal=current==='#roadmap'&&$('#plans').getBoundingClientRect().top<=offset?'#plans':current;
+   const selected=goal==='#roadmap'&&location.hash.startsWith('#release-')?document.getElementById(location.hash.slice(1)):null;
+   const release=selected?.open&&selected.getBoundingClientRect();
+   const anchor=release&&release.top<=offset&&release.bottom>offset?location.hash:goal;
+   if(prev!==anchor){
+     prev=anchor;
      nav.forEach(a=>{if(a.hash===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
-     links.forEach(a=>a.hash=current);
+     links.forEach(a=>a.hash=anchor);
    }
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(read);}
@@ -71,10 +75,13 @@
  function openMilestone(){
    const id=location.hash.slice(1);
    if(!/^release-\d{4}-\d\d-\d\d$/.test(id)||!$(location.hash))return;
-   year.value=topic.value='';
-   filterRoad();
+   if($(location.hash).closest('li').hidden){
+     year.value=topic.value='';
+     filterRoad();
+   }
    $(location.hash).open=true;
    $(location.hash).scrollIntoView({behavior:'instant'});
+   schedule();
  }
  openMilestone();
  window.addEventListener('hashchange',openMilestone);
@@ -86,6 +93,47 @@
      requestAnimationFrame(()=>document.documentElement.style.removeProperty('scroll-behavior'));
    });
  }
+
+ // A local illustration. Neither the settings nor the result leave the browser.
+ const demo=$('#recovery'),failure=$('#failure'),interval=$('#interval');
+ const replay=$('#replay'),bars=$$('#recovery .track i');
+ function resetRecovery(){
+   for(const bar of bars)for(const animation of bar.getAnimations())animation.cancel();
+ }
+ function animateRecovery(){
+   resetRecovery();
+   if(reduced.matches||!bars[0].animate)return;
+   let delay=0;
+   for(const bar of bars){
+     const fraction=bar.offsetWidth/bar.parentElement.offsetWidth;
+     if(bar===bars[2])delay+=300;
+     if(!fraction)continue;
+     const duration=1400*fraction;
+     bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration,delay,fill:'backwards'});
+     delay+=duration;
+   }
+ }
+ function renderRecovery(animate=false){
+   const stop=Number(failure.value),every=Number(interval.value);
+   const checkpoint=Math.floor(stop/every)*every;
+   const redo=stop-checkpoint;
+   if(!animate)resetRecovery();
+   demo.style.setProperty('--kept',checkpoint/10+'%');
+   demo.style.setProperty('--stopped',stop/10+'%');
+   $('#stop-step').textContent=stop;
+   const next=checkpoint+1;
+   const plan=checkpoint?t('GPU 2 starts at step '+next+'.','Вторая GPU начнёт с шага '+next+'.'):t('No checkpoint yet. GPU 2 starts at step 1.','Сохранений ещё нет. Вторая GPU начнёт с первого шага.');
+   const repeated=redo?t(redo+' steps will run twice.','Придётся повторить '+redo+' шагов.'):t('No steps to repeat.','Повторять шаги не придётся.');
+   $('#restart').textContent=plan+' '+repeated;
+   replay.hidden=reduced.matches;
+   if(animate)animateRecovery();
+ }
+ failure.oninput=()=>renderRecovery();
+ interval.onchange=()=>renderRecovery(true);
+ replay.onclick=animateRecovery;
+ reduced.addEventListener('change',()=>renderRecovery());
+ demo.hidden=false;
+ renderRecovery();
 
  const input=$('#query'),menu=$('#filter'),clear=$('#clear');
  const data=JSON.parse($('#index-data').textContent);
