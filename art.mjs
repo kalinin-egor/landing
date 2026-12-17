@@ -6,13 +6,6 @@ export const icons = {
   X:'<path fill-rule="evenodd" d="M1 2h6.9l5.5 7.3L19.7 2H22l-7.5 8.7L23 22h-6.9l-5.9-7.8L3.4 22H1l8.1-9.2L1 2Zm3.6 1.8 12.4 16.4h2.4L7 3.8Z"/>'
 };
 
-export const orbit = `<svg viewBox="0 0 310 198" class="orbit" aria-hidden="true" fill="none">
-  <g transform="rotate(-29 155 99)">
-  <ellipse class="track" cx="155" cy="99" rx="162" ry="48" stroke="currentColor" stroke-width="2.6" pathLength="1"/>
-  <ellipse class="satellite" cx="155" cy="99" rx="162" ry="48" stroke="currentColor" stroke-width="17" stroke-linecap="round" pathLength="1" stroke-dasharray=".0001 .9999" stroke-dashoffset="-.554"/>
-  <path class="glint" fill="currentColor" d="M278 105c2 19 5 22 24 24-19 2-22 5-24 24-2-19-5-22-24-24 19-2 22-5 24-24"/>
-  </g></svg>`;
-
 // A layered isometric drawing. Each milestone moves the active plane.
 export function machine(count) {
   const pcb = Array.from({length:5}, (_,i) => {
@@ -30,22 +23,6 @@ export function machine(count) {
   }).join('');
   return `<figure class="machine" data-step="0" aria-hidden="true"><svg viewBox="0 -4 360 356" fill="none" stroke-linejoin="round"><path stroke="#999" stroke-dasharray="3 4" d="M18 97v195M342 97v195M180 10v310"/>${pcb}</svg>
     <canvas class="sculpture" aria-hidden="true"></canvas><div class="ticks">${'<i></i>'.repeat(count)}</div></figure>`;
-}
-
-// All three project drawings use the same isometric projection as the stack.
-function block(x,y,w,h,accent=false) {
-  return `<g class="part"><g transform="translate(${x} ${y})">
-    <path fill="var(--ink)" d="M-${w} 0v${h}l${w} ${w/2}v-${h}Z"/>
-    <path fill="${accent?'var(--hot)':'var(--paper)'}" d="M${w} 0v${h}l-${w} ${w/2}v-${h}Z"/>
-    <path fill="${accent?'#ff825e':'var(--paper)'}" d="M-${w} 0 0 -${w/2} ${w} 0 0 ${w/2}Z"/></g></g>`;
-}
-const models = {
-  GPUniq: block(36,15,15,16)+block(18,24,15,16)+block(54,24,15,16)+block(36,33,15,16,true),
-  'GPUniq SDK': block(36,39,30,6)+block(36,27,30,6,true)+block(36,15,30,6),
-  Statgram: block(54,11,13,34,true)+block(36,30,13,24)+block(18,49,13,14)
-};
-export function projectArt(name) {
-  return `<svg class="model" aria-hidden="true" viewBox="0 -4 72 76" fill="none" stroke="var(--ink)" stroke-linejoin="round" stroke-width="1.5">${models[name]||''}</svg>`;
 }
 
 // Tilt each section of the ring a little further to give the wire its twist.

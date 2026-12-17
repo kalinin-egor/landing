@@ -1,13 +1,13 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync, readFileSync, renameSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { content, company, call, social } from './content.mjs';
-import { arrow, brand, icons, orbit, machine, projectArt, coil } from './art.mjs';
+import { arrow, brand, icons, machine, coil } from './art.mjs';
 import { completedCourses } from './courses.mjs';
 
 const origin = 'https://kalinin.ai';
 const paths = {en: '/', ru: '/ru/', 'x-default': '/'};
 const links = Object.entries(paths);
-const photo = origin+'/egor-kalinin.jpg';
+const photo = origin+'/egor-kalinin-laptop.webp';
 const journeyPhotos = roadmap => roadmap.flatMap(({image})=>image ? [image] : []);
 rmSync('dist', {recursive:true, force:true});
 mkdirSync('dist/ru', {recursive:true});
@@ -43,7 +43,7 @@ function render(lang) {
     {'@type':'ProfilePage','@id':url+'#profile',url,name:title,description,inLanguage:lang,mainEntity:{'@id':origin+'/#egor'},primaryImageOfPage:{'@id':origin+'/#portrait'},hasPart:media.map(([,name,url,datePublished,id])=>({'@type':'CreativeWork',name,url,datePublished,author:{'@id':origin+'/#egor'},...(id?{thumbnailUrl:origin+'/'+id+'.jpg'}:{})}))},
     {'@type':'Person','@id':origin+'/#egor',name,alternateName:[t('Егор Калинин','Egor Kalinin'),'Yegor Kalinin','Калинин Егор'],givenName:t('Egor','Егор'),familyName:t('Kalinin','Калинин'),url:origin+'/',image:photo,description:about+' '+story,jobTitle:t('Founder and CEO','Основатель и генеральный директор'),worksFor:{'@id':origin+'/#gpuniq'},knowsAbout:['Cloud computing','GPU infrastructure','Artificial intelligence','Software engineering'],sameAs:Object.values(social),subjectOf:{'@type':'Article',headline:feature.title,url:feature.href,datePublished:feature.date,inLanguage:feature.language,publisher:{'@type':'Organization',name:feature.publisher},about:{'@id':origin+'/#egor'}},mainEntityOfPage:{'@id':url+'#profile'}},
     {'@type':'Organization','@id':origin+'/#gpuniq',name:'GPUniq',url:company,founder:{'@id':origin+'/#egor'},sameAs:['https://github.com/GPUniq','https://pypi.org/project/GPUniq/','https://wellfound.com/company/gpuniq']},
-    {'@type':'ImageObject','@id':origin+'/#portrait',contentUrl:photo,caption:alt,width:460,height:460}
+    {'@type':'ImageObject','@id':origin+'/#portrait',contentUrl:photo,caption:alt,width:1320,height:1270}
    ]};
  schema['@graph'][1].hasCredential = courses.map(({name,id,url,lang,partners,date})=>({
    '@type':'EducationalOccupationalCredential', name,identifier:id,url,inLanguage:lang,
@@ -79,7 +79,7 @@ function render(lang) {
  <div class="masthead" aria-hidden="true"><span>Forbes</span><b>Young</b></div>
  <div><small>${feature.publisher} <span>/</span> <time datetime="${feature.date}">${featureDate}</time></small>
  <h3>${feature.title}</h3><p>${feature.summary}</p><span class="inline">${t('Read on Instagram (RU)','Читать в Instagram')} ${arrow}</span></div></a>`;
- const cards=projects.map(([project,info,href])=>`<a class="project" href="${href}">${projectArt(project)}<h3>${project}</h3><span>${info}</span>${arrow}</a>`).join('\n');
+ const cards=projects.map(([project,info,href])=>`<a class="project" href="${href}"><h3>${project}</h3><span>${info}</span>${arrow}</a>`).join('\n');
  const pager=`<div class="pager" hidden role="group" aria-label="${t('Journey chapters','Этапы пути')}">
  <button type="button" data-move="-1" aria-label="${t('Previous chapter','Предыдущий этап')}" disabled>${arrow}</button>
  <output aria-live="off">01 / ${String(roadmap.length).padStart(2,'0')}</output>
@@ -106,14 +106,14 @@ ${alternates}
 <meta property="og:locale" content="${t('en_US','ru_RU')}">
 <meta property="og:locale:alternate" content="${t('ru_RU','en_US')}">
 <meta property="og:site_name" content="${name}">
-<meta property="og:image" content="${origin}/og-${lang}.jpg">
+<meta property="og:image" content="${origin}/og-${lang}.jpg?v=2">
 <meta property="og:image:alt" content="${alt}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@kalinin_ceo">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${description}">
-<meta name="twitter:image" content="${origin}/og-${lang}.jpg">
+<meta name="twitter:image" content="${origin}/og-${lang}.jpg?v=2">
 <meta name="twitter:image:alt" content="${alt}">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -125,7 +125,10 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 </head>
 <body id="top">
 <a class="skip" href="#main">${t('Skip to content','К содержанию')}</a>
-<header><div class="wrap head"><a class="home" href="#top" aria-label="${name}">${brand}</a>
+<header><div class="wrap head"><div class="wordmark"><a class="home" href="#top" aria-label="${name}">${brand}</a>
+<button class="hold" type="button" hidden title="${t('Pause motion','Остановить анимации')}" aria-label="${t('Pause motion','Остановить анимации')}" data-play="${t('Resume motion','Включить анимации')}" aria-pressed="false">
+<svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/><path class="play" d="M5 3v14l11-7z"/></svg>
+</button></div>
 <nav id="nav" aria-label="${t('Main','Разделы')}"><a href="#about">${pageTitle}</a><a href="#journey">${journey}</a><a href="#projects">${work}</a><a href="#media">${press}</a><a href="#courses">${study}</a></nav>
 <div class="tools"><div class="language"><a lang="en" hreflang="en" href="/" ${ru?'':'aria-current="page"'}>EN</a><span>/</span><a lang="ru" hreflang="ru" href="/ru/" ${ru?'aria-current="page"':''}>RU</a></div>
 <a class="pill" href="#contact">${contact} ${arrow}</a>
@@ -137,18 +140,10 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 <h1 id="name">${name.split(' ').map((word,i)=>`<span class="name-line"><span>${word}${i?'<span class="period"></span>':''}</span></span>`).join(' ')}</h1>
 <p class="intro">${intro}</p>
 <div class="actions"><a class="pill primary" href="${company}">${t('Explore GPUniq','Открыть GPUniq')} ${arrow}</a><div class="icons">${buttons}</div></div></div>
-<figure class="portrait"><div><img src="/egor-kalinin.jpg" width="460" height="460" alt="${alt}" fetchpriority="high"></div>${orbit}
-<canvas class="field" aria-hidden="true"></canvas>
-<button class="switch-art" hidden type="button" aria-pressed="false" aria-label="${t('Particle portrait','Портрет из частиц')}">
- <span class="mode-tag"><span class="matrix" aria-hidden="true">${'<i></i>'.repeat(9)}</span>
- <span data-mode="photo">${t('Try particles','Режим частиц')}</span><span data-mode="dots">${t('Back to photo','Вернуть фото')}</span></span>
-</button>
-<button class="hold" type="button" hidden aria-label="${t('Pause animation','Пауза анимации')}" aria-pressed="false">
-<svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/><path class="play" d="M5 3v14l11-7z"/></svg>
-</button></figure>
+<figure class="portrait"><div><img src="/egor-kalinin-laptop.webp" width="1320" height="1270" alt="${alt}" fetchpriority="high"></div></figure>
 </section>
 <section class="split about reveal" id="about">${label(1,pageTitle)}
-<div><h2>${about}</h2><p>${biography}</p></div></section>
+<div><h2>${about.replace(/13|19/g,n=>`<span class="age">${n}<svg aria-hidden="true" viewBox="0 0 90 23" fill="none"><path pathLength="1" d="M3 15Q32 4 85 5Q40 9 27 17Q50 12 72 14"/></svg></span>`)}</h2><p>${biography}</p></div></section>
 <section id="journey" class="split journey reveal" aria-labelledby="journey-title">
 <div class="rail"><div class="journey-aside">${label(2,journey)}${machine(roadmap.length)}${pager}</div></div>
 <div><h2 id="journey-title">${t('From bots to GPUniq','От ботов до GPUniq')}</h2>
@@ -157,7 +152,7 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 <section class="split projects reveal" id="projects">${label(3,work)}<div><h2 class="sr">${svgTitle}</h2>${cards}</div></section>
 <section class="split media reveal" id="media">${label(4,press)}<div><h2>${t('Press, writing & video','Интервью, статьи и видео')}</h2>${spotlight}${journal}
 <a class="press" href="https://itsnew.ru/services/gpuniq.html"><span>ITSNEW</span>${t('GPUniq platform overview','Обзор платформы GPUniq')} ${arrow}</a></div></section>
-<section class="split courses reveal" id="courses" aria-labelledby="courses-title">${label(5,study)}
+<section class="split courses reveal" id="courses" aria-labelledby="courses-title"><div class="course-rail"><div>${label(5,study)}<button type="button" class="deck" hidden aria-label="${t('View certificate','Открыть сертификат')}"></button></div></div>
 <div><h2 id="courses-title">${t('Coursera certificates','Сертификаты Coursera')}</h2>
 <ul class="certificates">${certificates}</ul></div></section>
 </main>

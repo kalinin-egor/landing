@@ -12,13 +12,13 @@ node test.mjs
 python3 -m http.server 8111 --bind 127.0.0.1 --directory dist
 ```
 
-Edit text, projects and links in `content.mjs`, career milestones and the interview link in `journey.mjs`, SVG graphics in `art.mjs`, styles and behavior in `public/`, and metadata and templates in `build.mjs`. The build creates both languages, the sitemap, and versioned CSS and JS. No dependency installation is needed. The Inter font license is at `public/fonts/OFL.txt`. The portrait and video thumbnails are from Egor’s GitHub and YouTube profiles.
+Edit text, projects and links in `content.mjs`, career milestones and the interview link in `journey.mjs`, SVG graphics in `art.mjs`, styles and behavior in `public/`, and metadata and templates in `build.mjs`. The build creates both languages, the sitemap, and versioned CSS and JS. No dependency installation is needed. The Inter font license is at `public/fonts/OFL.txt`. Egor supplied the laptop portrait used in the hero and both social cards. The video thumbnails are from his YouTube channel.
 
 Egor provided the Beri Zaryad! and Personiqo photos. Journey entries with an `image` use the full vertical WebP for the open chapter and photo viewer, plus a matching `-sm.webp` preview for the collapsed row. Captions date the posts, not employment periods. Only full images appear in structured data and the sitemap.
 
 Course names, public credential IDs, institutions and dates are in `courses.mjs`. The preview and full WebP files in `public/courses` come from Coursera’s public certificate images. A reader can view each image on the site or use the separate verification link. The build includes these credentials in both profile pages. Neither page uses a private dashboard URL.
 
-The portrait and 14 chapter models use native WebGL 2 in `public/scenes.js`. Click the portrait to switch to particles, drag a chapter model to turn it, or use the pause control to stop continuous motion. Graphics stop rendering when offscreen. With reduced motion or without WebGL 2, the page keeps the real photograph and SVG artwork. The footer ring uses the Web Animations API. Chapters, images and course links remain available without JavaScript.
+The portrait is a static image. The 14 chapter models use native WebGL 2 in `public/scenes.js` and load near the timeline. Drag a model to turn it. The pause control sits next to the monogram. Graphics stop rendering when offscreen. With reduced motion or without WebGL 2, the timeline uses its SVG drawing. The desktop certificate stack follows the selected course. Chapters, images and course links remain available without JavaScript.
 
 ## Publishing
 

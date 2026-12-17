@@ -1,6 +1,8 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const pause=$('.hold');
+const quiet=()=>reduced.matches || pause.getAttribute('aria-pressed')==='true';
 const easing = 'cubic-bezier(.2,.75,.2,1)';
 const rows = $$('.steps details');
 const art = $('.machine');
@@ -28,7 +30,7 @@ function update(index) {
     tick.classList.toggle('current',i===index);
   });
   count.textContent = pad(index+1)+' / '+pad(rows.length);
-  if (current !== -1 && !reduced.matches) {
+  if (current !== -1 && !quiet()) {
     count.animate([{transform:`translateY(${index>current?5:-5}px)`,opacity:.55},{transform:'none',opacity:1}],{duration:220,easing});
   }
   current = index;
@@ -79,7 +81,7 @@ rows.forEach((row,index) => {
   summary.addEventListener('click', event => {
     update(index);
     selectedAt=scrollY;
-    if (!reduced.matches && row.animate) {
+    if (!quiet() && row.animate) {
       event.preventDefault();
       toggle(row,summary);
     }
@@ -105,7 +107,7 @@ function goTo(index,instant=false) {
   clearTimeout(release);
   release = setTimeout(()=>{ navigating=false; },900);
   language.href = otherPath+'#'+target.id;
-  target.scrollIntoView({behavior:instant||reduced.matches?'instant':'smooth',block:'start'});
+  target.scrollIntoView({behavior:instant||quiet()?'instant':'smooth',block:'start'});
 }
 function showAnchor() {
   const index = rows.findIndex(row => '#'+row.id === location.hash);
@@ -177,6 +179,7 @@ function readPage() {
     const href=otherPath+(anchor?'#'+anchor:'');
     if(language.getAttribute('href')!==href) language.setAttribute('href',href);
   }
+  followCourse();
   progress.style.transform=`scaleX(${Math.max(0,Math.min(1,scrollY/(length||1)))})`;
 }
 function scheduleRead() {
@@ -209,8 +212,8 @@ if (viewer?.showModal) {
       photo.src = link.href;
       photo.alt = source.alt;
       viewer.showModal();
-      if (!reduced.matches) {
-        const from=source.getBoundingClientRect();
+      if (!quiet()) {
+        const from=(certificate && !deck.hidden ? deck : source).getBoundingClientRect();
         const to=photo.getBoundingClientRect();
         const x=from.left+from.width/2-to.left-to.width/2;
         const y=from.top+from.height/2-to.top-to.height/2;
@@ -246,19 +249,28 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); }
 });
 
-reduced.addEventListener('change',()=>{
-  if(!reduced.matches) return;
+function syncMotion(){
+  pause.hidden=reduced.matches;
+  if(!quiet()) return;
   for (const [row,animation] of changing) settle(row,animation.opening);
   for (const animation of document.getAnimations()) animation.cancel();
+}
+reduced.addEventListener('change',syncMotion);
+pause.addEventListener('click',()=>{
+  const pressed=pause.getAttribute('aria-pressed')!=='true';
+  pause.setAttribute('aria-pressed',String(pressed));
+  pause.title=pressed?pause.dataset.play:pause.getAttribute('aria-label');
+  document.documentElement.toggleAttribute('data-rest',pressed);
+  syncMotion();
 });
+syncMotion();
 
 // Send a short wave around the footer ring from a different point for each link.
 const wire=$$('.coil ellipse');
 const contact=$('.contact');
-const pause=$('.hold');
 const waves=new Map();
 function ripple(origin=0) {
-  if (reduced.matches || pause.matches('[aria-pressed=true]') || !contact.animate) return;
+  if (quiet() || !contact.animate) return;
   wire.forEach((ellipse,i)=>{
     const delta=Math.abs(i/wire.length-origin);
     const delay=1150*Math.min(delta,1-delta);
@@ -292,7 +304,7 @@ if ('IntersectionObserver' in window) {
       const el=item.target;
       el.classList.add('in');
       appear.unobserve(el);
-      if (reduced.matches || !el.animate || item.boundingClientRect.top<innerHeight*.5) continue;
+      if (quiet() || !el.animate || item.boundingClientRect.top<innerHeight*.5) continue;
       if (el===contact) ripple();
       if (el.matches('.reveal,.contact')) continue;
       el.animate([{opacity:.15,transform:'translateY(18px)'},{opacity:1,transform:'none'}],
@@ -302,3 +314,87 @@ if ('IntersectionObserver' in window) {
   }, {rootMargin:'0px 0px 0px 0px'});
   $$('.reveal,.contact,.split h2:not(.sr),.about p,.project,.entry,.spotlight,.course').forEach(el=>appear.observe(el));
 }
+
+function tilt(surface,art,depth) {
+  const reset=()=>art.style.removeProperty('transform');
+  surface.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse'||quiet())return;
+    const r=surface.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    art.style.transform=`perspective(900px) rotateX(${-depth*y}deg) rotateY(${depth*x}deg)`;
+  });
+  surface.addEventListener('pointerleave',reset);
+  pause.addEventListener('click',reset);
+  reduced.addEventListener('change',reset);
+}
+tilt($('.spotlight'),$('.masthead'),17);
+for(const entry of $$('.entry')){
+  const cover=entry.querySelector('figure,.vc');
+  tilt(entry,cover,16);
+}
+
+// Each preview comes from the same credential as its text and verification URL.
+const deck=$('.deck');
+const proofs=$$('.proof');
+const wide=matchMedia('(min-width:940px) and (min-height:540px)');
+const cards=proofs.map((link,i)=>{
+  const preview=link.querySelector('.paper').cloneNode(true);
+  preview.querySelector('img').alt='';
+  preview.setAttribute('aria-hidden','true');
+  deck.append(preview);
+  link.dataset.number=pad(i+1);
+  return preview;
+});
+let selected=-1;
+function choose(i) {
+  if(selected===i || deck.hidden || i<0)return;
+  const last=selected;
+  selected=i;
+  for (const [j,card] of cards.entries()){
+    const offset=(j-i+cards.length)%cards.length;
+    card.dataset.order=offset;
+    proofs[j].classList.toggle('selected',i===j);
+    card.getAnimations().filter(a=>a.id==='shuffle').forEach(a=>a.cancel());
+  }
+  deck.setAttribute('aria-label',proofs[i].getAttribute('aria-label'));
+  if(last<0 || quiet() || !deck.animate)return;
+  const side=i>last?-1:1;
+  // Lift the outgoing certificate before returning it to the bottom of the pile.
+  cards[last].animate([
+    {zIndex:5,transform:'none',opacity:1},
+    {zIndex:5,transform:`translate3d(${side*18}%, -38%, 38px) rotate(${side*12}deg) rotateX(12deg)`,opacity:0}
+  ],{duration:420,easing:'cubic-bezier(.38,0,.36,1)',id:'shuffle'});
+  cards[i].animate([
+    {transform:`rotate(${-side*8}deg) translateY(-6%) scale(.96)`},
+    {transform:'none'}
+  ],{duration:600,easing,id:'shuffle'});
+}
+function followCourse(){
+  if(deck.hidden || viewer.open)return;
+  const bounds=$('.certificates').getBoundingClientRect();
+  if(bounds.bottom<0 || bounds.top>innerHeight)return;
+  const pointed=$('.course:hover .proof');
+  if(pointed && matchMedia('(hover:hover)').matches){
+    choose(proofs.indexOf(pointed));
+    return;
+  }
+  const line=innerHeight*.4;
+  let index=proofs.findIndex(link=>link.getBoundingClientRect().bottom>line);
+  choose(index<0?proofs.length-1:index);
+}
+function setupDeck(){
+  deck.hidden=!wide.matches;
+  if(wide.matches){
+    choose(0);
+    followCourse();
+  }
+}
+wide.addEventListener('change',setupDeck);
+setupDeck();
+for(const [i,proof] of proofs.entries()){
+  const row=proof.closest('.course');
+  row.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')choose(i);});
+  row.addEventListener('focusin',()=>choose(i));
+}
+deck.addEventListener('click',()=>proofs[selected].click());
+tilt(deck,deck,10);
