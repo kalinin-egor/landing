@@ -29,7 +29,7 @@ export function machine(count) {
        </g></g>`;
   }).join('');
   return `<figure class="machine" data-step="0" aria-hidden="true"><svg viewBox="0 -4 360 356" fill="none" stroke-linejoin="round"><path stroke="#999" stroke-dasharray="3 4" d="M18 97v195M342 97v195M180 10v310"/>${pcb}</svg>
-    <div class="ticks">${'<i></i>'.repeat(count)}</div></figure>`;
+    <canvas class="sculpture" aria-hidden="true"></canvas><div class="ticks">${'<i></i>'.repeat(count)}</div></figure>`;
 }
 
 // All three project drawings use the same isometric projection as the stack.
@@ -54,7 +54,7 @@ export function coil() {
     const a=i*2*Math.PI/42;
     const x=150+84*Math.cos(a), y=150+79*Math.sin(a);
     const angle=180*a/Math.PI+32*Math.cos(2*a);
-    return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="57" ry="27" transform="rotate(${angle.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle.toFixed(1)})"><ellipse rx="57" ry="27"/></g>`;
   }).join('');
   return `<svg class="coil" viewBox="0 0 300 300" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">${rings}</svg>`;
 }

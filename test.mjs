@@ -39,6 +39,11 @@ for(const [lang,p] of [['en','/'],['ru','/ru/']]){
   assert.ok(page.includes('01 / '+milestones.length));
   assert.equal(page.match(/class="layer l/g).length,5);
   assert.equal(page.match(/data-move=/g).length,2);
+  assert.match(page,/<script type="module" src="\/scenes-[a-f0-9]{10}\.js">/);
+  for(const cls of ['field','sculpture']) assert.ok(page.includes(`<canvas class="${cls}" aria-hidden="true">`));
+  for(const cls of ['hold','switch-art']) assert.ok(page.includes(`<button class="${cls}"`));
+  const graphics=read(page.match(/src="\/(scenes-[^"]+\.js)"/)[1]);
+  for(const id of milestones) assert.ok(graphics.includes(`case '${id}':`),id);
   assert.ok(page.includes('id="courses"') && page.includes('href="#courses"'));
   const courses=graph[1].hasCredential;
   assert.equal(courses.length,7);

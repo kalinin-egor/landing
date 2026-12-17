@@ -14,11 +14,11 @@ mkdirSync('dist/ru', {recursive:true});
 cpSync('public','dist',{recursive:true});
 function asset(name) {
   const hash = createHash('sha256').update(readFileSync('dist/'+name)).digest('hex').slice(0,10);
-  const target = name.replace('site.', 'site-'+hash+'.');
+  const target = name.replace('.', '-'+hash+'.');
   renameSync('dist/'+name, 'dist/'+target);
   return '/'+target;
 }
-const css=asset('site.css'), js=asset('site.js');
+const css=asset('site.css'), js=asset('site.js'), scenes=asset('scenes.js');
 const alternates = links.map(([lang,p]) => `<link rel="alternate" hreflang="${lang}" href="${origin+p}">`).join('\n');
 const profiles = Object.entries(social).map(([name,url])=>`<a href="${url}">${name}${arrow}</a>`).join('');
 const buttons = Object.entries(icons).map(([name,icon])=>`<a href="${social[name]}" aria-label="${name}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icon}</svg></a>`).join('');
@@ -121,6 +121,7 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 <link rel="stylesheet" href="${css}">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
 <script defer src="${js}"></script>
+<script type="module" src="${scenes}"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">${t('Skip to content','К содержанию')}</a>
@@ -136,7 +137,15 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 <h1 id="name">${name.split(' ').map((word,i)=>`<span class="name-line"><span>${word}${i?'<span class="period"></span>':''}</span></span>`).join(' ')}</h1>
 <p class="intro">${intro}</p>
 <div class="actions"><a class="pill primary" href="${company}">${t('Explore GPUniq','Открыть GPUniq')} ${arrow}</a><div class="icons">${buttons}</div></div></div>
-<figure class="portrait"><div><img src="/egor-kalinin.jpg" width="460" height="460" alt="${alt}" fetchpriority="high"></div>${orbit}</figure>
+<figure class="portrait"><div><img src="/egor-kalinin.jpg" width="460" height="460" alt="${alt}" fetchpriority="high"></div>${orbit}
+<canvas class="field" aria-hidden="true"></canvas>
+<button class="switch-art" hidden type="button" aria-pressed="false" aria-label="${t('Particle portrait','Портрет из частиц')}">
+ <span class="mode-tag"><span class="matrix" aria-hidden="true">${'<i></i>'.repeat(9)}</span>
+ <span data-mode="photo">${t('Try particles','Режим частиц')}</span><span data-mode="dots">${t('Back to photo','Вернуть фото')}</span></span>
+</button>
+<button class="hold" type="button" hidden aria-label="${t('Pause animation','Пауза анимации')}" aria-pressed="false">
+<svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/><path class="play" d="M5 3v14l11-7z"/></svg>
+</button></figure>
 </section>
 <section class="split about reveal" id="about">${label(1,pageTitle)}
 <div><h2>${about}</h2><p>${biography}</p></div></section>

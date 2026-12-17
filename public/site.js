@@ -18,6 +18,7 @@ function update(index) {
   if (index < 0 || current === index) return;
   const step = Math.round(index * (layers.length-1) / (rows.length-1));
   art.dataset.step = step;
+  art.dataset.chapter = index;
   layers.forEach((layer,i) => {
     layer.classList.toggle('active',i===step);
     layer.classList.toggle('raised',i>step);
@@ -245,26 +246,43 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); }
 });
 
-const portrait=$('.portrait');
-const orbit=$('.orbit');
-portrait.addEventListener('pointermove',e=>{
-  if (reduced.matches || e.pointerType!=='mouse') return;
-  const rect=portrait.getBoundingClientRect();
-  const x=(e.clientX-rect.left)/rect.width-.5;
-  const y=(e.clientY-rect.top)/rect.height-.5;
-  orbit.style.translate=`${x*28}px ${y*24}px`;
-  orbit.style.rotate=`${x*12-y*6}deg`;
-});
-function resetOrbit(){
-  orbit.style.translate='';
-  orbit.style.rotate='';
-}
-portrait.addEventListener('pointerleave',resetOrbit);
 reduced.addEventListener('change',()=>{
   if(!reduced.matches) return;
-  resetOrbit();
   for (const [row,animation] of changing) settle(row,animation.opening);
   for (const animation of document.getAnimations()) animation.cancel();
+});
+
+// Send a short wave around the footer ring from a different point for each link.
+const wire=$$('.coil ellipse');
+const contact=$('.contact');
+const pause=$('.hold');
+const waves=new Map();
+function ripple(origin=0) {
+  if (reduced.matches || pause.matches('[aria-pressed=true]') || !contact.animate) return;
+  wire.forEach((ellipse,i)=>{
+    const delta=Math.abs(i/wire.length-origin);
+    const delay=1150*Math.min(delta,1-delta);
+    const old=waves.get(ellipse);
+    const start=old?getComputedStyle(ellipse).transform:'none';
+    old?.cancel();
+    const pulse=ellipse.animate([
+      {transform:start},
+      {transform:'rotate(64deg) scale(1.04,.54)',offset:.46},
+      {transform:'none'}
+    ],{duration:920,delay,easing:'ease-in-out',fill:'backwards'});
+    waves.set(ellipse,pulse);
+    pulse.onfinish=()=>waves.delete(ellipse);
+  });
+}
+const destinations=$$('.contact a,.coil');
+destinations.forEach((link,i)=>{
+  const excite=()=>ripple(i/destinations.length);
+  link.addEventListener('pointerenter',excite);
+  link.addEventListener('focus',excite);
+});
+pause.addEventListener('click',()=>{
+  for (const pulse of waves.values()) pulse.cancel();
+  waves.clear();
 });
 
 if ('IntersectionObserver' in window) {
@@ -275,6 +293,7 @@ if ('IntersectionObserver' in window) {
       el.classList.add('in');
       appear.unobserve(el);
       if (reduced.matches || !el.animate || item.boundingClientRect.top<innerHeight*.5) continue;
+      if (el===contact) ripple();
       if (el.matches('.reveal,.contact')) continue;
       el.animate([{opacity:.15,transform:'translateY(18px)'},{opacity:1,transform:'none'}],
         {duration:490,easing,delay,fill:'backwards'});
