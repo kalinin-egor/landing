@@ -97,6 +97,15 @@ function render(lang) {
  <output aria-live="off">01 / ${String(roadmap.length).padStart(2,'0')}</output>
  <button type="button" data-move="1" aria-label="${t('Next chapter','Следующий этап')}">${arrow}</button>
  </div>`;
+ const chapters=`<dialog id="contents" aria-labelledby="contents-title">
+ <div class="sheet-top"><h2 id="contents-title">${t('All chapters','Все главы')}</h2>
+ <button type="button" class="sheet-close" autofocus aria-label="${t('Close','Закрыть')}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+ <div class="year-jumps" role="group" aria-label="${t('Jump to year','Перейти к году')}">
+ ${[['first-code','2021'],['fastnetwork','2022'],['berizaryad','2023'],['generext','2024'],['statgram','2025'],['providers','2026']].map(([id,year])=>`<button type="button" data-year-start="${id}">${year}</button>`).join('')}
+ </div>
+ <ol class="chapter-menu">${roadmap.map(({id,title,date})=>`<li><a href="#${id}"><span>${date}</span><b>${title}</b></a></li>`).join('')}</ol>
+ <button type="button" class="sheet-mode"></button>
+ </dialog>`;
  const journal=media.map(([publisher,subject,href,date,id,length])=>`<a class="entry" href="${href}">${id?`<figure><img src="/${id}.jpg" alt="" width="320" height="180" loading="lazy"><span>${length}</span></figure>`:'<div class="vc" aria-hidden="true">vc<span>.ru</span></div>'}
  <div><small>${publisher} <span> / </span> <time datetime="${date}">${new Date(date+'T12:00Z').toLocaleDateString(ru?'ru-RU':'en-GB',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</time></small><h3>${subject}</h3></div>${arrow}</a>`).join('\n');
  return `<!doctype html>
@@ -163,8 +172,12 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 <div class="era" aria-label="${t('Jump to a chapter','Перейти к главе')}" role="group">
 ${[['first-code',t('First steps','Начало')],['fastnetwork','2022'],['generext','2024'],['statgram','2025'],['gpuniq-cloud','GPUniq'],['providers','2026'],['next',t('Next','Планы')]].map(([id,name])=>`<a href="#${id}">${name}</a>`).join('')}
 </div>
-<div class="reading"><button hidden class="read-all" type="button" data-expand="${t('Read the full story','Читать целиком')}" data-collapse="${t('Collapse all','Свернуть всё')}" aria-controls="chapters" aria-expanded="false">${t('Read the full story','Читать целиком')}</button></div>
-<div class="steps" id="chapters">${trail}</div></div></section>
+<div class="reading"><button hidden class="read-all" type="button" data-expand="${t('Read the full story','Читать целиком')}" data-collapse="${t('Collapse all','Свернуть всё')}" data-single="${t('One at a time','По одной главе')}" aria-controls="chapters" aria-expanded="false">${t('Read the full story','Читать целиком')}</button></div>
+<div class="chapter-bar"><button type="button" class="contents-open" aria-haspopup="dialog" aria-controls="contents">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 4H18M6.5 10H18M6.5 16H18M2 4h.2M2 10h.2M2 16h.2"/></svg>${t('Chapters','Все главы')}</button></div>
+<div class="steps" id="chapters">${trail}</div>
+<a class="read-next" href="#projects" data-end="${work}"><span>${t('Next','Далее')}</span><b></b>${arrow}</a>
+</div></section>
 <section class="split projects reveal" id="projects">${label(3,work)}<div><h2 class="sr">${svgTitle}</h2>${cards}</div></section>
 <section class="split media reveal" id="media">${label(4,press)}<div><h2>${t('Press, writing & video','Интервью, статьи и видео')}</h2>${spotlight}${journal}
 <a class="press" href="https://itsnew.ru/services/gpuniq.html"><span>ITSNEW</span>${t('GPUniq platform overview','Обзор платформы GPUniq')} ${arrow}</a></div></section>
@@ -177,6 +190,7 @@ ${[['first-code',t('First steps','Начало')],['fastnetwork','2022'],['gener
 <div class="actions"><a class="pill light" href="${social.Telegram}">Telegram ${arrow}</a><a class="inline" href="${call}">${t('Book a call','Назначить встречу')} ${arrow}</a></div>
 <nav aria-label="${t('Public profiles','Профили')}">${profiles}</nav></div></div>
 <div class="bottom"><span>© ${name} 2026</span><button class="privacy" hidden type="button" aria-haspopup="dialog">${t('Privacy','Приватность')}</button><a href="#top">${t('Back to top','Наверх')} ${arrow}</a></div></div></footer>
+${chapters}
 ${privacyDialog(lang)}
 <dialog class="viewer" aria-label="${t('Preview','Просмотр')}">
 <button type="button" aria-label="${t('Close','Закрыть')}" autofocus><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="m4 4 14 14M18 4 4 18" stroke="currentColor" stroke-width="1.7"/></svg></button>

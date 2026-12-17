@@ -142,8 +142,8 @@
       const row=document.querySelectorAll('#chapters details')[i];
       if(!row)return;
       add('chapter.'+row.id);
-    }else if(el.matches('.read-all')){
-      if(el.getAttribute('aria-expanded')==='true')return;
+    }else if(el.matches('.read-all,.sheet-mode')){
+      if($('.read-all').getAttribute('aria-expanded')==='true')return;
       add('expand');
     }else if(el.matches('.proof,.verify,.viewer-proof')){
       const id=el.href.split('/').pop().split('.')[0];
@@ -151,7 +151,7 @@
     }else if(el.closest('.chapter-photo'))add('photo.'+el.closest('details').id);
     else if(el.closest('.language'))add('language');
     else if(el.matches('header .pill'))add('contact');
-    else if(el.matches('.about a,.era a'))add('chapter.'+el.hash.slice(1));
+    else if(el.matches('.about a,.era a,.chapter-menu a,.read-next')&&el.hash!=='#projects')add('chapter.'+el.hash.slice(1));
     else if(el.matches('a')&&el.origin!==location.origin){
       if(el.matches('.resource'))add('resource');
       const dest=el.hostname.endsWith('.gpuniq.com')?'gpuniq':goals[el.hostname.replace(/^www\./,'')];

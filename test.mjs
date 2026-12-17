@@ -28,6 +28,11 @@ for(const [lang,p] of [['en','/'],['ru','/ru/']]){
   assert.ok(!graph[0].hasPart.some(item=>item.url===feature.url));
   const milestones = Array.from(page.matchAll(/<details id="([^"]+)"/g), m=>m[1]);
   assert.equal(milestones.length,25);
+  const directory=page.split('<ol class="chapter-menu">')[1].split('</ol>')[0];
+  assert.deepEqual(Array.from(directory.matchAll(/<a href="#([^"]+)">/g),m=>m[1]),milestones);
+  const years=Array.from(page.matchAll(/data-year-start="([^"]+)">(\d{4})</g));
+  assert.deepEqual(years.map(m=>m[2]),['2021','2022','2023','2024','2025','2026']);
+  assert.ok(years.every((m,i)=>milestones.indexOf(m[1])>(i?milestones.indexOf(years[i-1][1]):-1)));
   assert.ok(page.includes('href="#fastnetwork">2022</a>'));
   const fastChapter=page.split('<details id="fastnetwork"')[1].split('</details>')[0];
   assert.ok(fastChapter.includes('href="'+fastNetwork+'"'));

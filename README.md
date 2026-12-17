@@ -20,6 +20,8 @@ Course names, public credential IDs, institutions and dates are in `courses.mjs`
 
 The portrait is a static image. The 25 chapter models use native WebGL 2 in `public/scenes.js` and load near the timeline. Drag a model to turn it. The pause control sits next to the monogram. Graphics stop rendering when offscreen. With reduced motion or without WebGL 2, the timeline uses its SVG drawing. The desktop certificate stack follows the selected course. Chapters, images and course links remain available without JavaScript.
 
+At widths up to 720px, the journey opens one chapter at a time. Swipe, use the arrows or jump by year in the chapter list. Switching to the full story keeps the current chapter in view. Both modes reuse the same HTML. Keep the year shortcuts in `build.mjs` aligned with the first entry of each year in `journey.mjs`.
+
 ## Publishing
 
 Push to main or manually run the Deploy kalinin.ai workflow on main. The job builds the static site, checks both language versions and sends a compressed archive with a pinned host key. Keep the three deploy secrets in GitHub Actions. The server accepts only a restricted upload command. It validates the archive, switches the live directory atomically and keeps five releases.

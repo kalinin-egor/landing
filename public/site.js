@@ -16,6 +16,173 @@ const count = $('.pager output');
 let current = -1;
 let selectedAt;
 
+// Reuse the same chapter bodies, canvas and controls in both layouts.
+const journey=$('#journey'), chapterList=$('#chapters');
+const compact=matchMedia('(max-width:720px)');
+const short=matchMedia('(max-height:420px)');
+const contents=$('#contents'), chapterLinks=$$('.chapter-menu a');
+const toolbar=$('.chapter-bar'), aside=$('.journey-aside');
+const meter=$('.ticks'), reading=$('.reading'), more=$('.read-next');
+const launch=$('.contents-open'), mode=$('.sheet-mode');
+const mobile=()=>compact.matches && !!contents.showModal;
+let fullStory=false;
+const single=()=>mobile()&&!fullStory;
+const heading=document.createElement('div');
+heading.className='reader-head';
+heading.innerHTML='<span class="year"></span><h3 tabindex="-1"></h3><p></p>';
+const title=heading.querySelector('h3');
+const titleOf=i=>chapterLinks[i].querySelector('b').textContent;
+
+function presentChapter(index) {
+  const row=rows[index];
+  for(const other of rows) {
+    const selected=other===row;
+    if(other.hidden===selected)other.hidden=!selected;
+    if(other.open!==selected||changing.has(other))settle(other,selected);
+  }
+  heading.querySelector('.year').textContent=row.querySelector('summary .year').textContent;
+  title.textContent=titleOf(index);
+  heading.querySelector('p').textContent=row.querySelector('.milestone>span').textContent;
+  row.querySelector('.more').before(heading);
+  more.href=index+1<rows.length?'#'+rows[index+1].id:'#projects';
+  more.querySelector('b').textContent=index+1<rows.length?titleOf(index+1):more.dataset.end;
+}
+
+function arrange() {
+  if(contents.open)contents.close();
+  const isMobile=mobile();
+  journey.classList.toggle('reader',isMobile);
+  journey.classList.toggle('single',single());
+  if(isMobile){
+    aside.append(reading);
+    toolbar.append(pager,meter);
+    count.setAttribute('aria-live','polite');
+  }else{
+    toolbar.before(reading);
+    aside.append(art,pager);
+    art.append(meter);
+    count.setAttribute('aria-live','off');
+  }
+  if(single()){
+    chapterList.prepend(art);
+    presentChapter(current);
+  }else{
+    heading.remove();
+    if(isMobile)toolbar.prepend(art);
+    for(const row of rows){
+      row.hidden=false;
+      settle(row,fullStory||row.open);
+    }
+  }
+  sync();
+}
+function focusChapter(index) {
+  (single()?title:rows[index].querySelector('summary')).focus({preventScroll:true});
+}
+function readMode(){
+  fullStory=!fullStory;
+  arrange();
+  goTo(current,true);
+  focusChapter(current);
+}
+compact.addEventListener('change',()=>{
+  const bounds=chapterList.getBoundingClientRect();
+  const inView=highlighted==='journey'||(bounds.top<innerHeight*.45&&bounds.bottom>140);
+  if(compact.matches)fullStory=rows.every(row=>row.open);
+  arrange();
+  if(inView)goTo(current,true);
+});
+
+const list=$('.chapter-menu');
+const years=$$('.year-jumps button');
+const starts=years.map(button=>chapterLinks.find(link=>link.hash==='#'+button.dataset.yearStart));
+let jumpPosition;
+function markYear(link){
+  const index=chapterLinks.indexOf(link);
+  let active=0;
+  starts.forEach((start,i)=>{if(chapterLinks.indexOf(start)<=index)active=i;});
+  years.forEach((button,i)=>button.classList.toggle('here',i===active));
+}
+list.addEventListener('scroll',()=>{
+  if(!contents.open||list.scrollTop===jumpPosition)return;
+  jumpPosition=undefined;
+  const line=list.getBoundingClientRect().top+2;
+  const end=list.scrollHeight-list.clientHeight-list.scrollTop<2;
+  markYear(end?chapterLinks.at(-1):chapterLinks.find(link=>link.getBoundingClientRect().bottom>line));
+},{passive:true});
+function revealInList(link,center){
+  const top=link.getBoundingClientRect().top-list.getBoundingClientRect().top;
+  list.scrollTop+=top-(center?(list.clientHeight-link.offsetHeight)/2:0);
+  jumpPosition=list.scrollTop;
+  markYear(link);
+}
+launch.addEventListener('click',()=>{
+  contents.showModal();
+  revealInList(chapterLinks[current],true);
+  if(!quiet()&&contents.animate)contents.animate([
+    {opacity:.4,transform:'translateY(12%)'},{opacity:1,transform:'translateY(0)'}
+  ],{duration:260,easing});
+});
+$('.sheet-close').onclick=()=>contents.close();
+contents.addEventListener('click',e=>{
+  if(e.target===contents && e.clientY<contents.getBoundingClientRect().top)contents.close();
+});
+mode.onclick=()=>{
+  contents.close();
+  readMode();
+};
+for(const [i,jump] of years.entries()){
+  jump.onclick=()=>{
+    const link=starts[i];
+    revealInList(link,false);
+    link.focus({preventScroll:true});
+  };
+}
+
+// Leave vertical scrolling, system edge gestures, zoom and photo taps to the browser.
+let swipe;
+function releaseSwipe(){
+  if(!swipe)return;
+  const {row,offset}=swipe;
+  swipe=null;
+  if(!offset)return;
+  row.style.removeProperty('transform');
+  if(!quiet())row.animate([{transform:'translateX('+offset+'px)'},{transform:'none'}],{duration:210,easing});
+}
+chapterList.addEventListener('touchstart',event=>{
+  releaseSwipe();
+  if(!single()||event.touches.length!==1||event.target.closest('a,button,.machine'))return;
+  const {clientX:x,clientY:y}=event.touches[0];
+  if(x>26 && x<innerWidth-26)swipe={x,y,at:performance.now(),row:rows[current]};
+},{passive:true});
+chapterList.addEventListener('touchmove',event=>{
+  if(!swipe)return;
+  const dx=event.touches[0].clientX-swipe.x,dy=event.touches[0].clientY-swipe.y;
+  if(event.touches.length>1||Math.abs(dy)>Math.max(10,Math.abs(dx)*.65))return releaseSwipe();
+  if(!quiet()&&Math.abs(dx)>8){
+    const limit=(dx<0?next:prev).disabled?10:42;
+    swipe.offset=limit*Math.tanh(dx/120);
+    swipe.row.style.transform='translateX('+swipe.offset+'px)';
+  }
+},{passive:true});
+chapterList.addEventListener('touchcancel',releaseSwipe,{passive:true});
+window.addEventListener('pagehide',releaseSwipe);
+chapterList.addEventListener('touchend',event=>{
+  const start=swipe;
+  releaseSwipe();
+  if(!start||start.row!==rows[current]||!single()||event.touches.length||performance.now()-start.at>850||!getSelection()?.isCollapsed)return;
+  const dx=event.changedTouches[0].clientX-start.x,dy=event.changedTouches[0].clientY-start.y;
+  if(Math.abs(dx)>Math.max(48,Math.abs(dy)*1.7))(dx<0?next:prev).click();
+},{passive:true});
+chapterList.addEventListener('keydown',event=>{
+  if(!single()||event.altKey||event.ctrlKey||event.shiftKey||event.metaKey)return;
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault();
+    (event.key==='ArrowLeft'?prev:next).click();
+    focusChapter(current);
+  }
+});
+
 function update(index) {
   if (index < 0 || current === index) return;
   const step = Math.round(index * (layers.length-1) / (rows.length-1));
@@ -33,15 +200,19 @@ function update(index) {
   if (current !== -1 && !quiet()) {
     count.animate([{transform:`translateY(${index>current?5:-5}px)`,opacity:.55},{transform:'none',opacity:1}],{duration:220,easing});
   }
+  chapterLinks[current]?.removeAttribute('aria-current');
+  chapterLinks[index].setAttribute('aria-current','step');
+  if(single())presentChapter(index);
   current = index;
   prev.disabled = !index;
   next.disabled = index===rows.length-1;
 }
 
 function sync() {
-  const expanded = rows.every(row => row.open);
+  const expanded = mobile()?fullStory:rows.every(row=>row.open);
   all.setAttribute('aria-expanded', String(expanded));
-  all.textContent = expanded ? all.dataset.collapse : all.dataset.expand;
+  all.textContent = expanded ? (mobile()?all.dataset.single:all.dataset.collapse) : all.dataset.expand;
+  mode.textContent=all.textContent;
 }
 const changing = new Map();
 function settle(row,open) {
@@ -90,6 +261,7 @@ rows.forEach((row,index) => {
 });
 all.hidden = pager.hidden = false;
 all.addEventListener('click', () => {
+  if(mobile())return readMode();
   selectedAt=undefined;
   const open = !rows.every(row=>row.open);
   for (const row of rows) settle(row,open);
@@ -101,20 +273,52 @@ let navigating = false;
 let release;
 function goTo(index,instant=false) {
   const target = rows[index];
+  const old=current;
+  const before=single()?chapterList.getBoundingClientRect().top:0;
   selectedAt=undefined;
   update(index);
+  if(single()&&index!==old&&!quiet()&&target.animate){
+    target.animate([{transform:'translateX('+(index>old?24:-24)+'px)',opacity:.25},
+      {transform:'none',opacity:1}],{duration:270,easing});
+  }
   navigating = true;
   clearTimeout(release);
   release = setTimeout(()=>{ navigating=false; },900);
   language.href = otherPath+'#'+target.id;
+  if(single()){
+    const top=chapterList.getBoundingClientRect().top;
+    const edge=short.matches?14:$('header').offsetHeight;
+    // Keep the controls under the thumb on consecutive taps, even for long photos.
+    const baseline=edge+toolbar.offsetHeight;
+    const anchor=instant||before<baseline||before>innerHeight*.48 ? baseline : before;
+    if(Math.abs(top-anchor)>.5)window.scrollBy({top:top-anchor,behavior:'instant'});
+    return;
+  }
   const far=Math.abs(target.getBoundingClientRect().top)>innerHeight*2.5;
   target.scrollIntoView({behavior:instant||quiet()||far?'instant':'smooth',block:'start'});
 }
 function showAnchor() {
   const index = rows.findIndex(row => '#'+row.id === location.hash);
   if (index<0) return;
-  rows.forEach((row,i)=>settle(row,i===index));
+  if(!mobile()||!fullStory)rows.forEach((row,i)=>settle(row,i===index));
+  else settle(rows[index],true);
   goTo(index,true);
+}
+// Keep rapid page turns below WebKit's history update limit.
+let lastTurn=-Infinity, pendingTurn;
+function chapterAddress(hash,replace){
+  clearTimeout(pendingTurn);
+  if(location.hash===hash)return;
+  if(!replace)return history.pushState(null,'',hash);
+  const previous=location.hash;
+  const save=()=>{
+    if(location.hash!==previous)return;
+    history.replaceState(null,'',hash);
+    lastTurn=performance.now();
+  };
+  const delay=140-(performance.now()-lastTurn);
+  if(delay>0)pendingTurn=setTimeout(save,delay);
+  else save();
 }
 for (const control of [prev,next]) {
   control.addEventListener('click',()=>{
@@ -122,24 +326,27 @@ for (const control of [prev,next]) {
     const target=rows[index];
     if (!target) return;
     settle(target,true);
-    history.replaceState(null,'','#'+target.id);
+    chapterAddress('#'+target.id,true);
     goTo(index);
-    if (control.disabled) target.querySelector('summary').focus({preventScroll:true});
+    if (control.disabled) focusChapter(index);
   });
 }
-for (const link of $$('.about a,.era a')) {
+for (const link of $$('.about a,.era a,.chapter-menu a,.read-next')) {
   link.addEventListener('click',event=>{
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
     const target=$(link.hash);
+    const index=rows.indexOf(target);
+    if(index===-1)return;
+    event.preventDefault();
+    if(contents.open)contents.close();
     settle(target,true);
-    history.pushState(null,'',link.hash);
-    goTo(rows.indexOf(target));
-    target.querySelector('summary').focus({preventScroll:true});
+    chapterAddress(link.hash,link===more);
+    goTo(index,mobile()&&link!==more);
+    focusChapter(index);
   });
 }
 update(0);
-sync();
+arrange();
 showAnchor();
 window.addEventListener('hashchange',showAnchor);
 for(const event of ['wheel','touchstart','scrollend']) {
@@ -150,22 +357,19 @@ for(const event of ['wheel','touchstart','scrollend']) {
 const progress=$('.read-progress');
 const navLinks=$$('#nav a');
 const sections=navLinks.map(link=>$(link.hash)).concat($('#contact'));
-const chapterList=$('#chapters');
-const compact=matchMedia('(max-width:720px)');
-const short=matchMedia('(max-height:420px)');
 const header=$('header');
 let frame, highlighted;
 function readPage() {
   frame=null;
   const top=short.matches?14:header.offsetHeight+20;
-  const line=top+(compact.matches&&!short.matches?62:0)+18;
+  const line=top+(compact.matches&&!short.matches?(mobile()?toolbar.offsetHeight:62):0)+18;
   const section=sections.filter(s=>s.getBoundingClientRect().top<=top+42).at(-1);
   const bounds=chapterList.getBoundingClientRect();
   const length=document.documentElement.scrollHeight-innerHeight;
   const atBottom=length-scrollY<=3;
   const id=atBottom?'contact':section?.id;
   if (selectedAt!==undefined && Math.abs(scrollY-selectedAt)>10) selectedAt=undefined;
-  if(!navigating && selectedAt===undefined && bounds.top<innerHeight && bounds.bottom>line) {
+  if(!single() && !navigating && selectedAt===undefined && bounds.top<innerHeight && bounds.bottom>line) {
     update(rows.findIndex(row=>row.getBoundingClientRect().bottom>line));
   }
   if(highlighted!==id){
@@ -176,7 +380,7 @@ function readPage() {
     }
   }
   if(!navigating){
-    const anchor=id==='journey' && (bounds.top<=line || selectedAt!==undefined) ? rows[current].id : id;
+    const anchor=id==='journey' && (single() || bounds.top<=line || selectedAt!==undefined) ? rows[current].id : id;
     const href=otherPath+(anchor?'#'+anchor:'');
     if(language.getAttribute('href')!==href) language.setAttribute('href',href);
   }

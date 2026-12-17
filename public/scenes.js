@@ -134,7 +134,7 @@ function start(){
     near.disconnect();
     mount();
   },{rootMargin:'160px'});
-  near.observe(document.querySelector('.journey-aside'));
+  near.observe(document.querySelector('#journey'));
 }
 if(!motion.matches) start();
 else motion.addEventListener('change',start,{once:true});
