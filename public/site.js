@@ -107,7 +107,8 @@ function goTo(index,instant=false) {
   clearTimeout(release);
   release = setTimeout(()=>{ navigating=false; },900);
   language.href = otherPath+'#'+target.id;
-  target.scrollIntoView({behavior:instant||quiet()?'instant':'smooth',block:'start'});
+  const far=Math.abs(target.getBoundingClientRect().top)>innerHeight*2.5;
+  target.scrollIntoView({behavior:instant||quiet()||far?'instant':'smooth',block:'start'});
 }
 function showAnchor() {
   const index = rows.findIndex(row => '#'+row.id === location.hash);
@@ -126,7 +127,7 @@ for (const control of [prev,next]) {
     if (control.disabled) target.querySelector('summary').focus({preventScroll:true});
   });
 }
-for (const link of $$('.about a')) {
+for (const link of $$('.about a,.era a')) {
   link.addEventListener('click',event=>{
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -231,6 +232,16 @@ if (viewer?.showModal) {
 }
 const menu = $('.mobile');
 const nav = $('#nav');
+// Use immediate native anchor navigation for long jumps across the expanded story.
+for(const link of $$('header a[href^="#"],.bottom a[href="#top"]')){
+  link.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const target=$(link.hash);
+    if(!target||Math.abs(target.getBoundingClientRect().top)<innerHeight*2.5)return;
+    document.documentElement.style.scrollBehavior='auto';
+    requestAnimationFrame(()=>document.documentElement.style.removeProperty('scroll-behavior'));
+  });
+}
 function closeMenu() {
   menu.setAttribute('aria-expanded', 'false');
   nav.classList.remove('open');

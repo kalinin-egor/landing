@@ -26,6 +26,9 @@ for(const [lang,p] of [['en','/'],['ru','/ru/']]){
   assert.equal(page.split('href="'+feature.url+'"').length-1,2);
   assert.ok(!graph[0].hasPart.some(item=>item.url===feature.url));
   const milestones = Array.from(page.matchAll(/<details id="([^"]+)"/g), m=>m[1]);
+  assert.equal(milestones.length,24);
+  assert.equal(new Set(milestones).size,milestones.length);
+  assert.ok(page.includes('href="'+p+'gpuniq/#roadmap"'));
   assert.ok(milestones.includes('berizaryad') && milestones.includes('personiqo'));
   assert.ok(milestones.indexOf('personiqo')>milestones.indexOf('statgram'));
   for (const [id,who,date] of [['berizaryad','kirill-kulakov','2024-03-21'],['personiqo','kostya-shatokha','2025-07-01']]) {
@@ -73,7 +76,7 @@ for(const [lang,p] of [['en','/'],['ru','/ru/']]){
   }
   assert.ok(!page.toLowerCase().includes('linkedin.com'));
   assert.ok(page.includes(lang==='ru'?'аренды пауэрбанков без установки приложения':'rent a power bank without installing one'));
-  for(const [,path] of page.matchAll(/(?:src|href)="(\/[^"]+)"/g)) assert.ok(existsSync('dist'+path),path);
+  for(const [,path] of page.matchAll(/(?:src|href)="(\/[^"]+)"/g)) assert.ok(existsSync('dist'+path.split('#')[0]),path);
   for(const [,id] of page.matchAll(/href="#([^"]+)"/g)) assert.ok(page.includes('id="'+id+'"'),id);
   assert.ok(existsSync('dist/og-'+lang+'.jpg'));
   console.log(lang+' verified');
@@ -105,13 +108,23 @@ for(const [lang,home] of [['en','/'],['ru','/ru/']]){
   assert.equal(graph[0].mainEntity['@id'],'https://kalinin.ai/#gpuniq');
   assert.equal(graph[2].founder['@id'],'https://kalinin.ai/#egor');
   assert.ok(existsSync('dist/gpuniq-'+lang+'.jpg'));
-  for(const item of ['product','story','links','privacy','optout','query'])assert.ok(page.includes('id="'+item+'"'));
+  for(const item of ['product','story','roadmap','plans','road-topic','road-year','road-expand','links','privacy','optout','query'])assert.ok(page.includes('id="'+item+'"'));
   for(const [,id] of page.matchAll(/href="#([^"]+)"/g))assert.ok(page.includes('id="'+id+'"'),id);
   for(const [,local] of page.matchAll(/(?:src|href)="(\/[^"]+)"/g))assert.ok(existsSync('dist'+local.split('#')[0]),local);
   for(const href of curated)assert.ok(page.includes('href="'+href.replaceAll('&','&amp;')+'"'),href);
   const rows=JSON.parse(page.match(/id="index-data">(.+?)<\/script>/)[1]);
   assert.deepEqual([...curated,...rows.map(row=>row[1])],indexURLs);
   assert.ok(page.includes('2025-07-19')&&page.includes('2025-10-06')&&page.includes('2025-12'));
-  assert.doesNotMatch(page,/linkedin\.com|undefined|href="javascript:/i);
+  const releases=[...page.matchAll(/<details id="release-([\d-]+)"[^>]*>([\s\S]+?)<\/details>/g)];
+  const dates=releases.map(([,date])=>date);
+  assert.equal(dates.length,25);
+  assert.deepEqual(dates,[...new Set(dates)].sort());
+  for (const [,date,detail] of releases) {
+    assert.equal(new Date(date).toISOString().slice(0,10),date);
+    assert.ok(detail.includes('datetime="'+date+'"'));
+    assert.match(detail,/<a [^>]*href="https:\/\/[^"]+"/);
+  }
+  assert.equal(page.split('id="plans"')[1].split('</ol>')[0].match(/<li>/g)?.length,3);
+  assert.doesNotMatch(page,/gpuinq\.com|linkedin\.com|undefined|href="javascript:/i);
   console.log(lang+' GPUniq verified. '+curated.length+' highlights and '+rows.length+' index entries');
 }

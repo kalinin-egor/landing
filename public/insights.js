@@ -151,7 +151,7 @@
     }else if(el.closest('.chapter-photo'))add('photo.'+el.closest('details').id);
     else if(el.closest('.language'))add('language');
     else if(el.matches('header .pill'))add('contact');
-    else if(el.matches('.about a'))add('chapter.'+el.hash.slice(1));
+    else if(el.matches('.about a,.era a'))add('chapter.'+el.hash.slice(1));
     else if(el.matches('a')&&el.origin!==location.origin){
       if(el.matches('.resource'))add('resource');
       const dest=el.hostname.endsWith('.gpuniq.com')?'gpuniq':goals[el.hostname.replace(/^www\./,'')];

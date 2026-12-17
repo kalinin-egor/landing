@@ -43,6 +43,50 @@
  if(window.ResizeObserver)new ResizeObserver(schedule).observe($('main'));
  read();
 
+ const milestones=$$('#road-rows li');
+ const year=$('#road-year'),topic=$('#road-topic'),expand=$('#road-expand');
+ const visible=()=>milestones.filter(li=>!li.hidden).map(li=>li.querySelector('details'));
+ function status(){
+   const rows=visible();
+   const open=rows.every(row=>row.open);
+   expand.hidden=rows.length===0;
+   expand.setAttribute('aria-expanded',String(open));
+   expand.textContent=open?t('Collapse all','Свернуть всё'):t('Expand all','Развернуть всё');
+   $('#no-rows').hidden=rows.length!==0;
+   $('#road-count').textContent=t('Milestones','Этапы')+' · '+rows.length+' / '+milestones.length;
+ }
+ function filterRoad(){
+   for(const li of milestones)li.hidden=!!((year.value&&li.dataset.year!==year.value)||(topic.value&&li.dataset.topic!==topic.value));
+   status();
+ }
+ expand.onclick=()=>{
+   const all=expand.getAttribute('aria-expanded')!=='true';
+   for(const d of visible())d.open=all;
+   status();
+ };
+ year.onchange=topic.onchange=filterRoad;
+ for(const row of visible())row.addEventListener('toggle',status);
+ $('.road-controls').hidden=false;
+ filterRoad();
+ function openMilestone(){
+   const id=location.hash.slice(1);
+   if(!/^release-\d{4}-\d\d-\d\d$/.test(id)||!$(location.hash))return;
+   year.value=topic.value='';
+   filterRoad();
+   $(location.hash).open=true;
+   $(location.hash).scrollIntoView({behavior:'instant'});
+ }
+ openMilestone();
+ window.addEventListener('hashchange',openMilestone);
+ for(const a of $$('a[href^="#"]')){
+   a.addEventListener('click',()=>{
+     const target=$(a.hash);
+     if(!target||Math.abs(target.getBoundingClientRect().top)<innerHeight*2.5)return;
+     document.documentElement.style.scrollBehavior='auto';
+     requestAnimationFrame(()=>document.documentElement.style.removeProperty('scroll-behavior'));
+   });
+ }
+
  const input=$('#query'),menu=$('#filter'),clear=$('#clear');
  const data=JSON.parse($('#index-data').textContent);
  const norm=s=>s.toLowerCase().replace(/[-_./:?=&\s]+/g,' ').trim();

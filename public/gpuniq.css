@@ -46,13 +46,6 @@ html .case .lead h1{font-size:min(10.3vw,145px);letter-spacing:-.087em;line-heig
 .cite .arrow{color:#b8330d;width:.93em}
 .cite:hover,.edition a:hover,.library-note a:hover{color:#b1350c}
 .case .story h2+p{margin-top:28px}
-.story ol{list-style:none;padding:0;margin:54px 0 0}
-.story li{display:grid;grid-template-columns:25% minmax(0,1fr);padding:30px 0;border-top:1px solid var(--rule)}
-.story li:last-child{padding-bottom:0}
-.story time{font-size:15px;color:#62625b;padding:4px 12px 0 0}
-.case main .story li p{margin-top:12px;font-size:clamp(16px,1.25vw,19px)}
-.story li .refs{margin-top:17px}
-.story li .cite{font-size:15px}
 .find{display:grid;grid-template-columns:1fr minmax(180px,35%);gap:12px;margin-top:33px}
 .find label,.find select{height:54px;background:white;border:1px solid #cccac2;border-radius:9px;display:flex;align-items:center;min-width:0;gap:10px;padding:0 14px;font:inherit;color:var(--ink)}
 .find label:focus-within{border-color:#b33b13;box-shadow:0 0 0 1px #b33b13}
@@ -121,9 +114,6 @@ html .case .lead h1{font-size:min(10.3vw,145px);letter-spacing:-.087em;line-heig
  .case main .section-name{margin-bottom:18px}
  .modes{margin:22px 0 0;gap:7px}
  .modes button{padding:10px 12px}
- .story li{display:block;padding-block:24px}
- .story time{display:block;font-size:14px;margin-bottom:12px}
- .story ol{margin-top:37px}
  .refs{gap:12px 18px}
  .cite{font-size:15px}
  .find{grid-template-columns:1fr}
@@ -151,3 +141,54 @@ html .case .lead h1{font-size:min(10.3vw,145px);letter-spacing:-.087em;line-heig
 .case .economics p{margin-top:15px;line-height:1.56;max-width:42em;color:#494942;font-weight:420;font-size:clamp(17px,1.35vw,20px)}
 .case .shelf summary{list-style:none}
 @media(min-width:861px) and (max-width:960px){.case .head nav{left:48%;gap:14px}.case .tools{gap:14px}.case .return{gap:8px}}
+.lead .actions{gap:clamp(16px,2.1vw,32px);flex-wrap:wrap}
+.road-controls,.road-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.road-controls{margin-top:30px}
+.road-controls select{appearance:auto;border:1px solid #c8c8bf;background:#fff;color:var(--ink);border-radius:8px;padding:11px 14px;min-width:160px;font:inherit}
+.road-controls button,.road-meta a{margin-left:auto;min-height:42px;padding:10px 0;font-size:15px;font-weight:530}
+.road-controls button:hover,.road-meta a:hover{color:#b4340e}
+.road-meta{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.road-meta a{color:#ac3212}
+.timeline ol{list-style:none;padding:0;margin:0}
+#road-rows{border-top:1px solid var(--rule)}
+#road-rows li{position:relative}
+#road-rows li:before{content:'';position:absolute;inset:0 auto 0 21%;border-left:1px solid var(--rule);pointer-events:none}
+#road-rows summary{font-size:clamp(19px,1.62vw,24px);grid-template-columns:25% minmax(0,1fr) 22px;padding:22px 0;position:relative;align-items:center;line-height:1.24;letter-spacing:-.041em}
+#road-rows summary:before{content:'';position:absolute;left:21%;width:8px;height:8px;border-radius:50%;background:#bdbdb6;transform:translateX(-45%);box-shadow:0 0 0 5px var(--paper)}
+#road-rows summary:hover:before,#road-rows details[open] summary:before{background:var(--hot)}
+#road-rows summary span{padding-right:16px}
+#road-rows time{font-size:14px;letter-spacing:-.02em;font-weight:450;color:var(--muted);padding-right:12px}
+#road-rows details[open] time{color:#aa3212}
+#road-rows summary:hover span{color:#aa3212}
+.road-text{padding:0 4% 26px 25%}
+.road-text p,#plans li p,#no-rows{font-size:clamp(16px,1.2vw,19px);line-height:1.53;color:#52524b;font-weight:425;margin-top:8px}
+.road-text .refs{margin-top:14px}
+.road-text .cite{font-size:15px}
+.road-text small{letter-spacing:0;font-size:13px;color:#af3512}
+#plans{padding-top:54px}
+#plans .next-label{font-size:14px;color:#a23413;margin-bottom:12px;font-weight:530}
+#plans ol{counter-reset:step;margin-top:26px}
+#plans li{position:relative;padding:20px 0 20px 56px;counter-increment:step;border-top:1px solid var(--rule)}
+#plans li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:25px;font:14px var(--mono);color:#a23413}
+#plans strong{font-size:20px;letter-spacing:-.04em;font-weight:545}
+#plans li:last-child{padding-bottom:0}
+@media(min-width:861px) and (max-width:1050px){.case .head nav{gap:15px}.case .head nav a{font-size:14px}.case .head .return{font-size:15px;gap:8px}}
+@media(max-width:910px){.lead .actions{column-gap:16px;row-gap:12px}.lead .actions .inline{gap:5px}}
+@media(max-width:720px){
+ .road-controls{display:grid;grid-template-columns:39% minmax(0,1fr);gap:8px;margin-top:22px}
+ .road-controls select{min-width:0;width:100%;font-size:15px;padding:12px 7px}
+ .road-controls button{margin:0;grid-column:1/3;text-align:left}
+ .road-meta{margin-top:0}
+ #road-rows li:before{left:5px}
+ #road-rows summary:before{left:5px;top:24px;width:7px;height:7px}
+ #road-rows summary{grid-template-columns:1fr 19px;gap:6px;padding:18px 0 18px 24px;font-size:19px}
+ #road-rows time{font-size:13px}
+ #road-rows summary span{grid-column:1}
+ #road-rows summary i{grid-area:1/2/3/3}
+ .road-text{padding-left:24px}
+ #plans li{padding-left:38px}
+ #plans strong{font-size:18px}
+ .lead .actions{display:grid;grid-template-columns:max-content 1fr;gap:7px 22px}
+ .lead .actions .primary{grid-row:1/3}
+ .lead .actions .inline{font-size:14px}
+}

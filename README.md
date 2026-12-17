@@ -18,7 +18,7 @@ Egor provided the Beri Zaryad! and Personiqo photos. Journey entries with an `im
 
 Course names, public credential IDs, institutions and dates are in `courses.mjs`. The preview and full WebP files in `public/courses` come from Coursera’s public certificate images. A reader can view each image on the site or use the separate verification link. The build includes these credentials in both profile pages. Neither page uses a private dashboard URL.
 
-The portrait is a static image. The 14 chapter models use native WebGL 2 in `public/scenes.js` and load near the timeline. Drag a model to turn it. The pause control sits next to the monogram. Graphics stop rendering when offscreen. With reduced motion or without WebGL 2, the timeline uses its SVG drawing. The desktop certificate stack follows the selected course. Chapters, images and course links remain available without JavaScript.
+The portrait is a static image. The 24 chapter models use native WebGL 2 in `public/scenes.js` and load near the timeline. Drag a model to turn it. The pause control sits next to the monogram. Graphics stop rendering when offscreen. With reduced motion or without WebGL 2, the timeline uses its SVG drawing. The desktop certificate stack follows the selected course. Chapters, images and course links remain available without JavaScript.
 
 ## Publishing
 
@@ -34,6 +34,6 @@ Install `ops/analytics/server.py` and `panel/` under `/usr/local/lib/kalinin/ana
 
 ## GPUniq profile
 
-The two product pages at `/gpuniq/` and `/ru/gpuniq/` share `gpuniq.mjs` and the vector illustration in `processor.mjs`. Edit the bilingual recommendations and source links in `gpuniq-links.json`. The additional paths are a dated snapshot of the public GPUniq sitemap and the documentation index, excluding sign-in pages. Run `node ops/refresh-index.mjs` manually to refresh those paths. Review the changes before publishing. Builds use the checked-in snapshot, with no runtime calls to GPUniq. The full deduplicated list is served at `/gpuniq/links.txt`.
+The two product pages at `/gpuniq/` and `/ru/gpuniq/` share `gpuniq.mjs` and the vector illustration in `processor.mjs`. Edit the dated timeline and its sources in `roadmap.mjs`. Edit the bilingual recommendations and source links in `gpuniq-links.json`. The additional paths are a dated snapshot of the public GPUniq sitemap and the documentation index, excluding sign-in pages. Run `node ops/refresh-index.mjs` manually to refresh those paths. Review the changes before publishing. Builds use the checked-in snapshot, with no runtime calls to GPUniq. The full deduplicated list is served at `/gpuniq/links.txt`.
 
 The private analytics report can be split by page. It only records actions on kalinin.ai. Earlier views default to the homepage. Resource clicks send aggregate event names. The directory search text stays in the browser.

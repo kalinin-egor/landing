@@ -549,3 +549,7 @@ html[data-rest]{scroll-behavior:auto}
 .case-link{display:inline-flex;align-items:center;gap:.35em}
 .case-link .arrow{width:.88em;height:.88em;color:#bc3917}
 .case-link:hover{color:#ac3413}
+.era{display:flex;flex-wrap:wrap;gap:6px 9px;margin:24px 0 9px}
+.era a{padding:8px 14px;border-radius:30px;border:1px solid var(--rule);font-size:14px;font-weight:530;transition:color .22s,border-color .22s}
+.era a:hover,.era a:focus-visible{color:#ab3314;border-color:#ef7047}
+@media(max-width:720px){.era{gap:7px;margin-top:18px}.era a{padding:8px 12px;font-size:13px}}

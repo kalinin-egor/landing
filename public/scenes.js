@@ -244,6 +244,76 @@ function model(id){
       }
       box(-3,9,-2,10,10,10,0);
       break;
+    case 'python':
+      for(const sign of [-1,1]){
+        const shade=sign<0?1:0;
+        const rect=(x,y,w,h)=>box(sign>0?x:-x-w,sign>0?y:-y-h,0,w,h,6,shade);
+        rect(-8,-13,16,6);rect(-8,-7,22,3);
+        rect(9,-4,5,10);rect(-7,-4,14,3);
+        rect(10,6,3,1);
+        box(-sign*6-1,-sign*10-1,6,2,2,1,2);
+      }
+      break;
+    case 'ml-course':
+      for(let x=-1;x<=1;x++){
+        const rows=x===0?[-12,-4,4,12]:[-8,0,8];
+        for(const y of rows){
+          if(x===0)for(const t of [-8,0,8]){
+            for(const sign of [-1,1])line(0,y,sign*13,t,1,2,2);
+          }
+          box(13*x-2,y-2,2,5,5,5,x===0?1:0);
+        }
+      }
+      break;
+    case 'web-course':
+      box(0,0,0,30,23,4,0);box(2,6,4,26,15,1,2);
+      for(let x=2;x<13;x+=4)box(x,2,4,2,2,1,1);
+      box(4,8,5,8,11,1,1);
+      for(let y=9;y<19;y+=4)box(15,y,5,y===17?7:10,2,1,0);
+      break;
+    case 'python-sdk':
+      box(0,0,0,22,20,20,0);box(8,0,0,6,1,20,1);
+      box(8,0,20,6,7,1,1);
+      line(4,10,7,13,2,2,1,20);line(7,13,4,16,2,2,1,20);
+      box(11,16,20,7,2,1,1);
+      break;
+    case 'pre-seed':
+      for(let i=0;i<3;i++){
+        const h=[7,14,23][i];
+        box(i*10,23-h,0,8,h,8,i===2?1:0);
+      }
+      line(0,7,16,-6,2,1);box(9,-6,0,9,2,4,1);box(16,-6,0,2,9,4,1);
+      break;
+    case 'providers':
+      for(let y=0;y<3;y++){
+        box(0,y*10,0,28,8,10,0);
+        for(let x=3;x<16;x+=3)box(x,y*10+2,10,1,4,1,2);
+        box(21,y*10+2,10,4,4,2,1);
+      }
+      break;
+    case 'cli':
+      box(0,0,0,32,23,5,0);box(2,2,5,28,19,1,2);
+      line(6,5,11,10,3,1,2,6);line(11,10,6,15,3,1,2,6);
+      box(16,15,6,9,3,2,0);
+      break;
+    case 'media-api':
+      box(0,0,0,32,22,4,0);
+      for(let x=2;x<=28;x+=5)for(const y of [1,18])box(x,y,4,3,3,1,2);
+      for(let x=2;x<30;x+=10)box(x,5,4,8,12,2,x===12?1:2);
+      line(23,8,26,10,2,0,1,6);line(26,10,23,12,2,0,1,6);
+      break;
+    case 'ide':
+      box(0,0,0,30,24,4,0);box(2,3,4,12,19,1,2);box(16,3,4,12,19,1,2);
+      box(4,10,5,8,3,2,0);box(18,10,5,8,3,2,1);box(21,7,5,2,9,2,1);
+      break;
+    case 'model-search':
+      for(let x=-11;x<=11;x++)for(let y=-11;y<=11;y++){
+        const r=x*x+y*y;
+        if(r>=48&&r<=115)box(x,y,0,1,1,5,0);
+      }
+      line(7,7,16,16,4,1,5);
+      for(let i=0;i<3;i++)box(-4+i*3,1-i*2,1,2,3+i*2,3,1);
+      break;
     case 'next':
       for(let y=-11;y<=11;y++){
         const a=y*.28;

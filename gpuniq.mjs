@@ -1,3 +1,4 @@
+import {milestones} from './roadmap.mjs';
 import {readFileSync} from 'node:fs';
 import {brand,arrow} from './art.mjs';
 import {processor} from './processor.mjs';
@@ -39,7 +40,7 @@ function directory(lang){
  <strong>${escape(title)}</strong><span>${escape(t(enNote,ruNote))}</span><small>${new URL(url).hostname.replace(/^www\./,'')}</small>${arrow}</a>`).join('\n')}</div>
  </details>`).join('\n');
  return `<section class="library" id="links" aria-labelledby="links-title">
- <div class="section-name"><span>03</span>${t('Reference','Справочник')}</div>
+ <div class="section-name"><span>04</span>${t('Reference','Справочник')}</div>
  <div><h2 id="links-title">${head}<span class="period"></span></h2>
  <p class="sub">${t('My posts, project pages and third-party listings. Catalogs can lag behind the product. For current pricing, check the marketplace or the model catalog.','Мои публикации, страницы продукта и сторонние каталоги. Цены в каталогах могут устареть. Актуальные тарифы смотри на площадке аренды и в списке моделей GPUniq.')}</p>
  <div class="find" hidden><label><svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" autocomplete="off" maxlength="100" id="query" placeholder="${t('Search by name, domain or model','Название, сайт или модель')}" aria-label="${t('Find a link','Найти ссылку')}"></label>
@@ -81,19 +82,44 @@ function workflows(t){
  </div></section>`;
 }
 function history(lang,t,home){
- const rows=[
- ['2025-07-19',t('The first marketplace','Первый маркетплейс'),t('We launched GPUniq on July 19. Two days later we opened the marketplace. A developer could pick a server from different providers and launch a container on it.','19 июля мы запустили GPUniq. Через два дня открыли маркетплейс. Разработчик мог сравнить предложения разных поставщиков, выбрать сервер и запустить на нём контейнер.'),company+'updates',t('Launch log','Журнал запусков')],
- ['2025-10-06',t('From the browser to Python','Из браузера в Python'),t('I published GPUniq 0.1.0 on PyPI. In November I started filming what building the company at 19 looked like.','Я опубликовал GPUniq 0.1.0 на PyPI. В ноябре начал снимать видеодневник о том, как в 19 лет строю компанию.'),refByName.get('PyPI · 0.1.0'),'PyPI',refByName.get('YouTube · 05.11.2025'),t('Watch the first video','Первое видео')],
- ['2025-12',t('Our first funding round','Первые инвестиции'),t('We raised $25,000 in pre-seed funding. In January I wrote a walkthrough of the product and showed the marketplace, AI chat and GPU Burst as they looked then.','Мы привлекли 25 000 долларов на этапе pre-seed. В январе я опубликовал на vc.ru разбор сервиса. Там можно увидеть, как тогда выглядели маркетплейс, чат с моделями и GPU Burst.'),refByName.get('Wellfound · Funding'),'Wellfound',refByName.get('vc.ru'),'vc.ru'],
- ['2026-04',t('Calling models directly','Прямой доступ к моделям'),t('Our April releases brought an OpenAI-compatible endpoint and image generation. In May we added video routing with a fallback provider.','В апреле мы выпустили интерфейс, совместимый с OpenAI, и добавили генерацию изображений. В мае научились направлять запросы на генерацию видео резервному поставщику.'),docs+'changelog',t('API releases','Релизы API')],
- ['2026-08',t('GPUniq in the editor','GPUniq в редакторе'),t('We published the extension for VS Code and Cursor. Developers can inspect a proposed code change and a cost estimate before applying it.','Мы выпустили расширение для VS Code и Cursor. Перед подключением GPUniq разработчик может посмотреть, какие строки изменятся и сколько примерно будут стоить запросы.'),refByName.get('Open VSX'),'Open VSX',refByName.get('GitHub · IDE extension'),'GitHub'],
- ['2026-10',t('Search and cost tracking','Поиск и контроль расходов'),t('The API gained embeddings and reranking for search. We also made it possible to read the cost in rubles directly in the response to a paid request.','В API появились эмбеддинги и повторное ранжирование результатов поиска. Стоимость платного запроса в рублях теперь можно получить прямо в ответе API.'),docs+'llm/embeddings',t('Search API','Поисковый API'),docs+'changelog',t('Release notes','Что изменилось')]];
  return `<section id="story" class="story"><h2 class="section-name"><span>02</span>${t('My story','Моя история')}</h2>
  <div><h2>${t('How I got here','Как я пришёл к GPUniq')}</h2>
  <p>${t('At 13 I was writing small scripts. By 18 I was running Generext, a studio building websites and Telegram bots, while studying at Moscow Polytechnic. That December I told Forbes Young about a week when we shipped projects for seven clients.','В 13 лет я писал небольшие скрипты. В 18 уже руководил студией Generext и учился в Московском Политехе. В декабре 2024 года я рассказал Forbes Young о неделе, за которую мы запустили сайты и Telegram-ботов для семи клиентов.')}</p>
  <p>${t('At Beri Zaryad! I led the work on renting power banks from a messenger. I later built Personiqo as CTO with Kostya Shatokha and worked on an AI agent at Stormy, a YC S25 startup. With GPUniq I wanted a developer to go from a training script to a running GPU without first buying a server.','В «Бери заряд!» я вёл направление аренды пауэрбанков через мессенджер. Позже мы с Костей Шатохой строили Personiqo, где я был CTO. В Stormy из летнего набора Y Combinator 2025 года я работал над ИИ-агентом. А в GPUniq хотел дать разработчику возможность запустить свой скрипт обучения без покупки сервера.')}</p>
  <div class="refs">${source(refByName.get('Forbes Young'),'Forbes Young')}${source(home+'#journey',t('My full journey','Весь мой путь'))}</div>
- <ol>${rows.map(([when,title,body,url,name,next,n])=>`<li><time datetime="${when}">${fmt(when.length===7?when+'-01':when,lang,when.length!==7)}</time><div><h3>${title}</h3><p>${body}</p><div class="refs">${source(url,name)}${next?source(next,n):''}</div></div></li>`).join('')}</ol></div></section>`;
+ </div></section>`;
+}
+function timeline(lang,t){
+ const rows=milestones(t);
+ const when=t('All years','Все годы');
+ const years=[...new Set(rows.map(([date])=>date.slice(0,4)))];
+ const topics=[...new Set(rows.map(([,topic])=>topic))];
+ const options=items=>items.map(v=>`<option value="${v}">${v}</option>`).join('');
+ const path=[
+  [t('Save the run','Сохранить прогресс'),t('Record the model weights, optimizer state and step number together. An interrupted write should leave the previous checkpoint usable.','Записывать веса, состояние оптимизатора и номер шага вместе. Если запись прервётся, предыдущая контрольная точка должна остаться пригодной для загрузки.')],
+  [t('Find a compatible machine','Подобрать замену'),t('Check that the replacement GPU has enough memory and that the same container can run there. Mount the saved data before starting the process.','Проверить, хватит ли памяти на другой видеокарте и сможет ли она запустить тот же контейнер. Подключить диск с сохранёнными данными до старта процесса.')],
+  [t('Test the next step','Проверить следующий шаг'),t('Interrupt a test run on purpose. On the new GPU, compare the step counter and training loss against an uninterrupted run and check for duplicate work.','Специально остановить тестовое обучение. На другой GPU сверить номер шага и ошибку модели с непрерывным запуском. Проверить, что уже завершённые шаги не повторяются.')]
+ ];
+ return `<section id="roadmap" class="timeline" aria-labelledby="road-title">
+ <div class="section-name"><span>03</span>${t('Roadmap','Хронология')}</div>
+ <div><h2 id="road-title">${t('Building GPUniq','Как рос GPUniq')}</h2>
+ <p class="sub">${t('Product releases, technical decisions and a few milestones for the company. Open an entry to see what changed and where it was published.','Здесь собраны релизы, технические решения и важные события в компании. Открой любой этап, чтобы прочитать подробности и перейти к источнику.')}</p>
+ <div class="road-controls" hidden>
+ <select id="road-year" aria-label="${t('Year','Год')}"><option value="">${when}</option>${options(years)}</select>
+ <select id="road-topic" aria-label="${t('Topic','Направление')}"><option value="">${t('All topics','Все направления')}</option>${options(topics)}</select>
+ <button id="road-expand" type="button" aria-controls="road-rows" aria-expanded="false">${t('Expand all','Развернуть всё')}</button></div>
+ <div class="road-meta"><output id="road-count" aria-live="polite">${t('Milestones','Этапы')} · ${rows.length}</output><a href="#plans">${t('What’s next','Что дальше')} ↓</a></div>
+ <ol id="road-rows">${rows.map(([date,topic,title,body,...refs],i)=>`<li data-year="${date.slice(0,4)}" data-topic="${topic}">
+ <details id="release-${date}" ${i===0||date==='2025-12-02'||i===rows.length-1?'open':''}>
+ <summary><time datetime="${date}">${fmt(date,lang)}</time><span>${title}</span><i aria-hidden="true"></i></summary>
+ <div class="road-text"><small>${topic}</small><p>${body}</p><div class="refs">${refs.map(pair=>source(...pair)).join('')}</div></div>
+ </details></li>`).join('\n')}</ol>
+ <p id="no-rows" hidden>${t('No entries match these filters. Choose another year or topic.','Для этой комбинации нет записей. Выбери другой год или направление.')}</p>
+ <div id="plans"><p class="next-label">${t('Next · research goal','В планах · инженерная задача')}</p>
+ <h3>${t('Resume training on a different GPU','Продолжить обучение на другой GPU')}</h3>
+ <p class="sub">${t('I want an interrupted training job to continue from its last saved step. Here’s how I’d test it. There’s no release date yet.','Хочу, чтобы после сбоя обучение продолжалось с последней контрольной точки. Вот как я бы проверял такое восстановление. Дату выпуска пока не назначал.')}</p>
+ <ol>${path.map(([name,detail])=>`<li><strong>${name}</strong><p>${detail}</p></li>`).join('')}</ol>
+ </div></div></section>`;
 }
 export function productPage(lang,{css,caseCss,caseJs,analytics,privacy}){
  const ru=lang==='ru',t=(en,r)=>ru?r:en;
@@ -131,7 +157,7 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 <a class="skip" href="#main">${t('Skip to content','К содержанию')}</a>
 <header><div class="head wrap">
 <a class="return" href="${home}">${brand}<span>${name}</span></a>
-<nav aria-label="${t('Page navigation','Разделы страницы')}"><a href="#product">${t('Product','Продукт')}</a><a href="#story">${t('History','История')}</a><a href="#links">${t('Links','Ссылки')}</a></nav>
+<nav aria-label="${t('Page navigation','Разделы страницы')}"><a href="#product">${t('Product','Продукт')}</a><a href="#story">${t('History','История')}</a><a href="#roadmap">${t("Roadmap","Этапы")}</a><a href="#links">${t('Links','Ссылки')}</a></nav>
 <div class="tools"><div class="language"><a hreflang="en" lang="en" href="/gpuniq/" ${!ru?'aria-current="page"':''}>EN</a><span>/</span><a hreflang="ru" lang="ru" href="/ru/gpuniq/" ${ru?'aria-current="page"':''}>RU</a></div>
 <a class="pill" href="${home}">${arrow} ${t('Home','Главная')}</a></div>
 <span class="read-progress" aria-hidden="true"></span></div></header>
@@ -140,11 +166,13 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 <h1>GPUniq<span class="period"></span></h1>
 <p class="dek">${t('I founded GPUniq at 19. We bring GPUs from different providers into one marketplace and give developers a single API for AI models.','В 19 лет я основал GPUniq. Мы собрали видеокарты разных поставщиков на одной площадке и сделали единый API для работы с моделями ИИ.')}</p>
 <div class="actions"><a class="pill primary" href="${company+(ru?'ru':'')}">${t('Visit GPUniq','Открыть GPUniq')} ${arrow}</a>
+<a class="inline" href="#roadmap">${t('Roadmap','Этапы')} <span>↓</span></a>
 <a class="inline" href="#links">${t('All links','Все ссылки')} <span>↓</span></a></div></div>
 <button type="button" class="assembly" aria-pressed="false" aria-label="${t('Assemble the chip','Собрать чип')}" disabled>${processor()}<span hidden data-open="${t('Expand','Разобрать')}">${t('Assemble','Собрать')}</span></button>
 </div>
 ${workflows(t)}
 ${history(lang,t,home)}
+${timeline(lang,t)}
 ${directory(lang)}</main>
 <footer><div class="wrap"><div class="bottom"><a href="${home}">© ${name} 2026</a><button class="privacy" hidden type="button" aria-haspopup="dialog">${t('Privacy','Приватность')}</button><a href="#top">${t('Back to top','Наверх')} ${arrow}</a></div></div></footer>
 ${privacy}

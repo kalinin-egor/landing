@@ -1,13 +1,15 @@
 const $=id=>document.getElementById(id);
 const filters=['source','medium','campaign','language','device','page'];
 const choices={source:'Все источники',medium:'Все каналы',campaign:'Все кампании'};
-const sections={about:'Обо мне',journey:'Мой путь',projects:'Проекты',media:'Медиа',courses:'Курсы',contact:'Контакты',product:'GPUniq · Продукт',story:'GPUniq · История',links:'GPUniq · Ссылки'};
+const sections={about:'Обо мне',journey:'Мой путь',projects:'Проекты',media:'Медиа',courses:'Курсы',contact:'Контакты',product:'GPUniq · Продукт',story:'GPUniq · История',roadmap:'GPUniq · Этапы',links:'GPUniq · Ссылки'};
 const names={...sections,case:'Обзор GPUniq',home:'Главная',overview:'Обзор GPUniq',resource:'Клик в справочнике',link_file:'Скачать список ссылок',
   use_gpu:'Запустить свой код',use_api:'Вызвать модель',use_tools:'Подключить инструменты',
   hero:'Главная',footer:'Контакты',mobile:'Телефон',tablet:'Планшет',desktop:'Компьютер',ru:'Русский',en:'Английский',
   gpuniq:'GPUniq',telegram:'Telegram',meeting:'Запись на встречу',github:'GitHub',youtube:'YouTube',x:'X',instagram:'Instagram',
   tiktok:'TikTok',vc:'vc.ru',foundersbase:'Foundersbase',wellfound:'Wellfound',yc:'Y Combinator',pypi:'PyPI',itsnew:'ITSNEW',
   direct:'Прямой или неизвестный',internal:'Внутри сайта',other:'Другие сайты',google:'Google',yandex:'Яндекс',
+  python:'Python', 'ml-course':'Машинное обучение', 'web-course':'JavaScript', 'python-sdk':'GPUniq SDK',
+  'pre-seed':'Первые инвестиции', providers:'Маркетплейс', cli:'GPUniq CLI', 'media-api':'Видео по API', ide:'VS Code и Cursor', 'model-search':'Поиск и ранжирование',
   'first-code':'Первые строки кода',bottec:'Bottec',lukky:'Lukky.io',ispmanager:'ispmanager',berizaryad:'Бери заряд!',
   generext:'Generext','forbes-young':'Forbes Young',statgram:'Statgram',personiqo:'Personiqo',stormy:'Stormy',
   'gpuniq-cloud':'GPUniq Cloud','video-journal':'Видеодневник','gpuniq-api':'GPUniq API',next:'Восстановление обучения',

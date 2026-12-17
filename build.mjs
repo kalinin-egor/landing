@@ -160,6 +160,9 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 <section id="journey" class="split journey reveal" aria-labelledby="journey-title">
 <div class="rail"><div class="journey-aside">${label(2,journey)}${machine(roadmap.length)}${pager}</div></div>
 <div><h2 id="journey-title">${t('From bots to GPUniq','От ботов до GPUniq')}</h2>
+<div class="era" aria-label="${t('Jump to a chapter','Перейти к главе')}" role="group">
+${[['first-code',t('First steps','Начало')],['generext','2024'],['statgram','2025'],['gpuniq-cloud','GPUniq'],['providers','2026'],['next',t('Next','Планы')]].map(([id,name])=>`<a href="#${id}">${name}</a>`).join('')}
+</div>
 <div class="reading"><button hidden class="read-all" type="button" data-expand="${t('Read the full story','Читать целиком')}" data-collapse="${t('Collapse all','Свернуть всё')}" aria-controls="chapters" aria-expanded="false">${t('Read the full story','Читать целиком')}</button></div>
 <div class="steps" id="chapters">${trail}</div></div></section>
 <section class="split projects reveal" id="projects">${label(3,work)}<div><h2 class="sr">${svgTitle}</h2>${cards}</div></section>
