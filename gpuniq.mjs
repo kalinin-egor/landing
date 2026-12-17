@@ -36,8 +36,8 @@ function directory(lang){
  const head=t('Links','Ссылки');
  const groups=featured.map(([id,r,e,items],i)=>`<details class="shelf" data-group="${id}" ${i===0?'open':''}>
  <summary><span>${t(e,r)}</span><small>${items.length}</small><b aria-hidden="true"></b></summary>
- <div class="results">${items.map(([title,url,ruNote,enNote])=>`<a class="resource" href="${escape(url)}" rel="external">
- <strong>${escape(title)}</strong><span>${escape(t(enNote,ruNote))}</span><small>${new URL(url).hostname.replace(/^www\./,'')}</small>${arrow}</a>`).join('\n')}</div>
+ <div class="results">${items.map(([title,url,ruNote,enNote,ruTitle=title])=>`<a class="resource" href="${escape(url)}" rel="external">
+ <strong>${escape(t(title,ruTitle))}</strong><span>${escape(t(enNote,ruNote))}</span><small>${new URL(url).hostname.replace(/^www\./,'')}</small>${arrow}</a>`).join('\n')}</div>
  </details>`).join('\n');
  return `<section class="library" id="links" aria-labelledby="links-title">
  <div class="section-name"><span>04</span>${t('Reference','Справочник')}</div>

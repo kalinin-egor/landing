@@ -533,6 +533,13 @@
     "One of my first bots"
    ],
    [
+    "FastNetwork",
+    "https://pt.2035.university/project/fastnetwork?active=1",
+    "Команда и презентации проекта на платформе Университета 2035",
+    "Team and pitch decks on the University 2035 project platform",
+    "Фаст нетворк"
+   ],
+   [
     "GitHub · Statgram",
     "https://github.com/generext/statgram",
     "Моя библиотека для аналитики в Telegram",

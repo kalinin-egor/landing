@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 const read=p=>readFileSync('dist/'+p,'utf8');
+const fastNetwork='https://pt.2035.university/project/fastnetwork?active=1';
 const sitemap=read('sitemap.xml');
 const robots=read('robots.txt');
 assert.match(robots,/^Sitemap: https:\/\/kalinin\.ai\/sitemap\.xml$/m);
@@ -53,7 +54,8 @@ for(const [lang,p] of [['en','/'],['ru','/ru/']]){
   assert.ok(sitemap.includes('<image:loc>'+graph[1].image+'</image:loc>'));
   assert.ok(graph[1].image.endsWith('/egor-kalinin-laptop.webp'));
   const projects=page.split('id="projects">')[1].split('</section>')[0];
-  assert.equal(projects.match(/class="project"/g).length,3);
+  assert.equal(projects.match(/class="project"/g).length,4);
+  assert.ok(projects.includes('href="'+fastNetwork+'"><h3>'+(lang==='ru'?'Фаст нетворк':'FastNetwork')+'</h3>'));
   assert.doesNotMatch(projects,/<canvas|<img|<figure|<svg(?![^>]*class="arrow")/);
   assert.ok(page.includes('class="deck" hidden'));
   const graphics=read(page.match(/src="\/(scenes-[^"]+\.js)"/)[1]);
@@ -112,6 +114,9 @@ for(const [lang,home] of [['en','/'],['ru','/ru/']]){
   for(const [,id] of page.matchAll(/href="#([^"]+)"/g))assert.ok(page.includes('id="'+id+'"'),id);
   for(const [,local] of page.matchAll(/(?:src|href)="(\/[^"]+)"/g))assert.ok(existsSync('dist'+local.split('#')[0]),local);
   for(const href of curated)assert.ok(page.includes('href="'+href.replaceAll('&','&amp;')+'"'),href);
+  const bio=page.split('data-group="bio"')[1].split('</details>')[0];
+  assert.ok(bio.includes('href="'+fastNetwork+'"'));
+  assert.ok(bio.includes('<strong>'+(lang==='ru'?'Фаст нетворк':'FastNetwork')+'</strong>'));
   const rows=JSON.parse(page.match(/id="index-data">(.+?)<\/script>/)[1]);
   assert.deepEqual([...curated,...rows.map(row=>row[1])],indexURLs);
   assert.ok(page.includes('2025-07-19')&&page.includes('2025-10-06')&&page.includes('2025-12'));

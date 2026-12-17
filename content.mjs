@@ -28,7 +28,8 @@ export function content(ru) {
     projects: [
       ['GPUniq',t('How I built a GPU marketplace and a unified AI API. The story, tools and links.','Как я строю облако GPU и единый API для ИИ. История, инструменты и ссылки.'),t('/gpuniq/','/ru/gpuniq/')],
       ['GPUniq SDK',t('Python tools and a command line interface for GPUniq.','Библиотека для Python и командная строка GPUniq.'),'https://github.com/GPUniq/GPUniq'],
-      ['Statgram',t('Analytics for Telegram bots and mini apps.','Аналитика для ботов и мини-приложений Telegram.'),'https://github.com/generext/statgram']
+      ['Statgram',t('Analytics for Telegram bots and mini apps.','Аналитика для ботов и мини-приложений Telegram.'),'https://github.com/generext/statgram'],
+      [t('FastNetwork','Фаст нетворк'),t('A networking service that matches people by professional skills and helps them schedule a meeting.','Сервис для деловых знакомств. Подбирает собеседника по профессиональным навыкам и помогает назначить встречу.'),'https://pt.2035.university/project/fastnetwork?active=1']
     ],
     media: [
       ['vc.ru',t('How to rent a GPU in minutes','Как арендовать GPU за минуты'),'https://vc.ru/services/2681287-gpuniq-arenda-gpu-uskorenie-proektov','2026-01-08'],
