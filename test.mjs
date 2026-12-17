@@ -68,6 +68,12 @@ for(const [lang,p] of [['en','/'],['ru','/ru/']]){
   assert.ok(page.includes('id="courses"') && page.includes('href="#courses"'));
   const courses=graph[1].hasCredential;
   assert.equal(courses.length,7);
+  const proofLabels=[...page.matchAll(/<a class="proof" [^>]*aria-label="([^"]+)">([\s\S]+?)<\/a>/g)];
+  assert.equal(proofLabels.length,courses.length);
+  for(const [,label,markup] of proofLabels){
+    const text=markup.replace(/<[^>]+>/g,' ').trim().replace(/\s+/g,' ');
+    assert.ok(label.startsWith(text),text);
+  }
   assert.equal(new Set(courses.map(c=>c.identifier)).size,courses.length);
   assert.ok(!page.includes('my-learning'));
   for(const [tag] of page.matchAll(/<a\s[^>]*>/g)) assert.match(tag,/\shref="[^"]+"/);
@@ -105,6 +111,7 @@ for(const [lang,home] of [['en','/'],['ru','/ru/']]){
   const page=read(path.slice(1)+'index.html');
   assert.ok(profile.includes('class="case-link" href="'+path+'"'));
   assert.ok(profile.includes('class="project" href="'+path+'"'));
+  assert.ok(page.includes('class="return" href="'+home+'" aria-label="'+(lang==='ru'?'Егор Калинин — Главная':'Egor Kalinin — Home')+'"'));
   assert.ok(page.includes('<html lang="'+lang+'">'));
   assert.ok(page.includes('<link rel="canonical" href="'+url+'">'));
   assert.ok(sitemap.includes('<loc>'+url+'</loc>'));

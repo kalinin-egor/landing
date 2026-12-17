@@ -176,7 +176,7 @@ ${ru?'<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="fon
 </head><body class="case" id="top">
 <a class="skip" href="#main">${t('Skip to content','К содержанию')}</a>
 <header><div class="head wrap">
-<a class="return" href="${home}">${brand}<span>${name}</span></a>
+<a class="return" href="${home}" aria-label="${name} — ${t('Home','Главная')}">${brand}<span>${name}</span></a>
 <nav aria-label="${t('Page navigation','Разделы страницы')}"><a href="#product">${t('Product','Продукт')}</a><a href="#story">${t('History','История')}</a><a href="#roadmap">${t("Roadmap","Этапы")}</a><a href="#links">${t('Links','Ссылки')}</a></nav>
 <div class="tools"><div class="language"><a hreflang="en" lang="en" href="/gpuniq/" ${!ru?'aria-current="page"':''}>EN</a><span>/</span><a hreflang="ru" lang="ru" href="/ru/gpuniq/" ${ru?'aria-current="page"':''}>RU</a></div>
 <a class="pill" href="${home}">${arrow} ${t('Home','Главная')}</a></div>

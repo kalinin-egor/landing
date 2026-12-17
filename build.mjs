@@ -80,7 +80,7 @@ function render(lang) {
 <div class="more"><p>${text}</p>${link?`<a class="inline" href="${link[1]}">${link[0]}${arrow}</a>`:''}${image?figure(image):''}</div></details>`).join('\n');
  const featureDate = longDate(feature.date);
  const certificates = courses.map(({id,date,title,partners,url,lang})=>`<li class="course">
- <a class="proof" href="/courses/${id}.webp" aria-label="${t('View certificate','Открыть сертификат')} — ${title}">
+ <a class="proof" href="/courses/${id}.webp" aria-label="${partners.join(' · ')} ${title} ${longDate(date)} — ${t('View certificate','Открыть сертификат')}">
  <span class="paper"><img alt="${name} — ${title}" loading="lazy" decoding="async" width="448" height="234" src="/courses/${id}-sm.webp"></span>
  <span class="course-copy"><span class="issuer">${partners.join(' · ')}</span>
  <span class="course-title" lang="${ru?lang:'en'}">${title}</span>
