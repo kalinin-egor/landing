@@ -18,7 +18,7 @@ Egor provided the Beri Zaryad! and Personiqo photos. Journey entries with an `im
 
 Course names, public credential IDs, institutions and dates are in `courses.mjs`. The preview and full WebP files in `public/courses` come from Coursera’s public certificate images. A reader can view each image on the site or use the separate verification link. The build includes these credentials in both profile pages. Neither page uses a private dashboard URL.
 
-The portrait is a static image. The 24 chapter models use native WebGL 2 in `public/scenes.js` and load near the timeline. Drag a model to turn it. The pause control sits next to the monogram. Graphics stop rendering when offscreen. With reduced motion or without WebGL 2, the timeline uses its SVG drawing. The desktop certificate stack follows the selected course. Chapters, images and course links remain available without JavaScript.
+The portrait is a static image. The 25 chapter models use native WebGL 2 in `public/scenes.js` and load near the timeline. Drag a model to turn it. The pause control sits next to the monogram. Graphics stop rendering when offscreen. With reduced motion or without WebGL 2, the timeline uses its SVG drawing. The desktop certificate stack follows the selected course. Chapters, images and course links remain available without JavaScript.
 
 ## Publishing
 

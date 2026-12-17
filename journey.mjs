@@ -37,6 +37,15 @@ export function journey(ru) {
       )
     },
     {
+      id: 'fastnetwork', date: '2022', title: t('FastNetwork','Фаст нетворк'),
+      note: t('Matching people for one-on-one conversations','Знакомства по профессиональным навыкам'),
+      text: t(
+        'Who would you like to meet for coffee? At FastNetwork, we used professional skills to match people and helped them find a time to talk. We tested the idea with people working in product. More than 100 people signed up and we arranged 25 meetings.',
+        'С кем было бы интересно выпить кофе? В «Фаст нетворк» мы подбирали собеседников по профессиональным навыкам и помогали им договориться о времени встречи. Идею проверили в продуктовом сообществе. К нам присоединились больше 100 человек, и мы организовали 25 встреч.'
+      ),
+      link: [t('Project at University 2035','Проект на платформе Университета 2035'), 'https://pt.2035.university/project/fastnetwork?active=1']
+    },
+    {
       id: 'lukky', date: '2022–23', title: 'Lukky.io', note: backend,
       text: t(
         'At Lukky I wrote Python programs for automated market making. The same service had to keep running around the clock and handle several markets at once. I used Docker to run the services and pytest to check their behavior.',

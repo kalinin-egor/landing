@@ -171,6 +171,20 @@ function model(id){
       box(12,-3,2,3,7,6,1);
       box(-5,8,5,11,2,3,1);
       break;
+    case 'fastnetwork':
+      // Two people and a speech bubble. Materials 3 and 4 mark the bubble and its dots.
+      for(const sign of [-1,1]){
+        const color=sign<0?0:1;
+        for(let x=-7;x<=7;x++)for(let z=-5;z<=5;z++){
+          for(let y=-5;y<=5;y++)if(x*x+y*y+z*z<=22)put(8*sign+x,y,z,color);
+          for(let h=0;h<=6;h++)if(x*x+2*z*z+h*h<=53)put(8*sign+x,13-h,z,color);
+        }
+      }
+      box(-7,-18,-2,15,9,4,3);
+      box(-8,-17,-2,17,7,4,3);
+      for(let i=0;i<3;i++)box(-5,-9+i,-2,4-i,1,4,3);
+      for(let x=-4;x<=4;x+=4)box(x-1,-15,2,2,2,1,4);
+      break;
     case 'lukky':
       [-3,-6,1,-6,-10].forEach((y,i)=>{
         const x=i*6-12;
@@ -348,7 +362,7 @@ layout(location=3) in vec4 source;
 layout(location=4) in vec4 target;
 layout(location=5) in vec2 sizes;
 uniform vec2 angle;
-uniform float phase,time;
+uniform float phase,time,conversation;
 out vec2 face;
 out vec3 tint;
 mat2 turn(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
@@ -358,6 +372,8 @@ vec3 spin(vec3 p){
   return p;
 }
 vec3 material(float m){
+  if(m>3.5)return vec3(1.,.48,.17);
+  if(m>2.5)return vec3(.155,.16,.17);
   if(m<.5)return vec3(.155,.16,.17);
   if(m<1.5)return vec3(1.,.305,.068);
   return vec3(.90,.887,.845);
@@ -373,12 +389,26 @@ void main(){
   p+=burst*vec3(8.*(r-.5),10.*(s-.5),14.*(r*s-.25));
   p.xz=turn(burst*(.28+r*.85))*p.xz;
   float size=mix(sizes.x,sizes.y,t)*(.96-.42*burst);
+  float speaking=0.;
+  if(conversation>0. && t>.0){
+    float beat=sin(time*2.35);
+    if(target.w<2.5){
+      float side=sign(target.x);
+      p.x+=side*t*(.55-.52*beat);
+      p.y-=t*.6*max(0.,beat*side);
+    }else if(target.w>3.5){
+      float dotIndex=floor((target.x+5.)/3.4);
+      speaking=t*pow(max(0.,sin(time*4.7-dotIndex*.95)),3.);
+      p.y-=speaking*1.2;
+    }
+  }
   vec3 pos=spin(p+point*size);
   pos.y+=sin(time*1.66)*.54;
   float perspective=1./(1.-pos.z/110.);
   gl_Position=vec4(pos.xy*vec2(1.,-1.)*perspective/21.,-pos.z*.022,1.);
   vec3 n=spin(normal);
   vec3 base=mix(material(source.w),material(target.w),t);
+  base=mix(base,vec3(1.,.95,.82),speaking);
   float shine=max(0.,dot(n,normalize(vec3(.33,-.74,.56))));
   float light=.51+.58*shine;
   float sweep=pow(max(0.,sin(p.x*.13-p.y*.12-time*2.5)),32.);
@@ -470,7 +500,7 @@ function makeSculpture(gl,canvas){
     age=staticFrame?1:clamp(age+dt*1.58);
     const yaw=.32+.18*Math.sin(time*.92)+angle+.52*pen[2]*(pen[0]-.5);
     const tilt=-.23+.08*Math.cos(time*1.4)+.4*pen[2]*(pen[1]-.5);
-    program({time,phase:age,angle:[yaw,tilt]});
+    program({time,phase:age,angle:[yaw,tilt],conversation:id==='fastnetwork'?1:0});
     gl.drawArraysInstanced(gl.TRIANGLES,0,36,age>=1?previousCount:data.length/10);
     return age<1 || Math.abs(angle)>.01 || pen[2]>.005;
   };

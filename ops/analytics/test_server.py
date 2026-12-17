@@ -32,6 +32,11 @@ class TestInsights(unittest.TestCase):
         self.assertEqual(r['events'],{'section.product':1,'at.case.gpuniq':1})
         self.assertEqual(app.report(self.db,{},self.now)['views'],2)
 
+    def test_fastnetwork(self):
+        events={'chapter.fastnetwork':1,'out.university2035':1,'at.journey.university2035':1}
+        self.assertTrue(app.record(self.db,dict(self.page,events=events),self.now))
+        self.assertEqual(app.report(self.db,{},self.now)['events'],events)
+
     def test_schema(self):
         for change in (dict(id='bad'), dict(email='x'),dict(source='https://example.org'),
                        dict(medium='x@x.org'),dict(seconds=True),dict(depth=99),

@@ -46,7 +46,7 @@
     'gpuniq.com':'gpuniq','t.me':'telegram','cal.com':'meeting','github.com':'github',
     'youtube.com':'youtube','x.com':'x','instagram.com':'instagram','tiktok.com':'tiktok',
     'vc.ru':'vc','foundersbase.com':'foundersbase','wellfound.com':'wellfound',
-    'ycombinator.com':'yc','pypi.org':'pypi','itsnew.ru':'itsnew','coursera.org':'coursera'
+    'ycombinator.com':'yc','pypi.org':'pypi','itsnew.ru':'itsnew','pt.2035.university':'university2035','coursera.org':'coursera'
   };
   const add=k=>{view.events[k]=Math.min(99,(view.events[k]||0)+1);};
   const tick=()=>{

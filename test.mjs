@@ -27,7 +27,12 @@ for(const [lang,p] of [['en','/'],['ru','/ru/']]){
   assert.equal(page.split('href="'+feature.url+'"').length-1,2);
   assert.ok(!graph[0].hasPart.some(item=>item.url===feature.url));
   const milestones = Array.from(page.matchAll(/<details id="([^"]+)"/g), m=>m[1]);
-  assert.equal(milestones.length,24);
+  assert.equal(milestones.length,25);
+  assert.ok(page.includes('href="#fastnetwork">2022</a>'));
+  const fastChapter=page.split('<details id="fastnetwork"')[1].split('</details>')[0];
+  assert.ok(fastChapter.includes('href="'+fastNetwork+'"'));
+  assert.ok(fastChapter.includes(lang==='ru'?'Фаст нетворк':'FastNetwork'));
+  assert.ok(fastChapter.includes('2022') && fastChapter.includes('25 '));
   assert.equal(new Set(milestones).size,milestones.length);
   assert.ok(page.includes('href="'+p+'gpuniq/#roadmap"'));
   assert.ok(milestones.includes('berizaryad') && milestones.includes('personiqo'));
