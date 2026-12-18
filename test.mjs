@@ -93,7 +93,10 @@ for(const [lang,p] of [['en','/'],['ru','/ru/']]){
     assert.ok(page.includes('datetime="'+date+'"'));
   }
   assert.ok(!page.toLowerCase().includes('linkedin.com'));
-  assert.ok(page.includes(lang==='ru'?'аренды пауэрбанков без установки приложения':'rent a power bank without installing one'));
+  const rental=page.split('<details id="berizaryad"')[1].split('</details>')[0];
+  assert.ok(rental.includes(lang==='ru'?'вёл направление аренды пауэрбанков без скачивания приложения':'without downloading a separate app'));
+  assert.match(rental,lang==='ru'?/ушёл из команды в 2024 году.*того же года «Яндекс» купил сервис/:/left the team in 2024.*That December, Yandex acquired Beri Zaryad!/);
+  assert.match(rental,/<a class="inline" href="https:\/\/www\.forbes\.ru\/svoi-biznes\/528222-[^"]+">Forbes /);
   for(const [,path] of page.matchAll(/(?:src|href)="(\/[^"]+)"/g)) assert.ok(existsSync('dist'+path.split('#')[0]),path);
   for(const [,id] of page.matchAll(/href="#([^"]+)"/g)) assert.ok(page.includes('id="'+id+'"'),id);
   assert.ok(existsSync('dist/og-'+lang+'.jpg'));

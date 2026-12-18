@@ -77,7 +77,7 @@ function render(lang) {
 </figure>`;
  const trail = roadmap.map(({id,date,title,note,text,link,image},i)=>`<details id="${id}"${i===0?' open':''}>
 <summary><span class="year">${date}</span><span class="milestone">${image?thumb(image):''}${title}<span>${note}</span></span><i aria-hidden="true"></i></summary>
-<div class="more"><p>${text}</p>${link?`<a class="inline" href="${link[1]}">${link[0]}${arrow}</a>`:''}${image?figure(image):''}</div></details>`).join('\n');
+<div class="more"><p>${text.split('\n\n').join('</p><p>')}</p>${link?`<a class="inline" href="${link[1]}">${link[0]}${arrow}</a>`:''}${image?figure(image):''}</div></details>`).join('\n');
  const featureDate = longDate(feature.date);
  const certificates = courses.map(({id,date,title,partners,url,lang})=>`<li class="course">
  <a class="proof" href="/courses/${id}.webp" aria-label="${partners.join(' · ')} ${title} ${longDate(date)} — ${t('View certificate','Открыть сертификат')}">

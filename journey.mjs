@@ -72,9 +72,10 @@ export function journey(ru) {
       id: 'berizaryad', date: '2023–24', title: t('Beri Zaryad!', 'Бери заряд!'),
       note: t('Lead for app-free power bank rentals', 'Руководитель направления аренды без приложения'),
       text: t(
-        'When your phone is down to its last few percent, the last thing you want to do is download an app. At Beri Zaryad! I led the effort to let people rent a power bank without installing one. I worked on both the backend and the interface for our web apps and chatbots, so people could start a rental right inside a messenger.',
-        'Когда на телефоне осталось два процента заряда, меньше всего хочется скачивать приложение. В «Бери заряд!» я руководил направлением аренды пауэрбанков без установки приложения. Мы сделали так, чтобы взять пауэрбанк можно было прямо в мессенджере. Я отвечал за разработку веб-приложений и чат-ботов и сам писал код для интерфейса и серверной части.'
+        'When your phone is down to 2%, you need a power bank right away. At Beri Zaryad! I led the team that made it possible to rent one in a chat without downloading a separate app. I oversaw development of our web apps and chatbots and wrote code for both the interface and the backend.\n\nI left the team in 2024. That December, Yandex acquired Beri Zaryad!',
+        'Когда на телефоне остаётся два процента заряда, пауэрбанк нужен сразу. В «Бери заряд!» я вёл направление аренды пауэрбанков без скачивания приложения. Взять пауэрбанк можно было прямо в мессенджере. Я отвечал за разработку веб-приложений и чат-ботов и сам писал код для интерфейса и серверной части.\n\nЯ ушёл из команды в 2024 году. В декабре того же года «Яндекс» купил сервис.'
       ),
+      link: [t('Forbes on the acquisition (in Russian)', 'Forbes о покупке «Бери заряд!»'), 'https://www.forbes.ru/svoi-biznes/528222-startap-subbota-pokupka-beri-zarad-i-vyhod-osnovatelej-iz-kuhni-na-rajone'],
       image: {
         src: '/beri-zaryad-egor-kalinin-kirill-kulakov.webp', width: 1080, height: 1920,
         alt: t('Egor Kalinin and Kirill Kulakov next to a life-size cutout of Kirill', 'Егор Калинин и Кирилл Кулаков рядом с картонной фигурой Кирилла в полный рост'),
